@@ -3,6 +3,8 @@ const { readFileSync, readdirSync } = require('node:fs');
 const { join, extname } = require('node:path');
 const { gifts, budgets, recipients } = require('./gifts');
 
+const day = require('./angeltag');
+
 const root = 'https://angler-geschenke.de';
 const template = readFileSync(join(__dirname, 'index.html'), 'utf8');
 const mark = '<img src="/assets/mark.svg" alt="" width="33" height="38">';
@@ -41,7 +43,7 @@ function tile(gift) {
   return `<article class="tile" data-gift="${gift.slug}"><div class="tile-art"><a tabindex="-1" aria-hidden="true" href="${giftUrl(gift)}">${photo(gift)}</a>${saveButton(gift)}</div><div class="tile-copy"><small class="eyebrow">${gift.theme}</small><h3><a href="${giftUrl(gift)}">${gift.short}<span aria-hidden="true"> ↗</span></a></h3><p>${gift.scene}</p></div></article>`;
 }
 function home() {
-  const body = `<div class="hero-shell"><section class="wrap hero"><div class="hero-copy"><p class="eyebrow kicker"><i></i> Geschenke für Angler</p><h1>Sein Herz schlägt<br><em>fürs Wasser.</em></h1><p class="lead">Du weißt, wie er strahlt, wenn er vom Angeln erzählt. Finde ein Geschenk, das genau dieses Gefühl trifft.</p><a class="button primary" href="/geschenkefinder">Geschenkefinder starten ${icon('arrow')}</a><p class="micro">3 kurze Fragen <span>·</span> Ganz ohne Angelwissen</p></div>
+  const body = `<div class="hero-shell"><section class="wrap hero"><div class="hero-copy"><p class="eyebrow kicker"><i></i> Geschenke für Angler</p><h1>Sein Herz schlägt<br><em>fürs Wasser.</em></h1><p class="lead">Du weißt, wie er strahlt, wenn er vom Angeln erzählt. Finde ein Geschenk, das genau dieses Gefühl trifft.</p><a class="button primary" href="/auswahl_deines_anglers">Gemeinsam ans Ufer ${icon('arrow')}</a><p class="micro">Lieber direkt zu den Ideen? <a class="home-finder" href="/geschenkefinder">Zum Geschenkefinder →</a></p></div>
   <div class="postcard-wrap"><figure class="postcard" id="postkarte"><div class="post-art"><img fetchpriority="high" src="/assets/see.webp" width="1536" height="1024" alt="Illustrierte Uferpostkarte mit einem Angler im Ruderboot vor der aufgehenden Sonne"><div class="post-back" hidden><span class="eyebrow">Post vom Wasser</span><p>„Hier müsste man mal zusammen sitzen. Nur du, ich und eine Kanne Kaffee.“</p><a href="/geschenkideen/zeit-am-wasser">Einen Tag am See schenken ↗</a></div></div><figcaption><span>Grüße vom Wasser</span><button hidden class="turn" type="button" aria-controls="postkarte" aria-expanded="false">${icon('flip')} <span>Karte wenden</span></button></figcaption></figure></div></section></div>
   <section class="wrap collection" id="ideen"><div class="section-top"><div><p class="eyebrow kicker"><i></i> Die Geschenkideen</p><h2>Was macht ihn <em>aus?</em></h2></div><p>Vier kleine Beobachtungen. Wähle die, bei der du sofort an ihn denkst.</p></div><div class="tiles">${gifts.map(tile).join('')}</div></section>`;
   return page({title:'Geschenke für Angler – persönliche Ideen & Geschenkefinder | Uferpost',description:'Finde ein persönliches Angelgeschenk für deinen Mann, Sohn oder Freund. Drei einfache Fragen führen zu einer Idee für dein Budget und einer Karte zum Ausdrucken.',path:'/',body});
@@ -66,7 +68,14 @@ function detail(gift, params) {
   const budget = Object.hasOwn(budgets,params.get('budget')) ? params.get('budget') : 'mittel';
   const who = Object.hasOwn(recipients,params.get('fuer')) ? params.get('fuer') : '';
   const [title,pitch,plan,wrap,label,link] = gift.choices[budget];
-  const body = `<section class="wrap detail"><a class="back" href="/#ideen">${icon('back')} Alle Geschenkideen</a><div class="detail-grid"><div class="detail-art">${photo(gift,false)}${saveButton(gift,giftUrl(gift,budget,who))}</div><div class="detail-copy"><p class="eyebrow kicker"><i></i> ${gift.theme}</p><h1>${gift.short}</h1><p class="lead">${gift.intro}</p><p class="budget-title" id="budget-label">Dein Geschenkbudget</p><nav class="budget" aria-labelledby="budget-label">${Object.entries(budgets).map(([id,name])=>`<a ${id===budget?'aria-current="true"':''} href="${giftUrl(gift,id,who)}">${name}</a>`).join('')}</nav><h2>${title}</h2><p>${pitch}</p><a class="text-link" href="#geschenkplan">So setzt du die Idee um ↓</a></div></div>
+  const scene = day.stateFrom(params);
+  const sceneBack = scene ? day.sceneUrl(scene) : '/#ideen';
+  function budgetUrl(id) {
+    const target = new URL(giftUrl(gift,id,who), root);
+    if (scene) day.paramsFor(scene).forEach((value,key) => target.searchParams.set(key,value));
+    return esc(target.pathname + target.search);
+  }
+  const body = `<section class="wrap detail"><a class="back" href="${esc(sceneBack)}">${icon('back')} ${scene ? 'Zurück ans Ufer' : 'Alle Geschenkideen'}</a><div class="detail-grid"><div class="detail-art">${photo(gift,false)}${saveButton(gift,giftUrl(gift,budget,who))}</div><div class="detail-copy"><p class="eyebrow kicker"><i></i> ${gift.theme}</p><h1>${gift.short}</h1><p class="lead">${gift.intro}</p><p class="budget-title" id="budget-label">Dein Geschenkbudget</p><nav class="budget" aria-labelledby="budget-label">${Object.entries(budgets).map(([id,name])=>`<a ${id===budget?'aria-current="true"':''} href="${budgetUrl(id)}">${name}</a>`).join('')}</nav><h2>${title}</h2><p>${pitch}</p><a class="text-link" href="#geschenkplan">So setzt du die Idee um ↓</a></div></div>
   <div class="guide" id="geschenkplan"><div><p class="eyebrow kicker"><i></i> Dein Geschenkplan</p><h2>Von der Idee <br><em>zum Geschenk.</em></h2></div><div><h3>Das brauchst du</h3><p>${plan}</p><h3>So überreichst du es</h3><p>${wrap}</p>${link?`<a class="text-link" href="${link}">${label} ↗</a>`:''}</div></div>
   <section class="stationery" id="grusskarte"><div class="write"><p class="eyebrow kicker"><i></i> Deine Uferpost</p><h2>Ein paar Worte <em>von dir.</em></h2><p>Hier kannst du deinen Gruß direkt auf die Karte schreiben und sie zum Geschenk legen.</p><label for="greeting">Anrede</label><input id="greeting" maxlength="60" value="${who?recipients[who][1]:'Für dich'}"><label for="message">Deine Nachricht</label><textarea id="message" rows="4" maxlength="320">${gift.note}</textarea><label for="signature">Dein Name</label><input id="signature" maxlength="45" placeholder="Unterschrift"><button type="button" hidden class="button primary" data-print>${icon('print')} Karte drucken</button><noscript><p>Zum Drucken verwende die Druckfunktion deines Browsers. Du kannst die Karte auch von Hand ergänzen.</p></noscript></div>
   <div class="letter"><div class="letter-top"><span>Uferpost.</span><img src="/assets/${gift.image}.webp" alt=""></div><div class="letter-content"><b data-out="greeting">${who?recipients[who][1]:'Für dich'}</b><p data-out="message">${gift.note}</p><i data-out="signature"></i></div><small>Vom Ufer, von Herzen.</small></div></section></section>`;
@@ -77,7 +86,7 @@ function saved() {
 }
 const types = {'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8'};
 const assets = new Map(['/style.css','/app.js',...readdirSync(join(__dirname,'assets')).map(name=>'/assets/'+name)].map(path=>[path,readFileSync(join(__dirname,path))]));
-const sitemap = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/','/geschenkefinder',...gifts.map(g=>giftUrl(g))].map(path=>'<url><loc>'+root+path+'</loc></url>').join('')+'</urlset>';
+const sitemap = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',day.selectionPath,'/geschenkefinder',...gifts.map(g=>giftUrl(g))].map(path=>'<url><loc>'+root+path+'</loc></url>').join('')+'</urlset>';
 createServer((req,res)=>{
   const send = (code,type,body,headers={})=>{
     res.writeHead(code,{'Content-Type':type,'X-Content-Type-Options':'nosniff',...headers});
@@ -92,6 +101,15 @@ createServer((req,res)=>{
   if (path==='/sitemap.xml') return send(200,'application/xml; charset=utf-8',sitemap);
   let html;
   if (path==='/') html=home();
+  else if (path===day.selectionPath || path===day.selectionPath+'/') {
+    const age = url.searchParams.get('angler');
+    html = page({title:'Wähle deinen Angler · Ein Morgen am See | Uferpost',description:'Wähle deinen Angler und begleite ihn an seinen Lieblingssee. Entdecke beim gemeinsamen Angeltag eine persönliche Geschenkidee.',path:day.selectionPath,body:day.entry(age),noindex:!!age,art:'uferplatz'});
+  }
+  else if (path==='/angeltag') {
+    const scene = day.stateFrom(url.searchParams);
+    if (!scene) return send(302,'text/plain','Zur Anglerauswahl',{Location:day.selectionPath});
+    html = page({title:'Am Lieblingssee · Dein Angeltag | Uferpost',description:'Verbringt gemeinsam einen Morgen am Wasser.',path:'/angeltag',noindex:true,body:day.play(scene)});
+  }
   else if (path==='/geschenkefinder') html=finder(url.searchParams);
   else if (path==='/merkliste') html=saved();
   else {
