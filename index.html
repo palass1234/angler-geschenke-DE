@@ -2,25 +2,25 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dein Angler nimmt dich mit ans Wasser · Uferpost</title>
-<meta name="description" content="Wähle deinen Angler und begleite ihn in einer animierten Papierwelt ans Wasser. Entdecke die Geschichte hinter einem persönlichen Geschenk.">
-<meta name="theme-color" content="#f6f0df"><link rel="canonical" href="https://angler-geschenke.de/auswahl_deines_anglers">
+<title>Wer ist dein Angler? · Uferpost</title>
+<meta name="description" content="Dein Angler nimmt dich mit an seinen Lieblingssee. Erlebe einen gemeinsamen Morgen in einer handgefertigten Papierwelt und finde ein persönliches Geschenk.">
+<meta name="theme-color" content="#f6efdb"><link rel="canonical" href="https://angler-geschenke.de/auswahl_deines_anglers">
 <link rel="icon" href="/assets/pose.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/lichtung.webp" as="image"><link rel="preload" href="/assets/serif.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/ufer.css"><script defer src="/figuren.js"></script><script defer src="/ufer.js"></script>
+<link rel="preload" href="/assets/begegnung.webp" as="image"><link rel="preload" href="/assets/serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/ufer.css"><script defer src="/bilder.js"></script><script defer src="/ufer.js"></script>
 </head>
 <body>
-<header><a class="brand" href="/auswahl_deines_anglers"><img src="/assets/pose.svg" width="27" height="38" alt="">Uferpost<span>.</span></a><button type="button" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="mute" d="m16 9 6 6m0-6-6 6"/><path class="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>Ton aus</span></button></header>
+<header><a class="brand" href="/auswahl_deines_anglers"><img src="/assets/pose.svg" width="25" height="37" alt="">Uferpost<span>.</span></a>
+<button id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="mute" d="m16 9 6 6m0-6-6 6"/><path class="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>Ton aus</span></button></header>
 <main id="stage" data-phase="wahl">
-<div class="land initial"></div><div class="land shore"></div><div class="sun-haze"></div>
-<div class="bird bird-one"></div><div class="bird bird-two"></div>
-<div class="head"><p id="kicker">Ein Morgen zu zweit</p><h1 id="title" tabindex="-1">Wer ist <em>dein Angler?</em></h1><p id="hint">Wähle ihn aus. Er nimmt dich mit ans Wasser.</p></div>
-<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="paper-fibre" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch" result="fibres"/><feColorMatrix in="fibres" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feBlend in2="SourceGraphic" mode="multiply"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs></svg>
-<div id="puppets"></div>
-<svg class="front" preserveAspectRatio="none" viewBox="0 0 1440 270" aria-hidden="true"><g id="reeds"></g></svg>
-<div id="controls"></div>
-<noscript><p>Für den animierten Angeltag aktiviere bitte JavaScript. <a href="https://dieweltkarte.de/collections/see-karten-poster">Karten vom Lieblingssee ansehen</a></p></noscript>
+<div id="picture" role="img" aria-label="Drei Angler vor ihrem See im Morgenlicht"><img id="still" alt="" src="/assets/begegnung.webp" fetchpriority="high"><canvas id="living" aria-hidden="true"></canvas><div class="depth" aria-hidden="true"><img src="/assets/schilf.webp" alt=""></div></div>
+<div class="light"></div>
+<div id="intro"><p class="eyebrow"><span></span>Ein Morgen zu zweit</p><h1 id="title" tabindex="-1">Wer ist <em>dein Angler?</em></h1><p id="hint">Wähle ihn aus. Er nimmt dich mit ans Wasser.</p></div>
+<div id="select" aria-label="Angler auswählen"><button data-person="0"><span>Unter 18 <b>↗</b></span></button><button data-person="1"><span>18 bis 30 <b>↗</b></span></button><button data-person="2"><span>Über 30 <b>↗</b></span></button></div>
+<div class="mobile-pick"><div class="switcher" aria-label="Angler ansehen"><button data-preview="0">Unter 18</button><button data-preview="1">18 bis 30</button><button data-preview="2">Über 30</button></div><button id="choose" class="primary">Diesen Angler begleiten <span>→</span></button></div>
+<div id="story"><p class="eyebrow" id="kicker"></p><h2 id="line" tabindex="-1"></h2><p id="caption"></p><div id="actions"></div></div>
+<noscript><p>Aktiviere JavaScript, um deinen Angler zu begleiten.</p></noscript>
 </main>
 <footer><span id="chapter">Die Begegnung</span><div class="trail" aria-hidden="true"><i></i><i></i><i></i></div><button id="restart" hidden>Zur Anglerauswahl ↺</button></footer>
-<dialog id="gift" aria-labelledby="gift-title"><button class="close" aria-label="Geschenkidee schließen">×</button><div class="paper-map" aria-hidden="true"><svg viewBox="0 0 220 140"><path d="M24 96q28-16 32-37t27-14q15 9 26-7t43-11q30 10 5 26t-28 37q-8 16-32 10t-34 7q-25 16-39-11Z" fill="#648f88"/><path d="m47 110 16-20 23 3 12-10" fill="none" stroke="#ad5135" stroke-dasharray="3 4"/><circle cx="97" cy="82" r="4" fill="#b55433"/></svg></div><p class="eyebrow">Eine Idee aus eurem Morgen</p><h2 id="gift-title">Sein Lieblingssee<br><em>für zu Hause.</em></h2><p>Rahme eine Karte seines Sees. Markiere die Lücke im Schilf auf einem Stück Transparentpapier. Auf die Rückseite schreibst du seinen Satz: „Genau da hat er gebissen.“</p><a class="primary" href="https://dieweltkarte.de/collections/see-karten-poster" target="_blank" rel="noopener">Seekarten ansehen ↗</a><button class="return">Zurück ans Ufer</button></dialog>
+<dialog id="gift" aria-labelledby="gift-title"><button class="close" aria-label="Geschenkidee schließen">×</button><img class="gift-art" src="/assets/seekarte.webp" alt="Gerahmte Seekarte mit dem am Schilf markierten Lieblingsplatz" loading="lazy"><div class="gift-copy"><p class="eyebrow">Eine Idee aus eurem Morgen</p><h2 id="gift-title">Sein Lieblingssee<br><em>für zu Hause.</em></h2><p>Rahme eine Karte seines Sees. Markiere die Lücke im Schilf auf Transparentpapier. Auf die Rückseite schreibst du seinen Satz: „Genau da hat er gebissen.“</p><a class="primary" href="https://dieweltkarte.de/collections/see-karten-poster" target="_blank" rel="noopener">Seekarten ansehen ↗</a><button class="return">Zurück ans Ufer</button></div></dialog>
 </body></html>
