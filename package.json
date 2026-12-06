@@ -4,6 +4,6 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "build": "node --check angeltag.js && node --check server.js && node --check gifts.js && node --check app.js"
+    "build": "node --check server.js && node --check figuren.js && node --check ufer.js"
   }
 }
