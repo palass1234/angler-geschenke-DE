@@ -73,6 +73,13 @@ for line in (source / 'cuts.txt').read_text().splitlines():
     pack(dict(name=name, box=[x,y,w,h], root=point(root), tip=point(tip),
               travel=float(travel)), sprite)
 
+# The moving sky passes behind the rod tip and the tallest trees at the right.
+foreground = master.crop((1024,99,1536,164)).convert('RGBA')
+tone = np.asarray(foreground).astype(float)[:,:,:3].mean(axis=2)
+foreground.putalpha(Image.fromarray(np.uint8(255*np.clip((170-tone)/28,0,1))))
+pack(dict(name='ufer-silhouette',box=[1024,99,*foreground.size],
+          root=(1024,99),tip=(1024,163),travel=0),foreground)
+
 Image.fromarray(base).save(assets/'papiergrund.webp',quality=95,method=6)
 atlas.crop((0,0,atlas.width,ay+row+2)).save(assets/'papierschnitte.webp',lossless=True,method=6)
 (assets/'wind.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')

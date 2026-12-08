@@ -1,21 +1,22 @@
 // Each vertex stays attached at the root and flexes towards the free paper edge.
+const sceneWidth=1536;
+
 function rig(layer,index) {
   const cloud=layer.name.startsWith('wolke');
   const collar=layer.name.startsWith('kragen');
+  const loopWidth=sceneWidth+Math.max(0,-layer.box[0]);
   const [rx,ry]=layer.root || [layer.box[0],0];
   const dx=cloud?1:layer.tip[0]-rx, dy=cloud?0:layer.tip[1]-ry;
   const length=Math.hypot(dx,dy);
   const lift=cloud?0:collar?-1.05:-.52*Math.abs(dx)/length;
-  return {...layer,cloud,collar,rx,ry,dx,dy,square:length*length,lift,phase:index*.83};
+  return {...layer,cloud,collar,loopWidth,rx,ry,dx,dy,square:length*length,lift,phase:index*.83};
 }
 
 // A gust reaches the reeds and each angler in order. Stiff collars lift and
 // settle; the clouds keep drifting through the quieter intervals.
 function windAt(layer,seconds) {
   if(layer.cloud) {
-    // Start all sheets in motion and let the nearer edges travel farther.
-    const phase=.22*layer.phase;
-    return .86*Math.sin(seconds*.27+phase)+.14*Math.sin(seconds*.15+phase);
+    return (seconds*layer.speed)%layer.loopWidth;
   }
   const time=seconds-layer.rx/920-(layer.collar ? .12 : 0);
   const gust=.31+.76*Math.sin(time*1.52)+.32*Math.sin(time*2.85+.8)+.22*Math.sin(time*.49);
@@ -33,7 +34,7 @@ function mesh(layers, atlas) {
     function vertex(i,j) {
       const px = x+w*i/cols, py = y+h*j/rows;
       const along = Math.max(0, Math.min(1, ((px-rx)*dx+(py-ry)*dy)/square));
-      const bend = (layer.cloud?1:along*along)*layer.travel;
+      const bend = layer.cloud?1:along*along*layer.travel;
       values.push(px, py, (layer.atlas[0]+px-x)/atlas.width,
         (layer.atlas[1]+py-y)/atlas.height, bend, bend*lift, index);
     }
@@ -111,11 +112,11 @@ function canvasRenderer(canvas,layers,atlas) {
     ctx.clearRect(0,0,canvas.width,canvas.height);
     layers.forEach(layer=>{
       const {box,atlas:uv,rx,ry,dx,dy,travel,square,lift}=layer;
-      const offset=travel*windAt(layer,seconds);
+      const offset=windAt(layer,seconds);
       if(layer.cloud) {
         ctx.setTransform(1,0,0,1,rx+offset,ry);
       } else {
-        const shift=offset/square;
+        const shift=travel*offset/square;
         ctx.setTransform(1+dx*shift,lift*dx*shift,dy*shift,1+lift*dy*shift,rx,ry);
       }
       ctx.drawImage(atlas,...uv,box[2],box[3],box[0]-rx,box[1]-ry,box[2],box[3]);
@@ -135,7 +136,13 @@ export async function makeWind(canvas) {
       if(!response.ok) throw Error('Papierschnitte konnten nicht geladen werden.');
       return response.json();
     })]);
-  const layers=specs.map(rig);
+  // Adjacent copies meet off-screen. When the offset wraps, the identical
+  // neighbour is already in place in both the GPU and Canvas renderers.
+  const layers=specs.map(rig).flatMap(layer=>{
+    if(!layer.cloud) return [layer];
+    const [x,y,w,h]=layer.box;
+    return [-layer.loopWidth,0,layer.loopWidth].map(shift=>({...layer,box:[x+shift,y,w,h]}));
+  });
   const gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,stencil:false});
   let draw;
   if(gl) {
