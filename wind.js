@@ -13,7 +13,9 @@ function rig(layer,index) {
 // settle; the clouds keep drifting through the quieter intervals.
 function windAt(layer,seconds) {
   if(layer.cloud) {
-    return .76*Math.sin(seconds*.33+layer.phase)+.24*Math.sin(seconds*.16+layer.phase*.7);
+    // Start all sheets in motion and let the nearer edges travel farther.
+    const phase=.22*layer.phase;
+    return .86*Math.sin(seconds*.27+phase)+.14*Math.sin(seconds*.15+phase);
   }
   const time=seconds-layer.rx/920-(layer.collar ? .12 : 0);
   const gust=.31+.76*Math.sin(time*1.52)+.32*Math.sin(time*2.85+.8)+.22*Math.sin(time*.49);
