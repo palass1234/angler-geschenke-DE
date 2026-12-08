@@ -13,9 +13,9 @@ function frame() {
   const width=Math.max(w,h*1.5)*zoom;
   const height=width/1.5;
   const cx = selected === null ? .5 : centers[selected];
-  const cy = selected === null ? .41 : .395;
+  const overviewY = -Math.min((height-h)*.16,width*.014);
   const x=Math.max(w-width,Math.min(0,w*.5-width*cx));
-  const y=Math.max(h-height,Math.min(0,h*.48-height*cy));
+  const y=selected===null?overviewY:Math.max(h-height,Math.min(0,h*.48-height*.395));
   paper.style.transform='translate('+x+'px,'+y+'px) scale('+width/w+')';
 }
 function select(index) {

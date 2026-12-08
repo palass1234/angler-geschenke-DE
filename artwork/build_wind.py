@@ -4,15 +4,32 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
+from clouds import cut_clouds
 
 source = Path(__file__).resolve().parent
 assets = source.parent / 'assets'
 master = Image.open(assets / 'begegnung.webp').convert('RGB')
 base = np.array(master)
-atlas = Image.new('RGBA', (1024, 1024))
+atlas = Image.new('RGBA', (1024, 2048))
 manifest = []
 ax = ay = 2
 row = 0
+
+def pack(spec,sprite):
+    global ax,ay,row
+    w,h=sprite.size
+    if ax+w+2>atlas.width:
+        ax=2
+        ay+=row+4
+        row=0
+    assert ay+h<atlas.height
+    atlas.paste(sprite,(ax,ay))
+    manifest.append(dict(spec,atlas=[ax,ay]))
+    ax+=w+4
+    row=max(row,h)
+
+for spec,sprite in cut_clouds(base):
+    pack(spec,sprite)
 
 def point(value):
     return tuple(map(int, value.split(',')))
@@ -53,16 +70,8 @@ for line in (source / 'cuts.txt').read_text().splitlines():
     amount = alpha[:,:,None]
     region[:] = np.rint(region*(1-amount)+amount*(fill*.55+smooth*.45)).astype('uint8')
 
-    if ax+w+2>atlas.width:
-        ax=2
-        ay+=row+4
-        row=0
-    assert ay+h<atlas.height
-    atlas.paste(sprite,(ax,ay))
-    manifest.append(dict(name=name, box=[x,y,w,h], root=point(root), tip=point(tip),
-                         travel=float(travel), atlas=[ax,ay]))
-    ax+=w+4
-    row=max(row,h)
+    pack(dict(name=name, box=[x,y,w,h], root=point(root), tip=point(tip),
+              travel=float(travel)), sprite)
 
 Image.fromarray(base).save(assets/'papiergrund.webp',quality=95,method=6)
 atlas.crop((0,0,atlas.width,ay+row+2)).save(assets/'papierschnitte.webp',lossless=True,method=6)

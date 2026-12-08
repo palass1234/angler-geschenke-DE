@@ -1,20 +1,39 @@
 // Each vertex stays attached at the root and flexes towards the free paper edge.
+function rig(layer,index) {
+  const cloud=layer.name.startsWith('wolke');
+  const collar=layer.name.startsWith('kragen');
+  const [rx,ry]=layer.root || [layer.box[0],0];
+  const dx=cloud?1:layer.tip[0]-rx, dy=cloud?0:layer.tip[1]-ry;
+  const length=Math.hypot(dx,dy);
+  const lift=cloud?0:collar?-1.05:-.52*Math.abs(dx)/length;
+  return {...layer,cloud,collar,rx,ry,dx,dy,square:length*length,lift,phase:index*.83};
+}
+
+// A gust reaches the reeds and each angler in order. Stiff collars lift and
+// settle; the clouds keep drifting through the quieter intervals.
+function windAt(layer,seconds) {
+  if(layer.cloud) {
+    return .76*Math.sin(seconds*.33+layer.phase)+.24*Math.sin(seconds*.16+layer.phase*.7);
+  }
+  const time=seconds-layer.rx/920-(layer.collar ? .12 : 0);
+  const gust=.31+.76*Math.sin(time*1.52)+.32*Math.sin(time*2.85+.8)+.22*Math.sin(time*.49);
+  const flutter=Math.sin(time*(layer.collar?5.8:4.7)+layer.phase);
+  return gust+flutter*(layer.collar ? .22 : .14);
+}
+
 function mesh(layers, atlas) {
   const values = [];
   for (const [index, layer] of layers.entries()) {
     const [x,y,w,h] = layer.box;
-    const [rx,ry] = layer.root;
-    const dx = layer.tip[0]-rx, dy = layer.tip[1]-ry;
-    const length = Math.hypot(dx,dy);
-    const cols = Math.max(3,Math.ceil(w/10)), rows = Math.max(3,Math.ceil(h/10));
-    // Mostly horizontal breeze. Curls pointing sideways lift at their tips.
-    const lift = -.42*Math.abs(dx)/length;
+    const {rx,ry,dx,dy,square,lift}=layer;
+    const cols=layer.cloud?1:Math.max(3,Math.ceil(w/10));
+    const rows=layer.cloud?1:Math.max(3,Math.ceil(h/10));
     function vertex(i,j) {
       const px = x+w*i/cols, py = y+h*j/rows;
-      const along = Math.max(0, Math.min(1, ((px-rx)*dx+(py-ry)*dy)/(length*length)));
-      const bend = along*along*layer.travel;
+      const along = Math.max(0, Math.min(1, ((px-rx)*dx+(py-ry)*dy)/square));
+      const bend = (layer.cloud?1:along*along)*layer.travel;
       values.push(px, py, (layer.atlas[0]+px-x)/atlas.width,
-        (layer.atlas[1]+py-y)/atlas.height, bend, bend*lift, rx/750, index*.83);
+        (layer.atlas[1]+py-y)/atlas.height, bend, bend*lift, index);
     }
     for (let j=0;j<rows;j++) {
       for (let i=0;i<cols;i++) {
@@ -26,15 +45,13 @@ function mesh(layers, atlas) {
   return new Float32Array(values);
 }
 
-const vertexSource = `
-attribute vec2 position, texcoord, displacement, timing;
+const vertexSource = layerCount => `
+attribute vec2 position, texcoord, displacement;
+attribute float layerIndex;
 varying vec2 uv;
-uniform float time;
+uniform float wind[${layerCount}];
 void main(){
-  float t=time-timing.x;
-  float gust=.65*sin(t*1.35)+.25*sin(t*2.7+.8)+.22*sin(t*.47);
-  float breeze=gust+.14*sin(time*4.4+timing.y);
-  vec2 pixel=position+displacement*breeze;
+  vec2 pixel=position+displacement*wind[int(layerIndex)];
   gl_Position=vec4(pixel*vec2(2./1536.,-2./1024.)+vec2(-1.,1.),0.,1.);
   uv=texcoord;
 }`;
@@ -53,7 +70,7 @@ function gpuRenderer(gl,layers,atlas) {
     return shader;
   }
   const program=gl.createProgram();
-  gl.attachShader(program,compile(gl.VERTEX_SHADER,vertexSource));
+  gl.attachShader(program,compile(gl.VERTEX_SHADER,vertexSource(layers.length)));
   gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragmentSource));
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
@@ -61,10 +78,10 @@ function gpuRenderer(gl,layers,atlas) {
   const vertices=mesh(layers,atlas);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
-  ['position','texcoord','displacement','timing'].forEach((name,index)=>{
+  ['position','texcoord','displacement','layerIndex'].forEach((name,index)=>{
     const slot=gl.getAttribLocation(program,name);
     gl.enableVertexAttribArray(slot);
-    gl.vertexAttribPointer(slot,2,gl.FLOAT,false,32,index*8);
+    gl.vertexAttribPointer(slot,index===3?1:2,gl.FLOAT,false,28,index*8);
   });
   const texture=gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -74,11 +91,13 @@ function gpuRenderer(gl,layers,atlas) {
   for(const param of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,param,gl.CLAMP_TO_EDGE);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  const time=gl.getUniformLocation(program,'time');
+  const weights=new Float32Array(layers.length);
+  const wind=gl.getUniformLocation(program,'wind[0]');
   return seconds=>{
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform1f(time,seconds);
-    gl.drawArrays(gl.TRIANGLES,0,vertices.length/8);
+    layers.forEach((layer,i)=>{weights[i]=windAt(layer,seconds);});
+    gl.uniform1fv(wind,weights);
+    gl.drawArrays(gl.TRIANGLES,0,vertices.length/7);
   };
 }
 
@@ -88,12 +107,15 @@ function canvasRenderer(canvas,layers,atlas) {
   return seconds=>{
     ctx.resetTransform();
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    layers.forEach(({box,atlas:uv,root,tip,travel},i)=>{
-      const [rx,ry]=root, dx=tip[0]-rx, dy=tip[1]-ry;
-      const square=dx*dx+dy*dy, t=seconds-rx/750;
-      const breeze=.65*Math.sin(t*1.35)+.25*Math.sin(t*2.7+.8)+.22*Math.sin(t*.47)+.14*Math.sin(seconds*4.4+i*.83);
-      const shift=travel*breeze/square, lift=-.42*Math.abs(dx)/Math.sqrt(square);
-      ctx.setTransform(1+dx*shift,lift*dx*shift,dy*shift,1+lift*dy*shift,rx,ry);
+    layers.forEach(layer=>{
+      const {box,atlas:uv,rx,ry,dx,dy,travel,square,lift}=layer;
+      const offset=travel*windAt(layer,seconds);
+      if(layer.cloud) {
+        ctx.setTransform(1,0,0,1,rx+offset,ry);
+      } else {
+        const shift=offset/square;
+        ctx.setTransform(1+dx*shift,lift*dx*shift,dy*shift,1+lift*dy*shift,rx,ry);
+      }
       ctx.drawImage(atlas,...uv,box[2],box[3],box[0]-rx,box[1]-ry,box[2],box[3]);
     });
   };
@@ -106,11 +128,12 @@ export async function makeWind(canvas) {
     await img.decode();
     return img;
   };
-  const [base,atlas,layers]=await Promise.all([image('papiergrund'),image('papierschnitte'),
+  const [base,atlas,specs]=await Promise.all([image('papiergrund'),image('papierschnitte'),
     fetch('/assets/wind.json').then(response=>{
       if(!response.ok) throw Error('Papierschnitte konnten nicht geladen werden.');
       return response.json();
     })]);
+  const layers=specs.map(rig);
   const gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,stencil:false});
   let draw;
   if(gl) {
