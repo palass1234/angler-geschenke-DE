@@ -40,7 +40,7 @@ header { border-bottom: 1px solid var(--edge) }
   display: block; font: 550 1.65rem/1.05 var(--serif);
   letter-spacing: -.06em; font-optical-sizing: auto;
 }
-.brand i, h1 em { font-weight: 450; color: var(--clay) }
+.brand i, #auswahlfrage em { font-weight: 450; color: var(--clay) }
 .brand p span { font-size: .79rem; letter-spacing: .008em }
 button {
   color: inherit; font: 600 1rem/1.2 var(--sans);
@@ -61,10 +61,12 @@ button:focus-visible { outline: 3px solid var(--lake); outline-offset: 3px }
 }
 main { padding-bottom: 30px }
 h1 {
-  margin: clamp(18px, 3.2vh, 36px) 0 clamp(16px, 2.6vh, 28px);
-  font: 475 clamp(2rem, 3.95vw, 3.65rem)/1.07 var(--serif);
+  margin: clamp(18px, 3.2vh, 36px) 0 0;
+  font: 700 clamp(2rem, 3.95vw, 3.65rem)/1.07 var(--serif);
   font-optical-sizing: auto; letter-spacing: -.055em; text-wrap: balance;
 }
+.versprechen { margin: 8px 0 20px; font-size: clamp(1rem, 1.4vw, 1.18rem); text-wrap: pretty }
+#auswahlfrage { margin: 16px 0 0; font: 500 clamp(1.2rem, 2.2vw, 1.6rem)/1.2 var(--serif) }
 .scene {
   width: 100%; position: relative; overflow: hidden; isolation: isolate;
   aspect-ratio: 2.04; max-height: 64svh; border-radius: 20px 20px 6px 6px;
@@ -103,7 +105,7 @@ h1 {
   .brand p span { display: block; font-size: .71rem; line-height: 1.3; max-width: 34ch; margin-top: 3px }
   #wind { width: 44px; padding: 0; flex-shrink: 0 }
   .wind-label { display: none }
-  h1 { margin: 20px 0 16px; max-width: 22ch }
+  h1 { margin: 20px 0 0; max-width: 22ch }
   .scene { aspect-ratio: 1.5; max-height: none; border-radius: 16px 16px 5px 5px }
   .paper { transform: none }
   .choices { gap: 6px; margin-top: 8px }

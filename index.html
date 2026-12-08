@@ -25,7 +25,8 @@
     </div>
   </header>
   <main>
-    <h1>Wer sieht <em>deinem Angler</em> am ähnlichsten?</h1>
+    <h1>Finde das Geschenk, bei dem ihr beide lächelt.</h1>
+    <p class="versprechen">Dein Angler, weil er genau das gebraucht hat. Du, weil du’s wusstest.</p>
     <div class="scene" id="scene">
       <div class="paper" id="paper">
         <img id="portrait" src="/assets/begegnung.webp" width="1536" height="1024" fetchpriority="high"
@@ -34,7 +35,8 @@
       </div>
       <button id="overview" type="button" hidden>← Alle drei ansehen</button>
     </div>
-    <div class="choices" role="group" aria-label="Deinen Angler auswählen">
+    <h2 id="auswahlfrage">Wer sieht <em>deinem Angler</em> am ähnlichsten?</h2>
+    <div class="choices" role="group" aria-labelledby="auswahlfrage">
       <button type="button" data-angler="0" aria-pressed="false">Unter 18 <span>Jahre</span></button>
       <button type="button" data-angler="1" aria-pressed="false">18–30 <span>Jahre</span></button>
       <button type="button" data-angler="2" aria-pressed="false">30+ <span>Jahre</span></button>
