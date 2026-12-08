@@ -1,26 +1,44 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wer ist dein Angler? · Uferpost</title>
-<meta name="description" content="Dein Angler nimmt dich mit an seinen Lieblingssee. Erlebe einen gemeinsamen Morgen in einer handgefertigten Papierwelt und finde ein persönliches Geschenk.">
-<meta name="theme-color" content="#f6efdb"><link rel="canonical" href="https://angler-geschenke.de/auswahl_deines_anglers">
-<link rel="icon" href="/assets/pose.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/begegnung.webp" as="image"><link rel="preload" href="/assets/serif.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/ufer.css"><script defer src="/bilder.js"></script><script defer src="/ufer.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122733">
+  <title>Wer sieht deinem Angler am ähnlichsten? · angler geschenke</title>
+  <meta name="description" content="angler geschenke - wir machen geschenke für angler und nichts weiter">
+  <link rel="canonical" href="https://angler-geschenke.de/auswahl_deines_anglers">
+  <meta property="og:image" content="https://angler-geschenke.de/assets/begegnung.webp">
+  <link rel="icon" href="/assets/rotbarsch.webp">
+  <link rel="stylesheet" href="/auswahl.css">
+  <script type="module" src="/auswahl.js"></script>
 </head>
 <body>
-<header><a class="brand" href="/auswahl_deines_anglers"><img src="/assets/pose.svg" width="25" height="37" alt="">Uferpost<span>.</span></a>
-<button id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="mute" d="m16 9 6 6m0-6-6 6"/><path class="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>Ton aus</span></button></header>
-<main id="stage" data-phase="wahl">
-<div id="picture" role="img" aria-label="Drei Angler vor ihrem See im Morgenlicht"><img id="still" alt="" src="/assets/begegnung.webp" fetchpriority="high"><canvas id="living" aria-hidden="true"></canvas><div class="depth" aria-hidden="true"><img src="/assets/schilf.webp" alt=""></div></div>
-<div class="light"></div>
-<div id="intro"><p class="eyebrow"><span></span>Ein Morgen zu zweit</p><h1 id="title" tabindex="-1">Wer ist <em>dein Angler?</em></h1><p id="hint">Wähle ihn aus. Er nimmt dich mit ans Wasser.</p></div>
-<div id="select" aria-label="Angler auswählen"><button data-person="0"><span>Unter 18 <b>↗</b></span></button><button data-person="1"><span>18 bis 30 <b>↗</b></span></button><button data-person="2"><span>Über 30 <b>↗</b></span></button></div>
-<div class="mobile-pick"><div class="switcher" aria-label="Angler ansehen"><button data-preview="0">Unter 18</button><button data-preview="1">18 bis 30</button><button data-preview="2">Über 30</button></div><button id="choose" class="primary">Diesen Angler begleiten <span>→</span></button></div>
-<div id="story"><p class="eyebrow" id="kicker"></p><h2 id="line" tabindex="-1"></h2><p id="caption"></p><div id="actions"></div></div>
-<noscript><p>Aktiviere JavaScript, um deinen Angler zu begleiten.</p></noscript>
-</main>
-<footer><span id="chapter">Die Begegnung</span><div class="trail" aria-hidden="true"><i></i><i></i><i></i></div><button id="restart" hidden>Zur Anglerauswahl ↺</button></footer>
-<dialog id="gift" aria-labelledby="gift-title"><button class="close" aria-label="Geschenkidee schließen">×</button><img class="gift-art" src="/assets/seekarte.webp" alt="Gerahmte Seekarte mit dem am Schilf markierten Lieblingsplatz" loading="lazy"><div class="gift-copy"><p class="eyebrow">Eine Idee aus eurem Morgen</p><h2 id="gift-title">Sein Lieblingssee<br><em>für zu Hause.</em></h2><p>Rahme eine Karte seines Sees. Markiere die Lücke im Schilf auf Transparentpapier. Auf die Rückseite schreibst du seinen Satz: „Genau da hat er gebissen.“</p><a class="primary" href="https://dieweltkarte.de/collections/see-karten-poster" target="_blank" rel="noopener">Seekarten ansehen ↗</a><button class="return">Zurück ans Ufer</button></div></dialog>
-</body></html>
+  <header>
+    <div class="mast">
+      <div class="brand">
+        <img src="/assets/rotbarsch.webp" alt="" width="62" height="48">
+        <p><strong>angler geschenke</strong><span> - wir machen geschenke für angler und nichts weiter</span></p>
+      </div>
+      <button id="wind" type="button" aria-label="Wind pausieren" title="Wind pausieren" hidden>
+        <span class="pause-icon" aria-hidden="true"></span><span class="wind-label">Wind pausieren</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <h1>Wer sieht deinem Angler am ähnlichsten?</h1>
+    <div class="scene" id="scene">
+      <div class="paper" id="paper">
+        <img id="portrait" src="/assets/begegnung.webp" width="1536" height="1024" fetchpriority="high"
+          alt="Drei Angler am See im Abendlicht. Links ein Jugendlicher mit Locken, in der Mitte ein Angler mit roter Mütze, rechts ein bärtiger Angler mit blauer Kappe.">
+        <canvas id="cutouts" width="1536" height="1024" aria-hidden="true"></canvas>
+      </div>
+      <button id="overview" type="button" hidden>← Alle drei ansehen</button>
+    </div>
+    <div class="choices" role="group" aria-label="Deinen Angler auswählen">
+      <button type="button" data-angler="0" aria-pressed="false">Unter 18 <span>Jahre</span></button>
+      <button type="button" data-angler="1" aria-pressed="false">18–30 <span>Jahre</span></button>
+      <button type="button" data-angler="2" aria-pressed="false">30+ <span>Jahre</span></button>
+    </div>
+  </main>
+</body>
+</html>

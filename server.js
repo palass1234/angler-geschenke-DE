@@ -4,8 +4,8 @@ const path = require('node:path');
 const canonical = '/auswahl_deines_anglers';
 const app = fs.readFileSync(path.join(__dirname, 'index.html'));
 const assets = new Map();
-const types = {'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8'};
-const files = ['ufer.css','bilder.js','ufer.js',...fs.readdirSync(path.join(__dirname,'assets')).map(name=>'assets/'+name)];
+const types = {'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.webp':'image/webp','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8'};
+const files = ['auswahl.css','auswahl.js','wind.js',...fs.readdirSync(path.join(__dirname,'assets')).map(name=>'assets/'+name)];
 for (const file of files) assets.set('/'+file, {body:fs.readFileSync(path.join(__dirname,file)),type:types[path.extname(file)]});
 const previous = new Set(['/angeltag','/geschenkefinder','/merkliste','/geschenkideen/kaffee-am-ufer','/geschenkideen/zeit-am-wasser','/geschenkideen/karte-vom-lieblingssee','/geschenkideen/trocken-unterwegs']);
 http.createServer((req,res)=>{
@@ -17,7 +17,7 @@ http.createServer((req,res)=>{
   let url;
   try {url=new URL(req.url,'http://localhost');} catch {return send(400,'text/plain','Ungültiger Pfad');}
   const p=url.pathname;
-  if (p==='/'||previous.has(p)||p===canonical+'/') return send(302,'text/plain','',{Location:canonical});
+  if (p==='/'||previous.has(p)||p===canonical+'/'||(p===canonical&&(url.searchParams.has('moment')||url.searchParams.has('angler')))) return send(302,'text/plain','',{Location:canonical});
   if (p===canonical) return send(200,'text/html; charset=utf-8',app);
   if (assets.has(p)) {const asset=assets.get(p);return send(200,asset.type,asset.body,{'Cache-Control':'public, max-age=0, must-revalidate'});}
   if (p==='/robots.txt') return send(200,types['.txt'],'User-agent: *\nAllow: /\nSitemap: https://angler-geschenke.de/sitemap.xml');
