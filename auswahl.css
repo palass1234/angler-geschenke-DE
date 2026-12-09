@@ -118,3 +118,24 @@ h1 {
   .choices button::after { display: block }
 }
 @media (prefers-reduced-motion: reduce) { .paper.ready { transition: none } }
+
+.stimmen { margin-top: clamp(32px, 5vw, 64px); padding-top: 20px; border-top: 1px solid var(--edge) }
+.stimmen h2 { margin: 0 0 14px; font: 500 clamp(1.35rem, 2.4vw, 1.8rem)/1.2 var(--serif) }
+.stimmen-karten {
+  list-style: none; padding: 0; margin: 0; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 12px;
+}
+.stimmen-karten li {
+  display: flex; align-items: center; gap: 14px; padding: 18px 14px;
+  background: #fdf9f2; border: 1px solid var(--edge); border-radius: 3px 14px 5px 12px;
+}
+.stimmen-karten small { display: block; font: 500 .78rem/1.35 var(--sans); color: var(--clay) }
+.stimmen-karten p { margin: 4px 0 0; font: italic 450 1.18rem/1.23 var(--serif) }
+.papiermarke {
+  flex: 0 0 58px; height: 58px; border-radius: 46% 52% 45% 50%;
+  background: var(--peach) url('/assets/begegnung.webp') no-repeat;
+  background-size: 614px auto; box-shadow: inset 0 0 0 1px #70462d30;
+}
+.papiermarke-sonne { background-position: -4px -50px }
+.papiermarke-muetze { background-position: -278px -64px }
+.papiermarke-schilf { background-position: -396px -143px }
