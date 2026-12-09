@@ -27,20 +27,44 @@
   <main>
     <h1>Finde das Geschenk, bei dem ihr beide lächelt.</h1>
     <p class="versprechen">Dein Angler, weil er genau das gebraucht hat. Du, weil du’s wusstest.</p>
+    <div id="auswahl">
     <div class="scene" id="scene">
       <div class="paper" id="paper">
         <img id="portrait" src="/assets/begegnung.webp" width="1536" height="1024" fetchpriority="high"
           alt="Drei Angler am See im Abendlicht. Links ein Jugendlicher mit Locken, in der Mitte ein Angler mit roter Mütze, rechts ein bärtiger Angler mit blauer Kappe.">
         <canvas id="cutouts" width="1536" height="1024" aria-hidden="true"></canvas>
+        <svg class="figuren" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
+          <path data-figur="0" d="M0 525 Q34 487 83 481 L119 475 151 486 158 459 Q128 449 124 416 L114 404 119 380 Q103 353 132 318 Q137 278 179 245 Q199 208 246 204 Q309 166 362 197 L379 210 Q428 213 456 265 Q488 293 488 337 Q495 371 470 404 L454 426 Q441 475 397 519 L367 547 Q422 557 434 622 Q465 669 456 712 Q493 824 518 1024 H0Z"/>
+          <path data-figur="1" d="M518 1024 Q495 845 453 711 L438 649 Q474 623 528 607 L592 574 608 520 653 527 660 474 Q616 486 611 448 Q589 420 605 373 Q589 350 608 302 Q623 239 670 195 Q721 147 793 158 Q870 156 909 220 Q936 268 938 327 Q949 356 925 386 Q919 435 894 450 Q887 500 854 533 L850 573 Q877 586 899 613 L953 658 Q1000 692 1013 750 L1044 1024Z"/>
+          <path data-figur="2" d="M1044 1024 Q1037 869 1004 747 L984 713 Q995 650 1042 594 Q1044 532 1093 501 L1134 489 1152 462 Q1128 446 1134 410 Q1120 379 1148 346 L1149 303 Q1144 258 1176 215 Q1226 153 1305 167 Q1387 161 1410 221 L1435 275 Q1448 288 1426 286 Q1424 310 1451 322 L1472 329 1455 344 Q1477 368 1459 391 Q1466 438 1444 474 L1449 492 Q1497 498 1536 524 V1024Z"/>
+        </svg>
       </div>
-      <button id="overview" type="button" hidden>← Alle drei ansehen</button>
     </div>
     <h2 id="auswahlfrage">Wer sieht <em>deinem Angler</em> am ähnlichsten?</h2>
     <div class="choices" role="group" aria-labelledby="auswahlfrage">
-      <button type="button" data-angler="0" aria-pressed="false">Unter 18 <span>Jahre</span></button>
-      <button type="button" data-angler="1" aria-pressed="false">18–30 <span>Jahre</span></button>
-      <button type="button" data-angler="2" aria-pressed="false">30+ <span>Jahre</span></button>
+      <button type="button" data-angler="0" aria-controls="angeltag">Unter 18 <span>Jahre</span></button>
+      <button type="button" data-angler="1" aria-controls="angeltag">18–30 <span>Jahre</span></button>
+      <button type="button" data-angler="2" aria-controls="angeltag">30+ <span>Jahre</span></button>
     </div>
+    </div>
+    <section id="angeltag" aria-labelledby="etappen-titel" hidden>
+      <div class="reise-kopf">
+        <a id="zur-auswahl" href="#auswahl">← Anglerauswahl</a>
+        <span id="profil-name"></span>
+      </div>
+      <nav class="etappen" aria-label="Momente seines Angeltags">
+        <a>Vor dem Angeln</a><a>Am Wasser</a><a>Wieder zu Hause</a>
+      </nav>
+      <figure class="reisebild"><img id="etappen-bild" alt=""></figure>
+      <div class="szenentext">
+        <div><h2 id="etappen-titel" tabindex="-1"></h2><p id="moment-text"></p></div>
+        <aside aria-labelledby="ideen-titel">
+          <h3 id="ideen-titel">Das könnte ihm gefallen</h3>
+          <dl id="gegenstaende"></dl>
+        </aside>
+      </div>
+      <a class="weiter" id="weiter"></a>
+    </section>
     <section class="stimmen" aria-labelledby="stimmen-titel">
       <h2 id="stimmen-titel">Stimmen zum Schenken</h2>
       <ul class="stimmen-karten">

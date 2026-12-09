@@ -1,48 +1,100 @@
 import {makeWind} from './wind.js';
+import {etappen, profile} from './etappen.js';
 
-const scene=document.querySelector('#scene');
-const paper=document.querySelector('#paper');
-const overview=document.querySelector('#overview');
-const choices=[...document.querySelectorAll('[data-angler]')];
-const centers=[.185,.507,.85];
-let selected=null;
+const picker = document.querySelector('#auswahl');
+const scene = document.querySelector('#scene');
+const paper = document.querySelector('#paper');
+const journey = document.querySelector('#angeltag');
+const choices = [...picker.querySelectorAll('[data-angler]')];
+const figures = [...paper.querySelectorAll('[data-figur]')];
+const phases = [...journey.querySelectorAll('.etappen a')];
+const heading = document.querySelector('#etappen-titel');
+const illustration = document.querySelector('#etappen-bild');
+const ideas = document.querySelector('#gegenstaende');
+const next = document.querySelector('#weiter');
+let selected = null;
+
+function highlight(index) {
+  figures.forEach((figure, i) => figure.classList.toggle('beleuchtet', i === index));
+  choices.forEach((button, i) => button.classList.toggle('beleuchtet', i === index));
+}
+
+function address(index, phase) {
+  return '#angeltag/' + profile[index].id + '/' + etappen[phase];
+}
+
+choices.forEach((button, index) => {
+  const figure = figures[index];
+  [button, figure].forEach(target => {
+    target.addEventListener('pointerenter', () => highlight(index));
+    target.addEventListener('pointerleave', () => highlight(null));
+    target.addEventListener('click', () => { location.hash = address(index, 0); });
+  });
+  button.addEventListener('focus', () => highlight(index));
+  button.addEventListener('blur', () => highlight(null));
+});
+
+function route() {
+  const [section, person, moment] = location.hash.slice(1).split('/');
+  const index = profile.findIndex(entry => entry.id === person);
+  const phase = etappen.indexOf(moment);
+  if (section !== 'angeltag' || index < 0 || phase < 0) {
+    const previous = selected;
+    selected = null;
+    picker.hidden = false;
+    journey.hidden = true;
+    if (previous !== null && (!location.hash || section === 'auswahl')) {
+      choices[previous].focus({preventScroll: true});
+      picker.scrollIntoView({block: 'start'});
+    }
+    return;
+  }
+
+  selected = index;
+  const angler = profile[index];
+  const story = angler.momente[phase];
+  highlight(null);
+  document.querySelector('#profil-name').textContent = angler.name;
+  phases.forEach((link, i) => {
+    link.href = address(index, i);
+    if (i === phase) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  });
+  illustration.src = '/assets/' + story.bild + '.webp';
+  illustration.alt = story.alt;
+  heading.textContent = story.titel;
+  document.querySelector('#moment-text').textContent = story.text;
+  ideas.replaceChildren(...story.ideen.flatMap(([name, reason]) => {
+    const item = document.createElement('dt');
+    const description = document.createElement('dd');
+    item.textContent = name;
+    description.textContent = reason;
+    return [item, description];
+  }));
+  const last = phase === etappen.length - 1;
+  next.href = last ? '#auswahl' : address(index, phase + 1);
+  next.textContent = last ? 'Zur Anglerauswahl' : (phase === 0 ? 'Weiter ans Wasser' : 'Mit nach Hause');
+  picker.hidden = true;
+  journey.hidden = false;
+  heading.focus({preventScroll: true});
+  journey.scrollIntoView({block: 'start'});
+}
+
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && selected !== null) location.hash = 'auswahl';
+});
 
 function frame() {
-  const w=scene.clientWidth, h=scene.clientHeight;
-  const zoom=selected===null?1:(w<650?2.45:1.75);
-  const width=Math.max(w,h*1.5)*zoom;
-  const height=width/1.5;
-  const cx = selected === null ? .5 : centers[selected];
-  const overviewY = -Math.min((height-h)*.16,width*.014);
-  const x=Math.max(w-width,Math.min(0,w*.5-width*cx));
-  const y=selected===null?overviewY:Math.max(h-height,Math.min(0,h*.48-height*.395));
-  paper.style.transform='translate('+x+'px,'+y+'px) scale('+width/w+')';
+  const w = scene.clientWidth, h = scene.clientHeight;
+  if (!w) return;
+  const width = Math.max(w, h * 1.5);
+  const y = -Math.min((width / 1.5 - h) * .16, width * .014);
+  paper.style.transform = 'translate(' + (w - width) / 2 + 'px,' + y + 'px) scale(' + width / w + ')';
 }
-function select(index) {
-  selected=index;
-  scene.classList.toggle('focused',index!==null);
-  choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
-  overview.hidden=index===null;
-  frame();
-}
-choices.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
-paper.addEventListener('click',event=>{
-  if(selected!==null) return;
-  const rect=paper.getBoundingClientRect();
-  const fraction=(event.clientX-rect.left)/rect.width;
-  select(Math.max(0,Math.min(2,Math.floor(fraction*3))));
-});
-function showAll() {
-  if(selected===null) return;
-  const previous=selected;
-  select(null);
-  choices[previous].focus({preventScroll:true});
-}
-overview.addEventListener('click',showAll);
-document.addEventListener('keydown',event=>{if(event.key==='Escape') showAll();});
 new ResizeObserver(frame).observe(scene);
 frame();
-requestAnimationFrame(()=>paper.classList.add('ready'));
+route();
 
 const toggle=document.querySelector('#wind');
 const portrait=document.querySelector('#portrait');
@@ -62,16 +114,18 @@ function displayWind() {
   cancelAnimationFrame(request);
   last=0;
   if(!animation) return;
+  toggle.hidden=picker.hidden;
   const label=paused?'Wind starten':'Wind pausieren';
   toggle.setAttribute('aria-label',label);
   toggle.title=label;
   toggle.querySelector('.wind-label').textContent=label;
   toggle.toggleAttribute('data-paused',paused);
-  if(!paused && !document.hidden) request=requestAnimationFrame(tick);
+  if(!paused && !document.hidden && !picker.hidden) request=requestAnimationFrame(tick);
 }
 toggle.addEventListener('click',()=>{paused=!paused;displayWind();});
 preference.addEventListener('change',()=>{paused=preference.matches;displayWind();});
 document.addEventListener('visibilitychange',displayWind);
+window.addEventListener('hashchange',displayWind);
 cutouts.addEventListener('webglcontextlost',event=>{
   event.preventDefault();
   cancelAnimationFrame(request);
@@ -85,7 +139,7 @@ async function start() {
     animation=await makeWind(cutouts);
     animation.draw(clock);
     portrait.src=animation.base.src;
-    toggle.hidden=false;
+    toggle.hidden=picker.hidden;
     displayWind();
   } catch {
     portrait.src=still;

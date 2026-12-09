@@ -5,7 +5,7 @@ const canonical = '/auswahl_deines_anglers';
 const app = fs.readFileSync(path.join(__dirname, 'index.html'));
 const assets = new Map();
 const types = {'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
-const files = ['auswahl.css','auswahl.js','wind.js',...fs.readdirSync(path.join(__dirname,'assets')).map(name=>'assets/'+name)];
+const files = ['auswahl.css','auswahl.js','etappen.js','wind.js',...fs.readdirSync(path.join(__dirname,'assets')).map(name=>'assets/'+name)];
 for (const file of files) assets.set('/'+file, {body:fs.readFileSync(path.join(__dirname,file)),type:types[path.extname(file)]});
 const previous = new Set(['/angeltag','/geschenkefinder','/merkliste','/geschenkideen/kaffee-am-ufer','/geschenkideen/zeit-am-wasser','/geschenkideen/karte-vom-lieblingssee','/geschenkideen/trocken-unterwegs']);
 http.createServer((req,res)=>{
