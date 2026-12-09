@@ -1,0 +1,72 @@
+body.in-der-welt { overflow: hidden; overscroll-behavior: none; background: #302d26 }
+body.in-der-welt > header, body.in-der-welt > main { display: none }
+#welt {
+  position: fixed; inset: 0; z-index: 20; overflow: hidden; isolation: isolate;
+  background: #312e27; color: #fff7e6; touch-action: none; user-select: none;
+  cursor: grab; -webkit-tap-highlight-color: transparent; font-family: var(--sans);
+}
+#welt.zieht { cursor: grabbing }
+.welt-blick { position: absolute; inset: 0; overflow: hidden }
+.welt-kamera, .welt-ebene, .raumwand { position: absolute; transform-style: preserve-3d }
+.welt-kamera { left: 50%; top: 50%; width: 0; height: 0 }
+.welt-ebene, .raumwand { left: 0; top: 0; pointer-events: none; transform-origin: 0 0 }
+.welt-ebene img { width: 100%; height: 100%; display: block; pointer-events: none }
+.welt-ebene.kulisse img { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(0deg, transparent, #000 5%, #000 96%, transparent); mask-composite: intersect }
+.welt-ebene.schicht img { mask-image: linear-gradient(0deg, transparent, #000 3%) }
+.raumwand { background-repeat: no-repeat }
+.welt-licht { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg,#211c1a68 0%,transparent 23%,transparent 76%,#1918137a),radial-gradient(ellipse at 50% 45%,transparent 49%,#352b201e) }
+.welt-ort, .welt-ausgang, .welt-hilfe, .welt-anker, .welt-fundzettel { position: absolute; z-index: 1 }
+.welt-ort { left: max(5vw, env(safe-area-inset-left)); top: max(4vh,env(safe-area-inset-top)); pointer-events: none; text-shadow: 0 1px 14px #20190f }
+.welt-ort time { font: 600 .73rem var(--sans); letter-spacing: .18em; color: #ffebc4 }
+.welt-ort h1 { font: italic 470 clamp(2.15rem, 5vw, 4.65rem)/1 var(--serif); margin: .1em 0; letter-spacing: -.05em }
+.welt-ausgang { top: max(4vh,env(safe-area-inset-top)); right: 4vw; padding: 8px 0; color: #fff8e9; font-size: .82rem; text-decoration-color: #fff8e98c; text-underline-offset: .3em; text-shadow: 0 1px 5px #302013 }
+.welt-hilfe { bottom: max(16px,env(safe-area-inset-bottom)); width: 100%; text-align: center; font: 500 .81rem var(--sans); letter-spacing: .015em; text-shadow: 0 1px 5px #000; pointer-events: none; transition: opacity .8s }
+#welt.erkundet .welt-hilfe { opacity: 0 }
+.welt-anker { left: 0; top: 0; display: flex; align-items: center; justify-content: center; min-width: 46px; height: 48px; color: #fff8e4; text-decoration: none; text-shadow: 0 1px 4px #301c0e,0 1px 15px #382819; cursor: pointer; white-space: nowrap; will-change: transform }
+.welt-anker .punkt { width: 14px; height: 14px; flex: none; background: #ffe3a1; border-radius: 50%; border: 3px double #674325; outline: 1px solid #fff4d5; box-shadow: 0 0 0 5px #fff0c72c,0 2px 6px #3826198f }
+.welt-anker .fahne { position: absolute; bottom: calc(50% + 15px); left: 50%; transform: translateX(-50%) rotate(-2deg); transform-origin: center bottom; padding: 2px 8px 3px; background: #ffeed0; color: #493328; text-shadow: none; clip-path: polygon(1% 7%,95% 0,100% 13%,99% 94%,4% 100%,0 87%); font: italic 490 .96rem var(--serif); box-shadow: 1px 2px 3px #24180c }
+.welt-anker.weg .punkt { width: 11px; height: 11px; transform: rotate(45deg); border-radius: 1px; background: #f3d09a }
+.welt-anker.weg .fahne { color: #fff9e8; background: #304d46ed; padding-inline: 9px }
+.welt-anker:hover .fahne, .welt-anker:focus-visible .fahne { transform: translateX(-50%) rotate(0) scale(1.08) }
+.welt-anker.am-rand .punkt { display: none }
+.welt-anker.am-rand .fahne { bottom: 12px; opacity: .9; font-size: .85rem }
+#welt a:focus-visible { outline: 2px solid #fff3bd; outline-offset: 3px }
+.welt-fundzettel {
+  left: 50%; bottom: max(7%,32px); transform: translateX(-50%) rotate(-1.5deg);
+  width: max-content; max-width: calc(100% - 36px); padding: 15px 25px 13px 30px;
+  color: #3a392d; background: #f8eaca url('/assets/faser.webp') repeat;
+  background-blend-mode: soft-light; box-shadow: 2px 5px 12px #291b1770; border-radius: 2px 6px 3px 1px;
+}
+.welt-fundzettel::before { content: ''; position: absolute; top: 10px; left: 11px; border-radius: 50%; width: 5px; height: 5px; background: #aa8555; box-shadow: inset 1px 1px 2px #503821 }
+.welt-fundzettel strong, .welt-fundzettel span { display: block }
+.welt-fundzettel strong { font: 550 1.45rem var(--serif) }
+.welt-fundzettel span { font-size: .88rem; margin-block: 4px 6px }
+.welt-fundzettel a { color: #6a402b; font-size: .83rem; text-underline-offset: .2em; display: inline-flex; align-items: center; min-height: 36px }
+.welt-schleier { position: absolute; inset: 0; pointer-events: none; z-index: 4; background: #453b2f; opacity: 0; transition: opacity .26s }
+#welt.wechselt .welt-schleier { opacity: 1 }
+.welt-unsichtbar { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
+.welt-ebene.schwingt img { transform-origin: 13% 100%; animation: papierwind 4.2s ease-in-out infinite alternate }
+.welt-ebene.atmet img { transform-origin: 50% 80%; animation: atmen 4.1s ease-in-out infinite alternate }
+.welt-ebene i { display: block; width: 100%; height: 100%; background: #ffdfa2; border-radius: 65% 35%; animation: staub 6s ease-in-out infinite alternate }
+.welt-ebene.ringe i { background: transparent; border: 1.8px solid #ffebbb; border-radius: 50%; animation: kreise 3.8s ease-out infinite }
+@keyframes papierwind { from { transform: rotate(-2deg) skewX(-1deg) } to { transform: rotate(3deg) skewX(2deg) } }
+@keyframes atmen { to { transform: translateY(-1.6px) scaleY(1.003) } }
+@keyframes staub { from { opacity: .1; transform: translate(-2px,4px) } 60% {opacity:.72} to { opacity: .15; transform:translate(5px,-12px) } }
+@keyframes kreise { from { transform:scale(.35); opacity:.7 } to { transform:scale(1.35); opacity:0 } }
+@media (max-width: 650px) { .welt-ort { left: 18px; top: max(20px,env(safe-area-inset-top)) } .welt-ausgang { right: 18px; top: max(18px,env(safe-area-inset-top)) } }
+@media (prefers-reduced-motion: reduce) { #welt *, #welt *::before { animation: none !important; transition-duration: 0s !important } }
+
+.welt-ort h1:focus { outline: none }
+.welt-anker.stimme { width: clamp(52px, 8vw, 110px); height: clamp(65px, 13vh, 105px) }
+.stimme .punkt { opacity: 0 }
+.stimme .fahne { opacity: 0; transition: opacity .16s }
+.stimme:hover .fahne, .stimme:focus-visible .fahne { opacity: 1 }
+.welt-stimme {
+  position: absolute; bottom: 11%; left: 50%; transform: translateX(-50%);
+  z-index: 2; width: max-content; max-width: 88%; text-align: center;
+  font: italic 500 clamp(1.1rem, 2.4vw, 1.8rem)/1.2 var(--serif);
+  color: #fff7e2; text-shadow: 0 1px 5px #302013, 0 2px 12px #231912;
+  pointer-events: none;
+}
+#welt.spricht .welt-fundzettel { visibility: hidden }
+.welt-blick { background: #67513d }

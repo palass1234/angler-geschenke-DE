@@ -1,4 +1,5 @@
 import {makeWind} from './wind.js';
+import {makePaperWorld} from './papierwelt.js';
 import {etappen, profile} from './etappen.js';
 
 const picker = document.querySelector('#auswahl');
@@ -12,6 +13,7 @@ const heading = document.querySelector('#etappen-titel');
 const illustration = document.querySelector('#etappen-bild');
 const ideas = document.querySelector('#gegenstaende');
 const next = document.querySelector('#weiter');
+const world = makePaperWorld(document.querySelector('#welt'));
 let selected = null;
 
 function highlight(index) {
@@ -38,6 +40,15 @@ function route() {
   const [section, person, moment] = location.hash.slice(1).split('/');
   const index = profile.findIndex(entry => entry.id === person);
   const phase = etappen.indexOf(moment);
+  if (section === 'angeltag' && index === 0 && phase >= 0) {
+    selected = 0;
+    picker.hidden = true;
+    journey.hidden = true;
+    highlight(null);
+    world.show(phase);
+    return;
+  }
+  world.hide();
   if (section !== 'angeltag' || index < 0 || phase < 0) {
     const previous = selected;
     selected = null;

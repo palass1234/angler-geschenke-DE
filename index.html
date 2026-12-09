@@ -10,6 +10,7 @@
   <meta property="og:image" content="https://angler-geschenke.de/assets/begegnung.webp">
   <link rel="icon" href="/assets/pose-am-see.svg">
   <link rel="stylesheet" href="/auswahl.css">
+  <link rel="stylesheet" href="/papierwelt.css">
   <script type="module" src="/auswahl.js"></script>
 </head>
 <body>
@@ -42,7 +43,7 @@
     </div>
     <h2 id="auswahlfrage">Wer sieht <em>deinem Angler</em> am ähnlichsten?</h2>
     <div class="choices" role="group" aria-labelledby="auswahlfrage">
-      <button type="button" data-angler="0" aria-controls="angeltag">Unter 18 <span>Jahre</span></button>
+      <button type="button" data-angler="0" aria-controls="welt">Unter 18 <span>Jahre</span></button>
       <button type="button" data-angler="1" aria-controls="angeltag">18–30 <span>Jahre</span></button>
       <button type="button" data-angler="2" aria-controls="angeltag">30+ <span>Jahre</span></button>
     </div>
@@ -80,5 +81,19 @@
       </ul>
     </section>
   </main>
+  <section id="welt" aria-labelledby="welt-ortsname" aria-describedby="welt-tasten" hidden>
+    <div class="welt-blick" aria-hidden="true"><div class="welt-kamera"></div></div>
+    <div class="welt-licht" aria-hidden="true"></div>
+    <div class="welt-ort"><time></time><h1 id="welt-ortsname" tabindex="-1"></h1></div>
+    <a class="welt-ausgang" href="#auswahl">↶ Anglerauswahl</a>
+    <div class="welt-zonen"></div>
+    <div class="welt-fundzettel" id="fundzettel" aria-live="polite" hidden>
+      <strong></strong><span></span><a href="#fundzettel">Für ihn merken</a>
+    </div>
+    <span class="welt-stimme" id="stimme" aria-live="polite"></span>
+    <span class="welt-hilfe" aria-hidden="true"></span>
+    <span id="welt-tasten" class="welt-unsichtbar">Mit Tab Orte und Gegenstände entdecken. Mit den Pfeiltasten gehen und schauen. Escape führt zur Anglerauswahl.</span>
+    <div class="welt-schleier" aria-hidden="true"></div>
+  </section>
 </body>
 </html>
