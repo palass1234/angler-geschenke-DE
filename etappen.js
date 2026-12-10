@@ -1,7 +1,28 @@
 export const etappen = ['vorher', 'am-wasser', 'zuhause'];
 
 export const profile = [
-  { id: 'jung', name: 'Unter 18 Jahre' },
+  {
+    id: 'jung', name: 'Unter 18 Jahre', momente: [
+      {
+        titel: '„Die kleine Dose muss noch mit.“',
+        text: 'Im Flur ist es noch dunkel. Er klappt jedes Fach einmal auf, sortiert seine Lieblingsköder und lässt die Dose oben in den Rucksack gleiten. Die findet er am Ufer blind.',
+        bild: 'jung-packen', alt: 'Der junge Angler mit braunen Locken packt im Morgenlicht seine kleine Box ein. Auf der Bank liegt eine Stirnlampe.',
+        ideen: [['Eine kleine Köderbox', 'In getrennten Fächern verhaken sich seine Köder auf dem Weg zum See seltener.'], ['Eine leichte Stirnlampe', 'So hat er im dunklen Flur und später am Ufer beide Hände frei.']]
+      },
+      {
+        titel: '„Siehst du den roten Punkt?“',
+        text: 'Seine Pose steht zwischen zwei Schilfhalmen. Er rückt ein Stück zur Seite, damit du sie auch siehst. „Und woran erkenne ich einen Biss?“ Jetzt hat er dir einiges zu erzählen.',
+        bild: 'jung-ufer', alt: 'Der Jugendliche sitzt auf einer Unterlage am Schilf und beobachtet seine rot-helle Pose auf dem See.',
+        ideen: [['Ein faltbares Sitzkissen', 'Auf dem feuchten Stamm bleibt sein Platz trocken. Zusammengefaltet passt es ins Seitenfach.'], ['Handschuhe mit freien Fingerkuppen', 'Die Hände bleiben warm und er spürt die feine Schnur beim Knoten.']]
+      },
+      {
+        titel: '„Warte, das musst du sehen.“',
+        text: 'Die Stiefel sind noch nass, da sitzt ihr schon am Küchentisch. Er zeigt dir das Licht auf dem See. „Wo genau saßt du?“ Er rückt näher und fährt mit dem Finger das Ufer auf dem Foto entlang.',
+        bild: 'jung-zuhause', alt: 'Zu Hause zeigt der Jugendliche seiner Mutter ein Bild vom See. Die schmutzigen Stiefel stehen an der Tür.',
+        ideen: [['Ein kleines Fotoalbum', 'Auf der ersten Seite ist Platz für sein Lieblingsbild und einen Satz von euch beiden.'], ['Eine Schale für die Angelstiefel', 'Direkt an der Tür fängt sie Schlamm und Tropfwasser auf.']]
+      }
+    ]
+  },
   {
     id: '18-30', name: '18–30 Jahre', momente: [
       {

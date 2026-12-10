@@ -149,6 +149,7 @@ h1 {
 }
 .reise-kopf a { display: inline-flex; align-items: center; min-height: 44px; color: var(--lake); text-underline-offset: .23em }
 #profil-name { color: var(--clay); font-weight: 650 }
+#etappen-titel:focus { outline: none }
 .etappen { gap: 4px; margin-bottom: 12px; align-items: stretch }
 .etappen a {
   display: grid; place-items: center; flex: 1; text-align: center;

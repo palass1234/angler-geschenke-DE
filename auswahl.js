@@ -1,6 +1,6 @@
-import {makeWind} from './wind.js';
-import {makePaperWorld} from './papierwelt.js';
-import {etappen, profile} from './etappen.js';
+import {makeWind} from './wind.js?v=mobile-u18-1';
+import {makePaperWorld} from './papierwelt.js?v=mobile-u18-1';
+import {etappen, profile} from './etappen.js?v=mobile-u18-1';
 
 const picker = document.querySelector('#auswahl');
 const scene = document.querySelector('#scene');
@@ -13,7 +13,8 @@ const heading = document.querySelector('#etappen-titel');
 const illustration = document.querySelector('#etappen-bild');
 const ideas = document.querySelector('#gegenstaende');
 const next = document.querySelector('#weiter');
-const world = makePaperWorld(document.querySelector('#welt'));
+const paperWorldQuery = matchMedia('(min-width: 760px) and (hover: hover) and (pointer: fine)');
+const world = paperWorldQuery.matches ? makePaperWorld(document.querySelector('#welt')) : null;
 let selected = null;
 
 function highlight(index) {
@@ -40,15 +41,19 @@ function route() {
   const [section, person, moment] = location.hash.slice(1).split('/');
   const index = profile.findIndex(entry => entry.id === person);
   const phase = etappen.indexOf(moment);
-  if (section === 'angeltag' && index === 0 && phase >= 0) {
+  if (section === 'angeltag' && index === 0 && phase >= 0 && world && paperWorldQuery.matches) {
     selected = 0;
     picker.hidden = true;
     journey.hidden = true;
     highlight(null);
-    world.show(phase);
-    return;
+    try {
+      world.show(phase);
+      return;
+    } catch (error) {
+      console.error('Die Papierwelt konnte nicht gestartet werden. Die stabile Ansicht wird verwendet.', error);
+    }
   }
-  world.hide();
+  world?.hide();
   if (section !== 'angeltag' || index < 0 || phase < 0) {
     const previous = selected;
     selected = null;

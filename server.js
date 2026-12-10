@@ -18,7 +18,7 @@ http.createServer((req,res)=>{
   try {url=new URL(req.url,'http://localhost');} catch {return send(400,'text/plain','Ungültiger Pfad');}
   const p=url.pathname;
   if (p==='/'||previous.has(p)||p===canonical+'/'||(p===canonical&&(url.searchParams.has('moment')||url.searchParams.has('angler')))) return send(302,'text/plain','',{Location:canonical});
-  if (p===canonical) return send(200,'text/html; charset=utf-8',app);
+  if (p===canonical) return send(200,'text/html; charset=utf-8',app,{'Cache-Control':'no-cache'});
   if (assets.has(p)) {const asset=assets.get(p);return send(200,asset.type,asset.body,{'Cache-Control':'public, max-age=0, must-revalidate'});}
   if (p==='/robots.txt') return send(200,types['.txt'],'User-agent: *\nAllow: /\nSitemap: https://angler-geschenke.de/sitemap.xml');
   if (p==='/sitemap.xml') return send(200,'application/xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://angler-geschenke.de'+canonical+'</loc></url></urlset>');
