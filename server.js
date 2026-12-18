@@ -2,8 +2,33 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const analytics = fs.readFileSync(path.join(__dirname, 'analytics.js'));
+const partnerCSS = fs.readFileSync(path.join(__dirname,'assets/partnerlinks.css'),'utf8');
+const partnerJS = fs.readFileSync(path.join(__dirname,'assets/partnerlinks.js'),'utf8');
 const app = Buffer.from(fs.readFileSync(path.join(__dirname, 'index.html'),'utf8')
-  .replace('</title>', '</title><script defer src="/analytics.js"></script>'));
+  .replace('</title>', '</title><script defer src="/analytics.js"></script>')
+  .replace('<style>', () => '<style>'+partnerCSS+'</style><script>'+partnerJS+'</script>\n<style>')
+  .replace('function catalogue(){', `function addProducts(){
+ const cards=[...find('.list').querySelectorAll('article')]
+ for(let i=0;i<cards.length;i+=3){
+  const group=cards.slice(i,i+3)
+  const numbers=group.map(card=>card.querySelector('span').textContent)
+  for(const card of group){
+   const title=card.querySelector('b')
+   window.addGiftLinks?.(title.parentElement,title.textContent)
+  }
+  // Platz 1 bleibt auch bei drei verlinkbaren Ideen werbefrei.
+  const first=group.find(card=>!card.querySelector('.gift-links')) || group[0]
+  first.querySelector('.gift-links')?.remove()
+  if(first!==group[0]){
+   group[0].before(first)
+   group.splice(group.indexOf(first),1)
+   group.unshift(first)
+   group.forEach((card,j)=>card.querySelector('span').textContent=numbers[j])
+  }
+ }
+}
+function catalogue(){`)
+  .replace(/^( +)route\.scrollTop=0/gm, '$1addProducts()\n$1route.scrollTop=0'));
 const gzip = require('node:zlib').gzipSync(app);
 const previous = new Set(['/auswahl_deines_anglers','/index.html','/start','/start-2','/start-3','/angeltag','/geschenkefinder','/merkliste','/geschenkideen/kaffee-am-ufer','/geschenkideen/zeit-am-wasser','/geschenkideen/karte-vom-lieblingssee','/geschenkideen/trocken-unterwegs']);
 http.createServer((req,res)=>{
