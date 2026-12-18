@@ -13,11 +13,27 @@
     ["B07D8W7BWL", "Danish Endurance Wandersocken · Größe prüfen", ["Ein Paar Wandersocken", "Ein warmes Paar in Reserve"]],
     ["B0CGN4ZQJH", "ACUSHLA Merinowolldecke", ["Ein warmer Platz"]]
   ];
+  const redPerch = new Map([
+    ['Seine erste Köderbox', ['Passende Köder · Barschedition', 'barschedition']],
+    ['Hechte unter der Mitternachtssonne', ['Für die Reise · Hechtedition', 'hechtedition']]
+  ]);
   window.addGiftLinks = (node, idea) => {
     const matches = products.filter(([, , ideas]) => ideas.includes(idea));
-    if (!matches.length) return;
+    const edition = redPerch.get(idea);
+    if (!matches.length && !edition) return;
     const block = document.createElement('div');
     block.className = 'gift-links';
+    if (edition) {
+      const link = document.createElement('a');
+      link.href = 'https://red-perch.de/product/' + edition[1] + '-das-perfekte-geschenk-fuer-angler/';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = edition[0];
+      const action = document.createElement('em');
+      action.textContent = 'Bei Red Perch ansehen ↗';
+      link.append(action);
+      block.append(link);
+    }
     for (const [asin, name] of matches) {
       const link = document.createElement('a');
       link.href = 'https://www.amazon.de/dp/' + asin + '?tag=anglergeschen-21';
@@ -31,7 +47,7 @@
     }
     const note = document.createElement('div');
     note.textContent = 'Werbung · Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.';
-    block.append(note);
+    if (matches.length) block.append(note);
     node.append(block);
   };
 })();
