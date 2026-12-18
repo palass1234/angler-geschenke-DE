@@ -1,0 +1,7 @@
+.gift-links{margin-top:12px;display:grid;gap:7px;overflow-wrap:anywhere}
+.gift-links a{display:block;background:#174844;color:#fff9e9;border-radius:9px;padding:11px 14px;font:600 15px/1.35 system-ui;text-decoration:none}
+.gift-links a:hover{background:#215d55}
+.gift-links a:focus-visible{outline:3px solid #b65b24;outline-offset:2px}
+.gift-links em{display:block;color:#ffdfa8;font:500 13px/1.5 system-ui}
+.gift-links>div{font:12px/1.4 system-ui;text-align:left;color:inherit}
+#route article>div{min-width:0;flex:1}
