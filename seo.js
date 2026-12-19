@@ -124,7 +124,7 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
   const layers=require('./assets/lake-layers.json');
   for(const [key,data] of Object.entries(layers)) artwork.set(hub+'bilder/'+key+'.webp',Buffer.from(data,'base64'));
   const waves=[260,285,332,377,423].map((y,i)=>
-    `<image class="wave" href="/geschenkideen/bilder/wave${i}.webp" x="-14" y="${y-2}" width="924" height="${[78,102,100,101,98][i]}" preserveAspectRatio="none" style="--dx:${4+i*2}px;--period:${15-i*1.6}s;animation-delay:-${i*.72}s"/>`).join('');
+    `<image class="wave" href="/geschenkideen/bilder/wave${i}.webp" x="-28" y="${y-2}" width="952" height="${[78,102,100,101,98][i]}" preserveAspectRatio="none" style="--dx:${8+i*4}px;--lift:${1+i*.7}px;--period:${10-i*1.25}s;animation-delay:-${i*1.32}s"/>`).join('');
   const stage=`<div class="theatre"><svg viewBox="0 0 896 504" role="img" aria-label="Papa legt seiner Tochter beim Auswerfen am See die Hand auf die Schulter" xmlns="http://www.w3.org/2000/svg">
   <defs>
   <clipPath id="pair"><path d="M82 504L91 469 87 447 80 411 84 370 81 399 77 434 88 465 84 490 60 473 57 437 49 407 46 376 55 338 57 310 76 256 115 236 132 219Q102 191 119 153L135 135 157 126 181 134 194 155 195 171 201 170 196 184 191 208 181 225 220 258 242 317 249 292 292 275 292 260Q251 226 277 193L290 178 290 167 310 158 336 180 349 214 340 248 323 273 362 281 373 296 399 268 418 250 436 255 433 275 419 278 424 288 437 274 450 277 443 294 453 306 448 312 429 299 418 310Q411 408 358 374L370 462 373 504H246L256 468 246 456 258 389 246 370 223 371 227 431 219 444 225 504Z"/></clipPath>
@@ -151,7 +151,7 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
   @media(prefers-reduced-motion:no-preference){
   .bank{animation:openBank 1.65s cubic-bezier(.15,.7,.2,1) both}.duo{animation:rise 1.2s ease-out both}.wind{animation:sway 4s ease-in-out infinite alternate}.clouds{animation:pass 15s ease-in-out infinite alternate}.clouds.far{animation-duration:23s}.wave{animation:lake var(--period) ease-in-out infinite alternate}.bank:last-child .wind{animation-duration:5.7s}
   @keyframes openBank{from{transform:translateX(138px) rotate(10deg);transform-origin:0 504px}to{transform:translateX(0) rotate(0);transform-origin:0 504px}}
-  @keyframes rise{from{transform:translateY(340px)}}@keyframes sway{to{transform:skewX(-2deg)}}@keyframes pass{to{transform:translateX(19px)}}@keyframes lake{from{transform:translateX(calc(-1 * var(--dx)))}to{transform:translate(var(--dx),1.2px)}}
+  @keyframes rise{from{transform:translateY(340px)}}@keyframes sway{to{transform:skewX(-2deg)}}@keyframes pass{to{transform:translateX(21px)}}@keyframes lake{from{transform:translate(calc(-1 * var(--dx)),calc(-1 * var(--lift)))}to{transform:translate(var(--dx),var(--lift))}}
   }@media(prefers-reduced-motion:reduce){.theatre button{display:none}}`;
   function page(path,name,desc,body,items) {
     const trail=[['Geschenkfinder','/'],['Geschenkideen',hub]];
