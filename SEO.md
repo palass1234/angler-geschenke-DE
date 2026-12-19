@@ -1,0 +1,46 @@
+# SEO für angler-geschenke.de
+
+Stand 19.12.2026 · [Website](https://angler-geschenke.de/) · [Geschenkideen](https://angler-geschenke.de/geschenkideen/) · [Sitemap](https://angler-geschenke.de/sitemap.xml)
+
+## Ziel und Zielgruppe
+
+Wir helfen vor allem Frauen, die für ihren Partner, Sohn, Papa oder Opa ein persönliches Geschenk suchen, auch ohne Angelwissen. Unser langfristiges Ziel ist Platz 1 in der deutschen Google-Websuche für „Geschenke für Angler“ und verwandte Suchanfragen. Wirtschaftlich zählen qualifizierte Weiterleitungen an Red Perch und Amazon sowie belegte Einnahmen.
+
+**Stand der Zielerreichung** — Technische Grundlage live. Google-Indexierung, Positionen, Suchvolumen und wirtschaftlicher Erfolg sind hier noch nicht belegt. Fehlende Messwerte sind keine Nullen.
+
+## Was heute live ist
+
+| Seite | Aufgabe | Geprüft |
+|---|---|---|
+| / | Einstieg für „Geschenke für Angler“ und direkter HTML-Link zur Übersicht | Geschenkbox und Finder funktionieren |
+| /geschenkideen/ | Auswahl nach Person ohne Angelwissen | Vier vollständig verlinkte Porträts am Papiersee |
+| /geschenkideen/sohn/ | Einstieg und erste Fänge | 9 Ideen |
+| /geschenkideen/partner/ | Freund oder Mann | 12 Ideen |
+| /geschenkideen/papa/ | Auszeit und gemeinsame Zeit | 18 Ideen |
+| /geschenkideen/opa/ | Erinnerungen und Familie | 15 Ideen |
+
+Die sechs Seiten haben eigene Beschreibungen, Canonicals und JSON-LD. Die Sitemap entsteht beim Serverstart. Der Server liefert die Ideen ohne Klick und ohne JavaScript aus. Die vier Profilseiten enthalten zusammen 10 Amazon- und 2 Red-Perch-Links. In jeder Dreiergruppe bleibt Platz 1 werbefrei. Verfügbarkeit und Verkäufe sind damit nicht geprüft.
+
+## Nächste Schritte in Reihenfolge
+
+1. In der Search Console für angler-geschenke.de die Inhaberschaft und den Status der Sitemap prüfen. Falls noch nicht eingereicht, /sitemap.xml einreichen. Bei allen sechs URLs Indexstatus, von Google gewählte kanonische URL und gerendertes HTML kontrollieren. Die vorhandene Verifizierungsdatei allein belegt keine Indexierung.
+2. Ausgangswerte für Deutschland erheben. „Geschenke für Angler“, „Angler beschenken“ und „Geschenk für Angler, der schon alles hat“ einzeln prüfen. Auch Varianten wie „Ich suche ein Geschenk für Angler“ auswerten. Ähnliche Suchabsichten bündeln. Neue Seiten nur mit eigenständiger Beratung anlegen.
+3. Messlücke schließen. Die statischen Geschenkseiten laden aktuell kein analytics.js. Klicks dort sind über den Finder nicht vollständig messbar. Vor einer Erweiterung Einwilligung, direkte Einstiege und saubere Trennung vom Finder testen. Keine Klicks als Verkäufe zählen.
+4. Mobil die Ladezeit und Core Web Vitals prüfen. Bei vielen Impressionen und wenigen Klicks zuerst Titel und Suchabsicht prüfen. Wenn Besucher die Seite erreichen, aber selten zum Shop wechseln, zuerst Messung, passende Produkte und Linkziele prüfen.
+
+## Wöchentlicher Check
+
+- Search Console, Web, Deutschland. Letzte 28 vollständige verfügbare Tage gegen die 28 davor, je Suchanfrage und Zielseite. Klicks, Impressionen, CTR und durchschnittliche Position erfassen. Mobil und Desktop getrennt prüfen. Eine Durchschnittsposition ist kein Nachweis für dauerhaften Platz 1.
+- GA4 ausschließlich nach TRACKING.md auswerten. Zuerst finder_2 prüfen. Organische Einstiege, erreichte Ideen und Sitzungen mit shop_outbound nach Zielshop mit Nenner dokumentieren. Testverkehr separat ausweisen. Einwilligung und Datenlücken nennen.
+- Einnahmen je 1.000 organische Sitzungen nur mit vergleichbarer Zuordnung aus Partner- und Shopberichten berechnen. Sonst getrennt berichten. Keine personenbezogenen Daten oder vertraulichen Rohberichte in GitHub ablegen.
+
+## Änderungsverlauf und Übergabe
+
+Nach jeder Änderung oder Auswertung eine Zeile ergänzen und den aktuellen Stand oben aktualisieren. Geplante Arbeit und verifizierte Ergebnisse trennen. Bei fehlendem Zugriff die offene Prüfung benennen. Kein automatischer Bericht eingerichtet.
+
+| Datum | Änderung und Beleg | Ergebnis | Nächster Test |
+|---|---|---|---|
+| 19.12.2026 | [HTML-Seiten und Sitemap](https://github.com/palass1234/angler-geschenke-DE/commit/6c98feabedf444cebbfe00d51f554735e7b71470) | 6 Sitemap-URLs und 54 Ideen live geprüft | Indexstatus aller sechs URLs |
+| 19.12.2026 | [Paper-Cut-Übersicht](https://github.com/palass1234/angler-geschenke-DE/commit/35118c412ec56834a449cb0b22cd8b6de9633a1f) | Vier Karten samt Rückwegen bei 390 px geprüft, vier Spalten bei 1280 px | Mobile Ladezeit und Nutzung nach Messfreigabe |
+
+Für neue Einträge bitte Datum, Commit oder Datenquelle, Zeitraum, Befund, offene Frage und nächsten Test angeben.
