@@ -115,19 +115,22 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
     return `<article style="--i:${i};--pos:${pos};--tint:${tint};--ink:${ink};--turn:${turn}"><a href="${g.path}"><span class="face" aria-hidden="true"></span><div class="paper"><h2>${label}</h2><p>${copy}</p><strong>${g.gifts.flat().length} Ideen ansehen →</strong></div></a></article>`;
   }).join('')}</div></main>
 <footer><a href="/">Geschenkfinder</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>`;
-  const papaIntro=`<aside aria-label="Unser Geschenktipp" style="background:#dcece3;border-radius:18px;padding:clamp(18px,4vw,32px);margin:24px 0">
-<h2 style="margin-top:0">Papa hat schon alles? Schenk ihm einen Morgen zu zweit.</h2>
-<p>Er erzählt dir immer wieder von seinem Lieblingsplatz? Lass ihn dir zeigen, was ihn morgens so früh ans Wasser zieht. Du brauchst dafür weder eine eigene Rute noch Angelwissen.</p>
-<p><strong>Für deine Karte</strong></p>
-<blockquote style="margin:0 0 20px;border-left:3px solid #34786c;padding-left:16px;font:1.3rem/1.45 Georgia,serif">„Papa, am Samstag, den ___, hole ich dich um ___ Uhr ab. Du zeigst mir deinen Lieblingsplatz. Ich bringe Kaffee und deine Lieblingsbrötchen mit. Und dann erzählst du mir, wie du deinen allerersten Fisch gefangen hast.“</blockquote>
-<p><strong>Er genießt die Ruhe allein?</strong> Dann halte ihm den Vormittag frei und pack ihm das Frühstück ein. <a href="#idee-4">Ideen für seine Auszeit</a></p>
-<nav aria-label="Geschenk auswählen"><a href="#ideen">Alle ${groups.find(g=>g.path===hub+'papa/').gifts.flat().length} Ideen ansehen ↓</a><a href="/">Noch unsicher? Zum Geschenkfinder →</a></nav>
-</aside>`;
+  const papa=hub+'papa/';
+  const trip=papa+'angeltag-verschenken/';
+  const photo=source.match(/const dadPictures=\['data:image\/webp;base64,([^']+)'/);
+  const picture=photo?'/bilder/'+require('node:crypto').createHash('sha256').update(Buffer.from(photo[1],'base64')).digest('hex').slice(0,24)+'.webp':'';
   function page(path,name,desc,body,items) {
     const trail=[['Geschenkfinder','/'],['Geschenkideen',hub]];
+    if(path===trip) trail.push(['Für Papa',papa]);
     if(path!==hub) trail.push([name,path]);
     const data={'@type':'CollectionPage',name,description:desc,url:base+path,inLanguage:'de',mainEntity:list(items),
       breadcrumb:{'@type':'BreadcrumbList',itemListElement:trail.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:base+url}))}};
+    if(path===trip){
+      data['@type']='Article';
+      delete data.mainEntity;
+      data.headline=name;
+      if(picture)data.image=base+picture;
+    }
     pages.set(path,`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(name)} · Angler-Geschenke.de</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${base+path}">${json(data)}
 <style>${path===hub?lakeStyle:`
@@ -137,9 +140,10 @@ h1,h2,h3{font:normal 1.55rem/1.12 Georgia,serif;text-wrap:balance}h1{font-size:c
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px}.hub{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:32px}
 article{background:#fffcf5;padding:24px;border:1px solid #e1d4b8;border-radius:18px}article h2{margin:0 0 16px;font-size:27px}
 .shop{display:block;background:#174844;color:#fff9e9;padding:12px;border-radius:10px;font:600 15px/1.45 system-ui;margin:10px 0;text-decoration:none}.shop:hover{background:#215d55;color:white}small{display:block;font-size:13px}
+${path===trip?'main{max-width:780px;margin:auto}main p{max-width:none}main h2{clear:both}blockquote{margin:20px 0;background:#dcece3;padding:24px;border-radius:16px;font:1.35rem/1.5 Georgia,serif}@media(max-width:680px){main img{float:none!important;display:block;margin:0 auto 20px!important}}':''}
 footer{margin:48px 0 24px;border-top:1px solid #cbbfa9;padding-top:20px}
 `}</style></head><body>${path===hub?body:`<nav aria-label="Brotkrumen">${trail.map(([t,u])=>u===path?esc(t):'<a href="'+u+'">'+esc(t)+'</a>').join(' / ')}</nav>
-<main><h1>${esc(name)}</h1>${path===hub+'papa/'?papaIntro+'<div id="ideen">'+body+'</div>':'<p>'+esc(desc)+'</p>'+body}</main>
+<main><h1>${esc(name)}</h1>${path===trip&&picture?'<img src="'+picture+'" alt="Papa legt seiner Tochter beim Auswerfen die Hand auf die Schulter" width="504" height="504" style="float:left;width:min(100%,360px);height:auto;margin:0 5% 22px 0;border-radius:20px">':''}<p>${esc(desc)}</p>${body}</main>
 <footer><a href="/">Zum Geschenkfinder</a><a href="${hub}">Alle Ideen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>`}</body></html>`);
   }
   page(hub,total+' Geschenkideen für Angler','Für wen suchst du ein Geschenk? Wähle die Person und vergleiche Ideen für gemeinsame Zeit, praktische Ausrüstung und Erinnerungen ans Wasser.',
@@ -158,8 +162,26 @@ footer{margin:48px 0 24px;border-top:1px solid #cbbfa9;padding-top:20px}
         return `<article id="${id}"><h3>${esc(name)}</h3><p>${esc(copy)}</p>${shop}</article>`;
       }).join('')+'</div></section>';
     }).join('');
-    page(g.path,g.path===hub+'papa/'?'Geschenke für Papa, der gerne angelt':g.title,g.description,html,items);
+    const tip=g.path===papa?`<aside style="background:#dcece3;padding:22px;border-radius:18px"><h2 style="margin-top:0">Ein Tag nur für uns beide</h2><p>Papa hat schon alles? Bring das Frühstück mit und lass dir seinen Lieblingsplatz zeigen.</p><a href="${trip}">Einen Angeltag mit Papa verschenken →</a></aside>`:'';
+    page(g.path,tip?items.length+' besondere Geschenke für Papa, der gerne angelt':g.title,g.description,tip+html,items);
   }
+  page(trip,'Einen Angeltag mit Papa verschenken',
+    'Ein Tag nur für uns beide. Papa sucht den Platz am Wasser aus, du bringst das Frühstück mit. Hier findest du einen Text für die Karte und einen Plan für euren Morgen.',
+    `<p><a href="#gutschein">Direkt zum Gutscheintext ↓</a></p>
+    <p>Wann hast du Papa zuletzt gefragt, wie er eigentlich angeln gelernt hat? Vielleicht kennst du die Geschichte von seinem größten Fisch schon auswendig. Aber weißt du auch, wer ihm den ersten Knoten gezeigt hat?</p>
+    <h2>Woran du merkst, dass er sich über Gesellschaft freut</h2>
+    <p>Wenn Papa dir nach jedem Ausflug ein Foto vom See schickt und sagt „Da musst du mal mitkommen“, ist das deine Einladung. Sag ihm diesmal gleich, wann du kannst. Genau das macht aus „irgendwann mal“ einen gemeinsamen Samstag.</p>
+    <p>Geht er ans Wasser, weil er dort endlich ein paar Stunden für sich hat? Dann verabredet euch erst zum Frühstück am Ende seiner Runde. Oder <a href="${papa}#idee-4">schenk ihm einen freien Sonntag</a>.</p>
+    <h2 id="gutschein">Ein Gutschein für euren Angeltag</h2>
+    <blockquote>Papa, diesmal komme ich mit! Am ___ hole ich dich um ___ Uhr ab. Du zeigst mir deinen Lieblingsplatz, ich bringe Kaffee und deine Lieblingsbrötchen mit. Und wenn kein Fisch anbeißt, habe ich dich endlich mal für mich. Falls es in Strömen regnet, nehmen wir den ___.</blockquote>
+    <p>Schreib die Einladung auf die Rückseite eines alten Fotos von euch beiden. Wenn du keins hast, zeichne zwei kleine Kaffeebecher auf die Karte. Auf jeden kommt ein Vorname.</p>
+    <h2>So könnte euer Morgen aussehen</h2>
+    <p><strong>Am Vorabend</strong> fragst du Papa, wann er am liebsten losfährt und wie weit ihr zu Fuß geht. Pack zwei Becher, eine Thermoskanne, eine Sitzunterlage und eine warme Schicht mehr ein. Denk an eine Tüte für den Müll.</p>
+    <p><strong>Am Wasser</strong> lass dir zeigen, wo du sitzen kannst, ohne beim Auswerfen im Weg zu sein. Du kannst einfach zuschauen. Möchtest du selbst angeln, kläre vorher beim örtlichen Angelverein oder Gewässerbetreiber, welche Erlaubnisse du dafür brauchst.</p>
+    <p><strong>Vor dem Heimweg</strong> macht ein Foto von euch beiden am Ufer. Schreib später Ort und Datum darunter und schick es Papa mit deiner liebsten Erinnerung an den Morgen.</p>
+    <h2>Was kostet der gemeinsame Angeltag?</h2>
+    <p>Ein Beispiel für zwei am vertrauten See, wenn Papa dort schon angeln darf und du ihn begleitest. Rechne etwa 8 Euro für belegte Brötchen, 2 Euro für Kaffee aus der eigenen Küche und 5 Euro für die Fahrt. Das sind zusammen <strong>15 Euro</strong>. Parken, Gastkarten oder Leihausrüstung kommen je nach Gewässer und Vorhaben dazu.</p>
+    <p><a href="${papa}">Alle Geschenkideen für Papa ansehen →</a></p>`,[]);
   const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...pages.keys()].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>';
   return {pages,head,entry,sitemap,artwork};
 };
