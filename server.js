@@ -57,6 +57,7 @@ http.createServer((req,res)=>{
       ...(compressed ? {'Content-Encoding':'gzip'} : {})
     });
   }
+  if (p==='/google44423315ddbbe10e.html') return send(200,'text/html; charset=utf-8',fs.readFileSync(path.join(__dirname,'google44423315ddbbe10e.html')));
   if (p==='/robots.txt') return send(200,'text/plain; charset=utf-8','User-agent: *\nAllow: /\nSitemap: https://angler-geschenke.de/sitemap.xml');
   if (p==='/sitemap.xml') return send(200,'application/xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://angler-geschenke.de/</loc></url></urlset>');
   send(404,'text/html; charset=utf-8','<html lang="de"><title>Seite nicht gefunden</title><p>Hier führt kein Weg ans Wasser. <a href="/">Zur Geschenkbox</a></p></html>');
