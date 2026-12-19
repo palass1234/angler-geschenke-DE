@@ -54,6 +54,67 @@ body{background:#112f36;color:#fff4dc;overflow:auto}
 body #ideas-entry{position:static;transform:none;text-align:center;margin:20px auto}
 #plain-intro{margin:12vh auto 0;padding:20px;max-width:500px;font:22px/1.5 Georgia,serif}
 </style><p id="plain-intro">${description}</p></noscript><h1 id="ideas-entry"><a href="${hub}">${title} · Alle ${total} Ideen →</a></h1>`;
+  // Reuse the finder's original paper illustrations, even without client JavaScript.
+  const artwork=new Map();
+  function illustration(key) {
+    const marker=key+".src='data:image/webp;base64,";
+    const i=source.indexOf(marker);
+    if(i<0) return 'none';
+    const url=hub+'bilder/'+key+'.webp';
+    artwork.set(url,Buffer.from(source.slice(i+marker.length,source.indexOf("'",i+marker.length)),'base64'));
+    return 'url("'+url+'")';
+  }
+  const portraits=[
+    ['Mein Sohn','Für seinen ersten Fang und all die Abenteuer danach.','0% 0%','#ffdf94','#764017','-2deg'],
+    ['Mein Partner','Für den Mann, der beim Angeln die Zeit vergisst.','100% 0%','#ffcfb4','#853b29','1.4deg'],
+    ['Papa','Für einen Tag zu zweit, wie früher am Wasser.','0% 100%','#cbe5dc','#174f4c','-1.3deg'],
+    ['Opa','Für den, der zu jedem See eine Geschichte kennt.','100% 100%','#fce4aa','#744423','2deg']
+  ];
+  const lakeStyle=`
+*{box-sizing:border-box}
+body{margin:0;color:#142f3a;background:#133e51;font:17px/1.45 system-ui;isolation:isolate;min-height:100svh;display:flex;flex-direction:column}
+.scene{position:absolute;inset:0 0 auto;height:max(100svh,740px);overflow:hidden;z-index:-1;background:linear-gradient(#ffebce80,transparent 36%,transparent 62%,#133e51 100%),${illustration('bg')} 64% 0/cover no-repeat,#f7c695;animation:dawn .75s ease-out}
+.scene:before,.scene:after{content:'';position:absolute;bottom:-6%;width:clamp(170px,23vw,430px);height:68%;left:-9%;background:${illustration('reed')} left bottom/contain no-repeat;filter:drop-shadow(3px 4px 5px #10273655)}
+.scene:after{left:auto;right:-10%;transform:scaleX(-1) rotate(5deg);bottom:-12%}
+a{color:inherit;text-underline-offset:4px}
+nav{display:flex;justify-content:center;padding:20px 14px 0}
+nav a{font-size:15px;font-weight:600;background:#fff7e2eb;border-radius:32px;text-decoration:none;padding:11px 20px;box-shadow:0 3px 6px #64331e29}
+main{width:min(1120px,90%);margin:0 auto;text-align:center;flex:1}
+header{margin:clamp(24px,5vh,68px) auto 0;text-shadow:0 1px 5px #fff4d9,0 0 22px #ffebca}
+header p{font-weight:750;letter-spacing:.13em;text-transform:uppercase;font-size:clamp(12px,1.3vw,15px);margin:0}
+h1,h2{font:normal clamp(40px,5.25vw,80px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:12px auto;text-wrap:balance}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,28px);margin:clamp(70px,13vh,170px) auto 48px;align-items:stretch}
+article{min-width:0;animation:arrive .53s ease-out backwards;animation-delay:calc(.12s + var(--i)*.09s)}
+article a{display:flex;height:100%;flex-direction:column;text-decoration:none;filter:drop-shadow(0 8px 7px #08233559);transition:transform .23s}
+.face{display:block;position:relative;width:87%;max-width:244px;aspect-ratio:1.04;margin:0 auto -10%;background-image:${illustration('faces')};background-size:201% auto;background-position:var(--pos);background-repeat:no-repeat;transition:transform .35s}
+.paper{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding:26px 15px 23px;transform:rotate(var(--turn));background:linear-gradient(165deg,var(--tint),#fff6de 74%);clip-path:polygon(0 3%,12% 2%,23% 3%,44% 1%,60% 2%,78% 0,87% 2%,100% 1%,99% 54%,100% 98%,78% 97%,60% 100%,38% 98%,16% 99%,0 97%,1% 55%)}
+.paper:before{content:'';position:absolute;width:34%;height:17px;top:0;background:#fff5da9c;transform:rotate(-5deg);box-shadow:0 1px 3px #87602722}
+h2{font-size:clamp(26px,2.55vw,37px);margin:0 0 10px}
+article p{font-size:clamp(16px,1.3vw,18px);margin:0 auto 18px;max-width:23ch;text-wrap:pretty}
+strong{margin-top:auto;color:var(--ink);font-size:16px;border-bottom:1px solid}
+article a:focus-visible,nav a:focus-visible{outline:4px solid white;outline-offset:4px;box-shadow:0 0 0 8px #18394a}
+@media(hover:hover){article a:hover{transform:translateY(-7px)}article a:hover .face{transform:scale(1.05) rotate(var(--turn))}}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;color:#fff4dc;background:#113648;padding:19px 16px;font-size:15px}
+@keyframes dawn{from{opacity:.55;transform:translateY(8px)}}
+@keyframes arrive{from{opacity:0;transform:translateY(20px)}}
+@media(max-width:900px){
+main{width:min(94%,610px)}.cards{grid-template-columns:repeat(2,1fr);margin:58px auto 34px;gap:22px 12px}
+.scene{height:850px;background-position:center,61% top}.scene:before,.scene:after{bottom:0;opacity:.72}
+header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
+.face{width:82%;max-width:175px}.paper{padding:21px 10px 19px}article p{font-size:16px;margin-bottom:12px}h2{font-size:clamp(23px,5.9vw,31px)}
+}
+@media(max-width:480px){nav{padding-top:12px}header{margin-top:19px}h1{max-width:9em}.cards{margin-top:40px}strong{font-size:15px}.scene{background-position:center,61% 0;background-size:100% 100%,auto 100%;background-color:#133e51}.paper{padding-inline:8px}}
+@media(max-width:339px){.cards{grid-template-columns:1fr;max-width:245px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+`;
+  const welcome=`<div class="scene" aria-hidden="true"></div>
+<nav><a href="/">← Zum Geschenkfinder</a></nav>
+<main><header><p>${total} Geschenkideen für Angler</p><h1>Wem möchtest du eine Freude machen?</h1></header>
+<div class="cards">${groups.map((g,i)=>{
+    const [label,copy,pos,tint,ink,turn]=portraits[i];
+    return `<article style="--i:${i};--pos:${pos};--tint:${tint};--ink:${ink};--turn:${turn}"><a href="${g.path}"><span class="face" aria-hidden="true"></span><div class="paper"><h2>${label}</h2><p>${copy}</p><strong>${g.gifts.flat().length} Ideen ansehen →</strong></div></a></article>`;
+  }).join('')}</div></main>
+<footer><a href="/">Geschenkfinder</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>`;
   function page(path,name,desc,body,items) {
     const trail=[['Geschenkfinder','/'],['Geschenkideen',hub]];
     if(path!==hub) trail.push([name,path]);
@@ -61,7 +122,7 @@ body #ideas-entry{position:static;transform:none;text-align:center;margin:20px a
       breadcrumb:{'@type':'BreadcrumbList',itemListElement:trail.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:base+url}))}};
     pages.set(path,`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(name)} · Angler-Geschenke.de</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${base+path}">${json(data)}
-<style>
+<style>${path===hub?lakeStyle:`
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:24px clamp(18px,5vw,64px);background:#faf4e7;color:#123b40;font:17px/1.6 system-ui;overflow-wrap:anywhere}
 nav,footer{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}a{color:#874022;text-underline-offset:4px}a:hover{color:#13645c}
 h1,h2,h3{font:normal 1.55rem/1.12 Georgia,serif;text-wrap:balance}h1{font-size:clamp(36px,6vw,68px);margin:56px 0 16px}h2{font-size:clamp(26px,4vw,36px);margin:48px 0 18px}h3{margin:0 0 12px}p{max-width:62ch;margin:0 0 18px}
@@ -69,12 +130,12 @@ h1,h2,h3{font:normal 1.55rem/1.12 Georgia,serif;text-wrap:balance}h1{font-size:c
 article{background:#fffcf5;padding:24px;border:1px solid #e1d4b8;border-radius:18px}article h2{margin:0 0 16px;font-size:27px}
 .shop{display:block;background:#174844;color:#fff9e9;padding:12px;border-radius:10px;font:600 15px/1.45 system-ui;margin:10px 0;text-decoration:none}.shop:hover{background:#215d55;color:white}small{display:block;font-size:13px}
 footer{margin:48px 0 24px;border-top:1px solid #cbbfa9;padding-top:20px}
-</style></head><body><nav aria-label="Brotkrumen">${trail.map(([t,u])=>u===path?esc(t):'<a href="'+u+'">'+esc(t)+'</a>').join(' / ')}</nav>
+`}</style></head><body>${path===hub?body:`<nav aria-label="Brotkrumen">${trail.map(([t,u])=>u===path?esc(t):'<a href="'+u+'">'+esc(t)+'</a>').join(' / ')}</nav>
 <main><h1>${esc(name)}</h1><p>${esc(desc)}</p>${body}</main>
-<footer><a href="/">Zum Geschenkfinder</a><a href="${hub}">Alle Ideen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer></body></html>`);
+<footer><a href="/">Zum Geschenkfinder</a><a href="${hub}">Alle Ideen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>`}</body></html>`);
   }
   page(hub,total+' Geschenkideen für Angler','Für wen suchst du ein Geschenk? Wähle die Person und vergleiche Ideen für gemeinsame Zeit, praktische Ausrüstung und Erinnerungen ans Wasser.',
-    '<div class="grid hub">'+groups.map(g=>`<article><h2><a href="${g.path}">${g.title}</a></h2><p>${g.description}</p><a href="${g.path}">${g.gifts.flat().length} Ideen ansehen →</a></article>`).join('')+'</div>',
+    welcome,
     groups.map(g=>({name:g.title,url:base+g.path})));
   for(const g of groups) {
     const items=[];
@@ -92,5 +153,5 @@ footer{margin:48px 0 24px;border-top:1px solid #cbbfa9;padding-top:20px}
     page(g.path,g.title,g.description,html,items);
   }
   const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...pages.keys()].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>';
-  return {pages,head,entry,sitemap};
+  return {pages,head,entry,sitemap,artwork};
 };
