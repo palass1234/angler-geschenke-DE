@@ -6,7 +6,7 @@ Stand 19.12.2026 · [Website](https://angler-geschenke.de/) · [Geschenkideen](h
 
 Wir helfen vor allem Frauen, die für ihren Partner, Sohn, Papa oder Opa ein persönliches Geschenk suchen, auch ohne Angelwissen. Unser langfristiges Ziel ist Platz 1 in der deutschen Google-Websuche für „Geschenke für Angler“ und verwandte Suchanfragen. Wirtschaftlich zählen qualifizierte Weiterleitungen an Red Perch und Amazon sowie belegte Einnahmen.
 
-**Stand der Zielerreichung** — Technische Grundlage live. Google-Indexierung, Positionen, Suchvolumen und wirtschaftlicher Erfolg sind hier noch nicht belegt. Fehlende Messwerte sind keine Nullen.
+**Google Search Console am 19.12.2026** — Sitemap erneut eingereicht, erfolgreich gelesen, 6 statt 1 URL erkannt. Bei den Einzelprüfungen waren 0 von 6 URLs indexiert. Google hat die Anträge für Übersicht und vier Profile bestätigt. Positionen und wirtschaftlicher Erfolg bleiben offen.
 
 ## Was heute live ist
 
@@ -23,7 +23,7 @@ Die sechs Seiten haben eigene Beschreibungen, Canonicals und JSON-LD. Die Sitema
 
 ## Nächste Schritte in Reihenfolge
 
-1. In der Search Console für angler-geschenke.de die Inhaberschaft und den Status der Sitemap prüfen. Falls noch nicht eingereicht, /sitemap.xml einreichen. Bei allen sechs URLs Indexstatus, von Google gewählte kanonische URL und gerendertes HTML kontrollieren. Die vorhandene Verifizierungsdatei allein belegt keine Indexierung.
+1. Startseite nach einigen Stunden erneut live testen und bei Erfolg Indexierung beantragen. Danach alle sechs URLs erneut im Google-Index prüfen und Crawling-Datum sowie gewählte kanonische URL festhalten. Bestätigte Anträge für unveränderte Seiten nicht wiederholen.
 2. Ausgangswerte für Deutschland erheben. „Geschenke für Angler“, „Angler beschenken“ und „Geschenk für Angler, der schon alles hat“ einzeln prüfen. Auch Varianten wie „Ich suche ein Geschenk für Angler“ auswerten. Ähnliche Suchabsichten bündeln. Neue Seiten nur mit eigenständiger Beratung anlegen.
 3. Messlücke schließen. Die statischen Geschenkseiten laden aktuell kein analytics.js. Klicks dort sind über den Finder nicht vollständig messbar. Vor einer Erweiterung Einwilligung, direkte Einstiege und saubere Trennung vom Finder testen. Keine Klicks als Verkäufe zählen.
 4. Mobil die Ladezeit und Core Web Vitals prüfen. Bei vielen Impressionen und wenigen Klicks zuerst Titel und Suchabsicht prüfen. Wenn Besucher die Seite erreichen, aber selten zum Shop wechseln, zuerst Messung, passende Produkte und Linkziele prüfen.
@@ -42,5 +42,7 @@ Nach jeder Änderung oder Auswertung eine Zeile ergänzen und den aktuellen Stan
 |---|---|---|---|
 | 19.12.2026 | [HTML-Seiten und Sitemap](https://github.com/palass1234/angler-geschenke-DE/commit/6c98feabedf444cebbfe00d51f554735e7b71470) | 6 Sitemap-URLs und 54 Ideen live geprüft | Indexstatus aller sechs URLs |
 | 19.12.2026 | [Paper-Cut-Übersicht](https://github.com/palass1234/angler-geschenke-DE/commit/35118c412ec56834a449cb0b22cd8b6de9633a1f) | Vier Karten samt Rückwegen bei 390 px geprüft, vier Spalten bei 1280 px | Mobile Ladezeit und Nutzung nach Messfreigabe |
+| 19.12.2026 | Search Console, Startseite | Am 29.11.2026 erfolgreich mobil gecrawlt, derzeit nicht indexiert. Zwei Anträge und der Live-Test endeten mit allgemeinem Fehler. Ursache offen. | Nach einigen Stunden erneut testen |
+| 19.12.2026 | Search Console, Übersicht und Profile | Übersicht, Sohn, Papa und Opa zunächst unbekannt, Partner gefunden. Alle fünf Anträge bestätigt. Live-Test der Übersicht erfolgreich, alle vier Profil-Links im Google-HTML erkannt. | Indexaufnahme prüfen |
 
 Für neue Einträge bitte Datum, Commit oder Datenquelle, Zeitraum, Befund, offene Frage und nächsten Test angeben.
