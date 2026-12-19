@@ -50,6 +50,7 @@ http.createServer((req,res)=>{
   let url;
   try {url=new URL(req.url,'http://localhost');} catch {return send(400,'text/plain','Ungültiger Pfad');}
   const p=url.pathname;
+  if(seo.artwork?.has(p)) return send(200,'image/webp',seo.artwork.get(p),{'Cache-Control':'public, max-age=86400'});
   if(seo.pages.has(p+'/')) return send(301,'text/plain','',{Location:p+'/'+url.search});
   if(seo.pages.has(p)) return send(200,'text/html; charset=utf-8',seo.pages.get(p),{'Referrer-Policy':'no-referrer'});
   const legalPage=pages.get(p.replace(/\/$/,''));
