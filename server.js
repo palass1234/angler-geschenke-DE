@@ -9,7 +9,11 @@ const partnerJS = fs.readFileSync(path.join(__dirname,'assets/partnerlinks.js'),
   .replace('Bei Red Perch ansehen', 'Eigenwerbung · Bei Red Perch ansehen')
   .replace('Bei Amazon ansehen', 'Werbung · Bei Amazon ansehen')
   .replaceAll("link.target =", "link.referrerPolicy = 'no-referrer'; link.target =");
-const app = Buffer.from(fs.readFileSync(path.join(__dirname, 'index.html'),'utf8')
+const source = fs.readFileSync(path.join(__dirname, 'index.html'),'utf8');
+const seo = require('./seo.js')(source,partnerJS);
+const app = Buffer.from(source
+  .replace(/<meta name="description"[^>]*>/,()=>seo.head)
+  .replace('</html>',()=>seo.entry+'</html>')
   .replace('</html>',()=>footer+'</html>')
   .replace('</title>', '</title><script defer src="/analytics.js"></script>')
   .replace('<style>', () => '<style>'+partnerCSS+'</style><script>'+partnerJS+'</script>\n<style>')
@@ -46,8 +50,14 @@ http.createServer((req,res)=>{
   let url;
   try {url=new URL(req.url,'http://localhost');} catch {return send(400,'text/plain','Ungültiger Pfad');}
   const p=url.pathname;
+  if(seo.pages.has(p+'/')) return send(301,'text/plain','',{Location:p+'/'+url.search});
+  if(seo.pages.has(p)) return send(200,'text/html; charset=utf-8',seo.pages.get(p),{'Referrer-Policy':'no-referrer'});
   const legalPage=pages.get(p.replace(/\/$/,''));
-  if(legalPage) return send(200,'text/html; charset=utf-8',legalPage,{'Referrer-Policy':'no-referrer'});
+  if(legalPage) {
+    const key=p.replace(/\/$/,'');
+    const desc=key==='/impressum'?'Anbieter, Kontakt und Hinweise zur Werbung und zu Partnerlinks auf angler-geschenke.de.':'Informationen zu Datenschutz, Hosting, Statistik und deinen Einwilligungen auf angler-geschenke.de.';
+    return send(200,'text/html; charset=utf-8',legalPage.replace('</title>',`</title><meta name="description" content="${desc}"><link rel="canonical" href="https://angler-geschenke.de${key}">`),{'Referrer-Policy':'no-referrer'});
+  }
   if (p==='/analytics.js') return send(200,'text/javascript; charset=utf-8',analytics,{'Cache-Control':'no-cache'});
   if (previous.has(p.replace(/\/$/,''))) return send(301,'text/plain','',{Location:'/'+url.search});
   if (p==='/') {
@@ -59,7 +69,7 @@ http.createServer((req,res)=>{
   }
   if (p==='/google44423315ddbbe10e.html') return send(200,'text/html; charset=utf-8',fs.readFileSync(path.join(__dirname,'google44423315ddbbe10e.html')));
   if (p==='/robots.txt') return send(200,'text/plain; charset=utf-8','User-agent: *\nAllow: /\nSitemap: https://angler-geschenke.de/sitemap.xml');
-  if (p==='/sitemap.xml') return send(200,'application/xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://angler-geschenke.de/</loc></url></urlset>');
+  if (p==='/sitemap.xml') return send(200,'application/xml',seo.sitemap);
   send(404,'text/html; charset=utf-8','<html lang="de"><title>Seite nicht gefunden</title><p>Hier führt kein Weg ans Wasser. <a href="/">Zur Geschenkbox</a></p></html>');
 }).listen(Number(process.env.PORT||3000),'0.0.0.0');
 
