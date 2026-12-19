@@ -11,7 +11,40 @@ const partnerJS = fs.readFileSync(path.join(__dirname,'assets/partnerlinks.js'),
   .replaceAll("link.target =", "link.referrerPolicy = 'no-referrer'; link.target =");
 const source = fs.readFileSync(path.join(__dirname, 'index.html'),'utf8');
 const seo = require('./seo.js')(source,partnerJS);
-const app = Buffer.from(source
+// Keep the original finder intact for SEO extraction. Serve its artwork separately.
+const {createHash}=require('node:crypto');
+const images=new Map();
+const finder=source
+  .replace(/const boy=new Image\(\),shed=new Image\(\)\s+boy\.src='[^']+'\s+shed\.src='[^']+'\s+const readyRoom=Promise\.all\(\[boy\.decode\(\),shed\.decode\(\)\]\)/,'')
+  .replace(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g,(_,data)=>{
+    const bytes=Buffer.from(data,'base64');
+    const id=createHash('sha256').update(bytes).digest('hex').slice(0,24);
+    const url='/bilder/'+id+'.webp';
+    images.set(url,bytes);
+    return url;
+  })
+  .replaceAll('.map(src=>{const img=new Image();img.src=src;return img})',
+    source.includes('await Promise.all(profile.pictures.map(img=>img.decode()))')
+      ? '.map(src=>{const img=new Image();img.dataset.src=src;return img})'
+      : '$&')
+  .replace('await Promise.all(profile.pictures.map(img=>img.decode()))',`
+    try {
+      await Promise.all(profile.pictures.map(img=>{
+        if(img.dataset.src && !img.naturalWidth) img.src=img.dataset.src
+        return img.decode()
+      }))
+    } catch {
+      if(index===selectedIndex && !lake.inert && !phase && !direction)
+        location.assign('/geschenkideen/'+['sohn','partner','papa','opa'][selectedIndex]+'/')
+      return
+    }`)
+  .replace('loaded=true;resize();go(0)})',
+    `loaded=true;resize();go(index)}).catch(()=>{
+      const fallback=()=>{if(!lake.inert) location.assign('/geschenkideen/')}
+      new MutationObserver(fallback).observe(lake,{attributes:true,attributeFilter:['inert']})
+      fallback()
+    })`);
+const app = Buffer.from(finder
   .replace(/<meta name="description"[^>]*>/,()=>seo.head)
   .replace('</html>',()=>seo.entry+'</html>')
   .replace('</html>',()=>footer+'</html>')
@@ -50,6 +83,7 @@ http.createServer((req,res)=>{
   let url;
   try {url=new URL(req.url,'http://localhost');} catch {return send(400,'text/plain','Ungültiger Pfad');}
   const p=url.pathname;
+  if(images.has(p)) return send(200,'image/webp',images.get(p),{'Cache-Control':'public, max-age=31536000, immutable'});
   if(seo.artwork?.has(p)) return send(200,'image/webp',seo.artwork.get(p),{'Cache-Control':'public, max-age=86400'});
   if(seo.pages.has(p+'/')) return send(301,'text/plain','',{Location:p+'/'+url.search});
   if(seo.pages.has(p)) return send(200,'text/html; charset=utf-8',seo.pages.get(p),{'Referrer-Policy':'no-referrer'});
