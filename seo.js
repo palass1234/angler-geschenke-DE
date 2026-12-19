@@ -218,6 +218,8 @@ ${path===trip?paperStyle:""}`}</style></head><body>${path===hub?body:`<nav aria-
     <h2>Schenk Papa die Tageskarte für einen neuen See</h2>
     <p>Für seinen Lieblingssee hat Papa vielleicht schon eine Jahreskarte. Aber gibt es da diesen einen See, an dem er schon immer mal angeln wollte? Dann besorg ihm die Tageskarte und leg sie zu deiner Einladung. „Papa, diesmal geht’s an den See, von dem du mir immer erzählst.“</p>
     <p>An manchen Gewässern kostet eine Tageskarte für Papa <strong>10 bis 15 Euro</strong>. Mit Frühstück und Fahrt aus unserem Beispiel kommt ihr dann auf <strong>25 bis 30 Euro</strong> für euch beide, wenn du ihn begleitest und nur Papa angelt.</p>
+    <h3>Wo bekommst du die Gastkarte für Papa?</h3>
+    <p>Schau bei <a href="https://fiskado.de/">Fiskado</a> nach, ob Papas Wunschgewässer dabei ist. Wird beim Kauf eine Fischereischeinnummer abgefragt, ist die von Papa gemeint, wenn er angelt. Für den <a href="https://fiskado.de/informationen-zum-kartenkauf/">Kartenkauf bei Fiskado</a> müssen die erforderlichen Nachweise, etwa der Fischereischein, hochgeladen werden.</p>
     <p>Frag vor dem Kauf beim Angelverein oder der Ausgabestelle nach, was die Karte für euren Termin kostet und ob du sie für Papa besorgen kannst. Muss er sie selbst abholen, schreib einfach auf den Gutschein „Deine Angelkarte geht auf mich.“</p>
     <p><a href="${papa}">Alle Geschenkideen für Papa ansehen →</a></p>`,[]);
   const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...pages.keys()].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>';
