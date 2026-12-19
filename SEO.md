@@ -56,3 +56,5 @@ Für neue Einträge bitte Datum, Commit oder Datenquelle, Zeitraum, Befund, offe
 Vorher zeigte PageSpeed Insights im mobilen Labortest 38 Punkte und 31,9 s LCP. Die H1 mit Link zur Übersicht lag hinter der 2-MB-Grenze von Googlebot. Der Server liefert WebP-Dateien nun separat aus. Lokaler Test mit dem Original aus GitHub ergab 190.623 Byte HTML, mit gzip 119.149 Byte, ohne Bildanfragen. Sechs Sitemap-Seiten, 54 Ideen und 23 Bildpfade geprüft. Nach Veröffentlichung alle vier Profile im Finder durchspielen, PageSpeed wiederholen und in der Search Console den Link im Live-Test prüfen. Indexierung separat kontrollieren.
 
 19.12.2026 · Ratgeber e2005ae9d02c18a51115327a15343e9f2e2a434a · Lokaler HTML-Test mit extrahierten Daten und Originalbild. Artikel, Sprungmarke, 18 Papa-Karten und Sitemap-Eintrag geprüft. Nach Freigabe mobil Bild, Rückwege und Indexierbarkeit live prüfen.
+
+19.12.2026 · Papiersee d3af95d · Standbild und fünf periodische Abrisskanten geprüft. Browserstart lokal fehlgeschlagen. Bewegung und mobile Ansicht vor Veröffentlichung prüfen.
