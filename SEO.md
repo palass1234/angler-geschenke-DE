@@ -46,3 +46,8 @@ Nach jeder Änderung oder Auswertung eine Zeile ergänzen und den aktuellen Stan
 | 19.12.2026 | Search Console, Übersicht und Profile | Übersicht, Sohn, Papa und Opa zunächst unbekannt, Partner gefunden. Alle fünf Anträge bestätigt. Live-Test der Übersicht erfolgreich, alle vier Profil-Links im Google-HTML erkannt. | Indexaufnahme prüfen |
 
 Für neue Einträge bitte Datum, Commit oder Datenquelle, Zeitraum, Befund, offene Frage und nächsten Test angeben.
+
+
+### 19.12.2026 – HTML für Googlebot verkleinert
+
+Vorher zeigte PageSpeed Insights im mobilen Labortest 38 Punkte und 31,9 s LCP. Die H1 mit Link zur Übersicht lag hinter der 2-MB-Grenze von Googlebot. Der Server liefert WebP-Dateien nun separat aus. Lokaler Test mit dem Original aus GitHub ergab 190.623 Byte HTML, mit gzip 119.149 Byte, ohne Bildanfragen. Sechs Sitemap-Seiten, 54 Ideen und 23 Bildpfade geprüft. Nach Veröffentlichung alle vier Profile im Finder durchspielen, PageSpeed wiederholen und in der Search Console den Link im Live-Test prüfen. Indexierung separat kontrollieren.
