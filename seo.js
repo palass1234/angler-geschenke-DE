@@ -144,7 +144,7 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
 
   </svg><button type="button" aria-label="Papierkulisse erneut aufbauen" onclick="this.parentNode.querySelectorAll('svg *').forEach(el=>el.getAnimations().forEach(a=>{a.currentTime=0;a.play()}))">↻</button></div>`;
   const paperStyle=`
-  .theatre{position:relative;margin:0 0 28px}.theatre svg:first-child,.picnic{display:block;width:100%;height:auto;clip-path:polygon(0 1%,17% 0,29% 1%,65% 0,79% 1%,100% 0,100% 99%,82% 100%,68% 98.8%,46% 100%,25% 99%,0 100%)}
+  .guide{background:#e2ebde;padding:18px 22px;border-radius:14px;margin-bottom:26px;font-size:16px}.guide p{margin:8px 0}.guide nav{gap:0 20px}.guide a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#174844}main :is(h2,h3)[id]{scroll-margin-top:20px}.theatre{position:relative;margin:0 0 28px}.theatre svg:first-child,.picnic{display:block;width:100%;height:auto;clip-path:polygon(0 1%,17% 0,29% 1%,65% 0,79% 1%,100% 0,100% 99%,82% 100%,68% 98.8%,46% 100%,25% 99%,0 100%)}
   .theatre button{position:absolute;bottom:6%;right:3%;cursor:pointer;color:#143e39;background:#fff2d6;border:0;border-radius:50%;width:44px;height:44px;font:26px Georgia}
   .clouds,.duo,.bank{filter:drop-shadow(1px 5px 4px #40231470)}.wind{transform-origin:70px 502px}.picnic{margin:28px 0}
   main blockquote{background:linear-gradient(154deg,#ffedbb 49.7%,#f4dca3 50%,#ffedc5 54%);transform:rotate(-1deg);border-radius:0;box-shadow:0 8px 10px #45271520}
@@ -163,6 +163,11 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
       data['@type']='Article';
       delete data.mainEntity;
       data.headline=name;
+      const words=(desc+' '+body.replace(/<[^>]*>/g,' ')).trim().split(/\s+/).length;
+      const minutes=Math.max(1,Math.round(words/200));
+      body=`<aside class="guide"><strong>Auf einen Blick</strong> · ca. ${minutes} Minuten Lesezeit
+      <p>${esc(desc)}</p>
+      <nav aria-label="Im Artikel"><a href="#gemeinsame-zeit">Passt das zu Papa?</a><a href="#gutschein">Gutscheintext</a><a href="#ablauf">Ablauf</a><a href="#kosten">Kosten</a><a href="#tageskarte">Tageskarte</a><a href="#gastkarte">Gastkarte kaufen</a></nav></aside>`+body;
       if(picture)data.image=base+picture;
     }
     pages.set(path,`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -177,7 +182,7 @@ article{background:#fffcf5;padding:24px;border:1px solid #e1d4b8;border-radius:1
 ${path===trip?'main{max-width:780px;margin:auto}main p{max-width:none}main h2{clear:both}blockquote{margin:20px 0;background:#dcece3;padding:24px;border-radius:16px;font:1.35rem/1.5 Georgia,serif}@media(max-width:680px){main img{float:none!important;display:block;margin:0 auto 20px!important}}':''}
 footer{margin:48px 0 24px;border-top:1px solid #cbbfa9;padding-top:20px}
 ${path===trip?paperStyle:""}`}</style></head><body>${path===hub?body:`<nav aria-label="Brotkrumen">${trail.map(([t,u])=>u===path?esc(t):'<a href="'+u+'">'+esc(t)+'</a>').join(' / ')}</nav>
-<main><h1>${esc(name)}</h1>${path===trip?stage:""}<p>${esc(desc)}</p>${body}</main>
+<main><h1>${esc(name)}</h1>${path===trip?stage:'<p>'+esc(desc)+'</p>'}${body}</main>
 <footer><a href="/">Zum Geschenkfinder</a><a href="${hub}">Alle Ideen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>`}</body></html>`);
   }
   page(hub,total+' Geschenkideen für Angler','Für wen suchst du ein Geschenk? Wähle die Person und vergleiche Ideen für gemeinsame Zeit, praktische Ausrüstung und Erinnerungen ans Wasser.',
@@ -200,25 +205,25 @@ ${path===trip?paperStyle:""}`}</style></head><body>${path===hub?body:`<nav aria-
     page(g.path,tip?items.length+' besondere Geschenke für Papa, der gerne angelt':g.title,g.description,tip+html,items);
   }
   page(trip,'Einen Angeltag mit Papa verschenken',
-    'Ein Tag nur für uns beide. Papa sucht den Platz am Wasser aus, du bringst das Frühstück mit. Hier findest du einen Text für die Karte und einen Plan für euren Morgen.',
-    `<p><a href="#gutschein">Direkt zum Gutscheintext ↓</a></p>
+    'Papa wählt den Platz am Wasser, du bringst das Frühstück mit. Mit unserem Gutscheintext und einem festen Termin wird daraus ein gemeinsamer Morgen für etwa 15 Euro. Mit Tageskarte für Papa sind es im Beispiel 25 bis 30 Euro.',
+    `
     <p>Wann hast du Papa zuletzt gefragt, wie er eigentlich angeln gelernt hat? Vielleicht kennst du die Geschichte von seinem größten Fisch schon auswendig. Aber weißt du auch, wer ihm den ersten Knoten gezeigt hat?</p>
-    <h2>Woran du merkst, dass er sich über Gesellschaft freut</h2>
+    <h2 id="gemeinsame-zeit">Woran du merkst, dass er sich über Gesellschaft freut</h2>
     <p>Wenn Papa dir nach jedem Ausflug ein Foto vom See schickt und sagt „Da musst du mal mitkommen“, ist das deine Einladung. Sag ihm diesmal gleich, wann du kannst. Genau das macht aus „irgendwann mal“ einen gemeinsamen Samstag.</p>
     <p>Geht er ans Wasser, weil er dort endlich ein paar Stunden für sich hat? Dann verabredet euch erst zum Frühstück am Ende seiner Runde. Oder <a href="${papa}#idee-4">schenk ihm einen freien Sonntag</a>.</p>
     <h2 id="gutschein">Ein Gutschein für euren Angeltag</h2>
     <blockquote>Papa, diesmal komme ich mit! Am ___ hole ich dich um ___ Uhr ab. Du zeigst mir deinen Lieblingsplatz, ich bringe Kaffee und deine Lieblingsbrötchen mit. Und wenn kein Fisch anbeißt, habe ich dich endlich mal für mich. Falls es in Strömen regnet, nehmen wir den ___.</blockquote>
     <p>Schreib die Einladung auf die Rückseite eines alten Fotos von euch beiden. Wenn du keins hast, zeichne zwei kleine Kaffeebecher auf die Karte. Auf jeden kommt ein Vorname.</p>
-    <img class="picnic" src="/geschenkideen/bilder/breakfast.webp" width="1152" height="384" alt="Zwei Becher, eine Thermoskanne und Brötchen auf dem Steg" loading="lazy"><h2>So könnte euer Morgen aussehen</h2>
+    <img class="picnic" src="/geschenkideen/bilder/breakfast.webp" width="1152" height="384" alt="Zwei Becher, eine Thermoskanne und Brötchen auf dem Steg" loading="lazy"><h2 id="ablauf">So könnte euer Morgen aussehen</h2>
     <p><strong>Am Vorabend</strong> fragst du Papa, wann er am liebsten losfährt und wie weit ihr zu Fuß geht. Pack zwei Becher, eine Thermoskanne, eine Sitzunterlage und eine warme Schicht mehr ein. Denk an eine Tüte für den Müll.</p>
     <p><strong>Am Wasser</strong> lass dir zeigen, wo du sitzen kannst, ohne beim Auswerfen im Weg zu sein. Du kannst einfach zuschauen. Möchtest du selbst angeln, kläre vorher beim örtlichen Angelverein oder Gewässerbetreiber, welche Erlaubnisse du dafür brauchst.</p>
     <p><strong>Vor dem Heimweg</strong> macht ein Foto von euch beiden am Ufer. Schreib später Ort und Datum darunter und schick es Papa mit deiner liebsten Erinnerung an den Morgen.</p>
-    <h2>Was kostet der gemeinsame Angeltag?</h2>
+    <h2 id="kosten">Was kostet der gemeinsame Angeltag?</h2>
     <p>Ein Beispiel für zwei am vertrauten See, wenn Papa dort schon angeln darf und du ihn begleitest. Rechne etwa 8 Euro für belegte Brötchen, 2 Euro für Kaffee aus der eigenen Küche und 5 Euro für die Fahrt. Das sind zusammen <strong>15 Euro</strong>. Parken oder Leihausrüstung können noch dazukommen.</p>
-    <h2>Schenk Papa die Tageskarte für einen neuen See</h2>
+    <h2 id="tageskarte">Schenk Papa die Tageskarte für einen neuen See</h2>
     <p>Für seinen Lieblingssee hat Papa vielleicht schon eine Jahreskarte. Aber gibt es da diesen einen See, an dem er schon immer mal angeln wollte? Dann besorg ihm die Tageskarte und leg sie zu deiner Einladung. „Papa, diesmal geht’s an den See, von dem du mir immer erzählst.“</p>
     <p>An manchen Gewässern kostet eine Tageskarte für Papa <strong>10 bis 15 Euro</strong>. Mit Frühstück und Fahrt aus unserem Beispiel kommt ihr dann auf <strong>25 bis 30 Euro</strong> für euch beide, wenn du ihn begleitest und nur Papa angelt.</p>
-    <h3>Wo bekommst du die Gastkarte für Papa?</h3>
+    <h3 id="gastkarte">Wo bekommst du die Gastkarte für Papa?</h3>
     <p><strong>Empfehlung der Redaktion</strong></p>
     <p>Wir haben mit <a href="https://fiskado.de/">Fiskado</a> und <a href="https://www.hejfish.com/kartenkauf">hejfish</a> gute Erfahrungen gemacht. Besonders praktisch finden wir bei beiden die Gewässersuche. Für diese Empfehlungen erhalten wir keine Vergütung.</p>
     <p><strong>Papas Wunschsee ist nicht dabei?</strong> Die Portale führen nicht alle Gewässer. Gib bei Google den Namen des Sees, den Ort und „Angelkarte online kaufen“ ein. Findest du keine Tageskarte, ruf beim örtlichen Angelverein an und frag, ob und wo du eine Gastkarte bekommst.</p>
