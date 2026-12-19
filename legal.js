@@ -14,7 +14,7 @@ const privacy = `<p>Du kannst den Geschenkfinder auch ohne Statistik-Cookies vol
 <p>Das Anwendungsprogramm führt selbst kein Zugriffsprotokoll. Laut <a href="https://www.siteground.com/kb/find-website-raw-access-logs/">SiteGround</a> sind Zugriffsprotokolle bis zu 30 Tage rückwirkend abrufbar. Bei einem Sicherheitsvorfall richtet sich die weitere Aufbewahrung nach der Dauer der erforderlichen Aufklärung und Rechtsverfolgung.</p>
 <h2>Deine Cookie-Auswahl</h2>
 <p>Wir speichern deine Entscheidung im lokalen Speicher deines Browsers unter „angler-statistik-v2“. Eine ältere Ablehnung unter „angler-statistik-v1“ berücksichtigen wir weiterhin. Die Wahl bleibt bis zur Änderung oder Löschung der Websitedaten erhalten. Das ist erforderlich, um deine Einstellung zu respektieren (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. f DSGVO).</p>
-<p><strong>Widerruf</strong> – Öffne im <a href="/">Geschenkfinder</a> unten „Cookies“ und wähle „Ablehnen“. Damit endet die Messung für diesen Browser und die Statistik-Cookies werden entfernt. Die Verarbeitung bis zum Widerruf bleibt rechtmäßig.</p>
+<p><strong>Widerruf</strong> – Öffne im <a href="/">Geschenkfinder</a> unten „Info“, dann „Cookies“ und wähle „Ablehnen“. Damit endet die Messung für diesen Browser und die Statistik-Cookies werden entfernt. Die Verarbeitung bis zum Widerruf bleibt rechtmäßig.</p>
 <h2>Freiwillige Statistik mit Google Analytics 4</h2>
 <p>Erst wenn du zustimmst, laden wir das Google-Tag von Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Wir wollen verstehen, an welchen Stellen die Suche schwierig ist und welche Ideen helfen. Grundlage sind deine Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO.</p>
 <p>Google verarbeitet beim Verbindungsaufbau deine IP-Adresse und erhält Browser- und Gerätedaten, ungefähre Standortdaten, pseudonyme Kennungen und Angaben zur Nutzung. Dazu gehören Seitenaufrufe, Wiederbesuche, ausgewählte Wege, Wischbewegungen, Bewertungen, sichtbare Geschenke, Betrachtungszeiten und Klicks zu Shops. Google-Signale und personalisierte Werbung sind im Tag deaktiviert.</p>
@@ -31,11 +31,38 @@ const privacy = `<p>Du kannst den Geschenkfinder auch ohne Statistik-Cookies vol
 
 const links = '<a href="/impressum">Impressum</a> <a href="/datenschutz">Datenschutz</a>';
 const footer = `<style>
-#legal{position:fixed;z-index:2147483646;inset:auto 0 0;background:#112f36;color:#fff4dc;display:flex;justify-content:center;gap:14px;padding:0 6px env(safe-area-inset-bottom) 78px;font:13px/40px system-ui}
+#legal{position:absolute;top:100vh;top:100dvh;left:0;right:0;z-index:2147483646;background:#112f36;color:#fff4dc;display:flex;justify-content:center;align-items:center;gap:12px;padding:0 4px env(safe-area-inset-bottom) 82px;font:13px/48px system-ui}
+#legal button{all:unset;position:absolute;text-align:center;left:6px;bottom:calc(100% + env(safe-area-inset-bottom));height:42px;min-width:44px;background:transparent;color:#fff;border:0;cursor:pointer;font:600 12px system-ui;text-shadow:0 1px 3px #112f36,0 0 5px #112f36;touch-action:pan-y}
+#legal button:focus-visible{outline:2px solid white}#legal button span{background:#112f36cc;padding:5px 9px;border-radius:20px}
+@media(max-width:340px){#legal{font-size:12px;gap:8px}}
 #legal a{color:inherit;text-underline-offset:3px}
 body #lake nav,body #route footer{bottom:calc(46px + env(safe-area-inset-bottom))}
 body #route.done{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-</style><footer id="legal">${links}</footer>`;
+</style><footer id="legal"><button type="button" aria-label="Info zu Cookies, Impressum und Datenschutz" aria-expanded="false"><span>Info</span></button>${links}</footer>
+<script>
+(()=>{
+ const bar=document.getElementById('legal'), toggle=bar.querySelector('button')
+ const sync=()=>toggle.setAttribute('aria-expanded',String(bar.getBoundingClientRect().top<innerHeight-1))
+ toggle.onclick=()=>window.scrollTo(0,scrollY>1?0:document.documentElement.scrollHeight)
+ window.addEventListener('scroll',sync,{passive:true})
+ window.addEventListener('resize',sync)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&scrollY>0){window.scrollTo(0,0);toggle.focus({preventScroll:true})}})
+ document.addEventListener('DOMContentLoaded',()=>{
+   sync()
+   const host=Array.from(document.body.children).find(el=>el.shadowRoot?.getElementById('edit'))
+   if(!host)return
+   const panel=host.shadowRoot.querySelector('section')
+   if(!panel)return
+   function place(){
+     host.style.position=panel.hidden?'absolute':''
+     host.style.top=panel.hidden?'calc(100dvh + 8px)':''
+     host.style.bottom=panel.hidden?'auto':''
+   }
+   new MutationObserver(place).observe(panel,{attributes:true,attributeFilter:['hidden']})
+   place()
+ })
+})()
+</script>`;
 
 function page(title,body){
  return `<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
