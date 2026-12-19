@@ -205,7 +205,7 @@ ${path===trip?paperStyle:""}`}</style></head><body>${path===hub?body:`<nav aria-
     page(g.path,tip?items.length+' besondere Geschenke für Papa, der gerne angelt':g.title,g.description,tip+html,items);
   }
   page(trip,'Einen Angeltag mit Papa verschenken',
-    'Papa wählt den Platz am Wasser, du bringst das Frühstück mit. Mit unserem Gutscheintext und einem festen Termin wird daraus ein gemeinsamer Morgen für etwa 15 Euro. Mit Tageskarte für Papa sind es im Beispiel 25 bis 30 Euro.',
+    'Passt ein Angeltag zu Papa? Hier findest du einen Gutscheintext und einen Plan fürs Frühstück am See. Wir zeigen dir, was der Ausflug kostet und wo du eine Gastkarte bekommst.',
     `
     <p>Wann hast du Papa zuletzt gefragt, wie er eigentlich angeln gelernt hat? Vielleicht kennst du die Geschichte von seinem größten Fisch schon auswendig. Aber weißt du auch, wer ihm den ersten Knoten gezeigt hat?</p>
     <h2 id="gemeinsame-zeit">Woran du merkst, dass er sich über Gesellschaft freut</h2>
