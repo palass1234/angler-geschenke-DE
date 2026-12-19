@@ -2,6 +2,8 @@
 
 Stand 19.12.2026 · [Website](https://angler-geschenke.de/) · [Geschenkideen](https://angler-geschenke.de/geschenkideen/) · [Sitemap](https://angler-geschenke.de/sitemap.xml)
 
+Entwurf auf seo/papa-fruehstueck · Papa-Einstieg geändert, Live-Stand unverändert.
+
 ## Ziel und Zielgruppe
 
 Wir helfen vor allem Frauen, die für ihren Partner, Sohn, Papa oder Opa ein persönliches Geschenk suchen, auch ohne Angelwissen. Unser langfristiges Ziel ist Platz 1 in der deutschen Google-Websuche für „Geschenke für Angler“ und verwandte Suchanfragen. Wirtschaftlich zählen qualifizierte Weiterleitungen an Red Perch und Amazon sowie belegte Einnahmen.
@@ -44,6 +46,7 @@ Nach jeder Änderung oder Auswertung eine Zeile ergänzen und den aktuellen Stan
 | 19.12.2026 | [Paper-Cut-Übersicht](https://github.com/palass1234/angler-geschenke-DE/commit/35118c412ec56834a449cb0b22cd8b6de9633a1f) | Vier Karten samt Rückwegen bei 390 px geprüft, vier Spalten bei 1280 px | Mobile Ladezeit und Nutzung nach Messfreigabe |
 | 19.12.2026 | Search Console, Startseite | Am 29.11.2026 erfolgreich mobil gecrawlt, derzeit nicht indexiert. Zwei Anträge und der Live-Test endeten mit allgemeinem Fehler. Ursache offen. | Nach einigen Stunden erneut testen |
 | 19.12.2026 | Search Console, Übersicht und Profile | Übersicht, Sohn, Papa und Opa zunächst unbekannt, Partner gefunden. Alle fünf Anträge bestätigt. Live-Test der Übersicht erfolgreich, alle vier Profil-Links im Google-HTML erkannt. | Indexaufnahme prüfen |
+| 19.12.2026 | [Papa-Einstieg](https://github.com/palass1234/angler-geschenke-DE/commit/60e7925e8d86611b4d0c528b1f315081aee637db) | Lokaler Rendertest mit extrahierten Geschenkdaten und Partnerlinks. 18 Karten, andere Profile, Übersicht und Sitemap unverändert. | Nach Freigabe mobil Sprunglinks, Rückwege und Finder live prüfen, dann Indexierung beobachten. |
 
 Für neue Einträge bitte Datum, Commit oder Datenquelle, Zeitraum, Befund, offene Frage und nächsten Test angeben.
 
