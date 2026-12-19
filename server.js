@@ -1,10 +1,16 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const analytics = fs.readFileSync(path.join(__dirname, 'analytics.js'));
+const {footer,pages}=require('./legal.js');
+const analytics = fs.readFileSync(path.join(__dirname, 'analytics.js'),'utf8')
+  .replace('Datenschutz bei Google</a>', 'Datenschutz bei Google</a> · <a href="/datenschutz" target="_blank" rel="noopener">Datenschutz</a> · <a href="/impressum" target="_blank" rel="noopener">Impressum</a>');
 const partnerCSS = fs.readFileSync(path.join(__dirname,'assets/partnerlinks.css'),'utf8');
-const partnerJS = fs.readFileSync(path.join(__dirname,'assets/partnerlinks.js'),'utf8');
+const partnerJS = fs.readFileSync(path.join(__dirname,'assets/partnerlinks.js'),'utf8')
+  .replace('Bei Red Perch ansehen', 'Eigenwerbung · Bei Red Perch ansehen')
+  .replace('Bei Amazon ansehen', 'Werbung · Bei Amazon ansehen')
+  .replaceAll("link.target =", "link.referrerPolicy = 'no-referrer'; link.target =");
 const app = Buffer.from(fs.readFileSync(path.join(__dirname, 'index.html'),'utf8')
+  .replace('</html>',()=>footer+'</html>')
   .replace('</title>', '</title><script defer src="/analytics.js"></script>')
   .replace('<style>', () => '<style>'+partnerCSS+'</style><script>'+partnerJS+'</script>\n<style>')
   .replace('function catalogue(){', `function addProducts(){
@@ -40,6 +46,8 @@ http.createServer((req,res)=>{
   let url;
   try {url=new URL(req.url,'http://localhost');} catch {return send(400,'text/plain','Ungültiger Pfad');}
   const p=url.pathname;
+  const legalPage=pages.get(p.replace(/\/$/,''));
+  if(legalPage) return send(200,'text/html; charset=utf-8',legalPage,{'Referrer-Policy':'no-referrer'});
   if (p==='/analytics.js') return send(200,'text/javascript; charset=utf-8',analytics,{'Cache-Control':'no-cache'});
   if (previous.has(p.replace(/\/$/,''))) return send(301,'text/plain','',{Location:'/'+url.search});
   if (p==='/') {
@@ -53,4 +61,5 @@ http.createServer((req,res)=>{
   if (p==='/sitemap.xml') return send(200,'application/xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://angler-geschenke.de/</loc></url></urlset>');
   send(404,'text/html; charset=utf-8','<html lang="de"><title>Seite nicht gefunden</title><p>Hier führt kein Weg ans Wasser. <a href="/">Zur Geschenkbox</a></p></html>');
 }).listen(Number(process.env.PORT||3000),'0.0.0.0');
+
 
