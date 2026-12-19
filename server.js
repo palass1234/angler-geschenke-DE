@@ -38,13 +38,8 @@ const finder=source
         location.assign('/geschenkideen/'+['sohn','partner','papa','opa'][selectedIndex]+'/')
       return
     }`)
-  .replace('loaded=true;resize();go(0)})',
-    `loaded=true;resize();go(index)}).catch(()=>{
-      const fallback=()=>{if(!lake.inert) location.assign('/geschenkideen/')}
-      new MutationObserver(fallback).observe(lake,{attributes:true,attributeFilter:['inert']})
-      fallback()
-    })`);
-const app = Buffer.from(finder
+const motion=require('./motion.js')(finder)
+const app = Buffer.from(motion.html
   .replace(/<meta name="description"[^>]*>/,()=>seo.head)
   .replace('</html>',()=>seo.entry+'</html>')
   .replace('</html>',()=>footer+'</html>')
@@ -83,6 +78,7 @@ http.createServer((req,res)=>{
   let url;
   try {url=new URL(req.url,'http://localhost');} catch {return send(400,'text/plain','Ungültiger Pfad');}
   const p=url.pathname;
+  if(p===motion.url)return send(200,'text/javascript; charset=utf-8',motion.worker,{'Cache-Control':'public, max-age=31536000, immutable'})
   if(images.has(p)) return send(200,'image/webp',images.get(p),{'Cache-Control':'public, max-age=31536000, immutable'});
   if(seo.artwork?.has(p)) return send(200,'image/webp',seo.artwork.get(p),{'Cache-Control':'public, max-age=86400'});
   if(seo.pages.has(p+'/')) return send(301,'text/plain','',{Location:p+'/'+url.search});
