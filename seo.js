@@ -121,36 +121,27 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
   const picture=photo?'/bilder/'+require('node:crypto').createHash('sha256').update(Buffer.from(photo[1],'base64')).digest('hex').slice(0,24)+'.webp':'';
   const paper=require('./assets/papa-paper.json');
   for(const key of ['lake','breakfast']) artwork.set(hub+'bilder/'+key+'.webp',Buffer.from(paper[key],'base64'));
-  const reeds=Array.from({length:12},(_,i)=>{
-    const x=i*12, lean=i%3*13-13, h=108+(i*73)%185;
-    return `<g transform="translate(${x} 512) rotate(${lean})"><path d="M0 0Q-5 -90 16 -${h}" stroke="#c1a14c" stroke-width="4" fill="none"/><path d="M16 -${h}l6 -41" stroke="#683e23" stroke-width="13" stroke-linecap="round"/><path d="M0 0Q-44 -104 -58 -${h*.8}Q-12 -136 0 0" fill="#466447"/><path d="M0 0Q-26 -97 -58 -${h*.8}L-13 -50Z" fill="#879348"/><path d="M0 0Q14 -132 70 -${h*.66}Q36 -83 0 0" fill="#173f37"/></g>`;
-  }).join('');
-  const waves=[264,303,351,403,460].map((y,i)=>{
-    const step=224;
-    const edge=Array.from({length:112},(_,j)=>{
-      const a=j*Math.PI/56;
-      return Math.round(2*((4+i)*Math.sin(a+i*2)+2*Math.cos(3*a+i)+1.2*Math.sin(37*a+5*i)+.9*Math.cos(19*a)))/2;
-    });
-    const line='M'+Array.from({length:561},(_,j)=>(2*j-step)+','+(y+edge[j%112])).join(' ');
-    const d=line+' L896 540H-224Z';
-    return `<g class="wave" style="--speed:${52-i*8}s"><defs><clipPath id="strip${i}"><path class="drift" d="${d}"/></clipPath></defs>
-    <path class="drift" d="${line}" stroke="#062e35" stroke-width="5" opacity=".42" fill="none"/>
-    <g clip-path="url(#strip${i})"><image href="/geschenkideen/bilder/lake.webp" y="${-16-i*3}" width="896" height="535" preserveAspectRatio="none"/></g>
-    <path class="drift" d="${line}" stroke="#ffeaca" stroke-width="${1+i*.25}" stroke-linejoin="round" opacity=".82" fill="none"/></g>`;
-  }).join('');
+  const layers=require('./assets/lake-layers.json');
+  for(const [key,data] of Object.entries(layers)) artwork.set(hub+'bilder/'+key+'.webp',Buffer.from(data,'base64'));
+  const waves=[260,285,332,377,423].map((y,i)=>
+    `<image class="wave" href="/geschenkideen/bilder/wave${i}.webp" x="-14" y="${y-2}" width="924" height="${[78,102,100,101,98][i]}" preserveAspectRatio="none" style="--dx:${4+i*2}px;--period:${15-i*1.6}s;animation-delay:-${i*.72}s"/>`).join('');
   const stage=`<div class="theatre"><svg viewBox="0 0 896 504" role="img" aria-label="Papa legt seiner Tochter beim Auswerfen am See die Hand auf die Schulter" xmlns="http://www.w3.org/2000/svg">
   <defs>
   <clipPath id="pair"><path d="M82 504L91 469 87 447 80 411 84 370 81 399 77 434 88 465 84 490 60 473 57 437 49 407 46 376 55 338 57 310 76 256 115 236 132 219Q102 191 119 153L135 135 157 126 181 134 194 155 195 171 201 170 196 184 191 208 181 225 220 258 242 317 249 292 292 275 292 260Q251 226 277 193L290 178 290 167 310 158 336 180 349 214 340 248 323 273 362 281 373 296 399 268 418 250 436 255 433 275 419 278 424 288 437 274 450 277 443 294 453 306 448 312 429 299 418 310Q411 408 358 374L370 462 373 504H246L256 468 246 456 258 389 246 370 223 371 227 431 219 444 225 504Z"/></clipPath>
-  <filter id="fibres"><feTurbulence baseFrequency=".54" numOctaves="3" stitchTiles="stitch"/></filter>
-  <g id="rush">${reeds}</g></defs>
+  <linearGradient id="fadeSky" x2="0" y2="1"><stop offset=".76" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+  <mask id="veil"><rect width="896" height="140" fill="url(#fadeSky)"/></mask>
+  <image id="rush" href="/geschenkideen/bilder/reed.webp" x="-42" y="169" width="238" height="357"/>
+  </defs>
   <image href="/geschenkideen/bilder/lake.webp" width="896" height="504"/>
+  <image href="/geschenkideen/bilder/sky.webp" width="896" height="140" mask="url(#veil)"/>
+  <image class="clouds" href="/geschenkideen/bilder/mist.webp" x="-22" width="896" height="96"/>
+  <image class="clouds far" href="/geschenkideen/bilder/cloud.webp" x="3" width="896" height="104"/>
   ${waves}
-  <g class="clouds"><path d="M-50 24L28 38 86 23 119 33 132 32 203 48 235 44 322 64 246 61 192 73 176 69 102 78 30 63 -50 72ZM680 32L754 22 781 25 830 12 970 30 960 60 834 47 816 52 769 44Z" fill="#ffca97" stroke="#ffe8c8" stroke-width="2"/></g>
   <g class="duo"><g transform="translate(255 100) scale(.81)">
   <path d="M428 259Q497 94 477 70" fill="none" stroke="#492819" stroke-width="6"/><path d="M429 254Q495 94 477 70Q462 9 250 45" stroke="#fff3cd" fill="none" stroke-width="1.7"/><path d="M251 45q-12 -8 -24 6l22 -2z" fill="#ab311c"/>
   <image href="${picture}" width="504" height="504" clip-path="url(#pair)"/></g></g>
-  <g class="bank"><use class="wind" href="#rush"/></g><g transform="translate(896 0) scale(-1 1)"><g class="bank"><use class="wind" href="#rush"/></g></g>
-  <rect width="896" height="504" filter="url(#fibres)" opacity=".14" style="mix-blend-mode:overlay"/>
+  <g class="bank"><use class="wind" href="#rush"/></g><g transform="translate(896 66) scale(-.87 .87)"><g class="bank"><use class="wind" href="#rush"/></g></g>
+
   </svg><button type="button" aria-label="Papierkulisse erneut aufbauen" onclick="this.parentNode.querySelectorAll('svg *').forEach(el=>el.getAnimations().forEach(a=>{a.currentTime=0;a.play()}))">↻</button></div>`;
   const paperStyle=`
   .theatre{position:relative;margin:0 0 28px}.theatre svg:first-child,.picnic{display:block;width:100%;height:auto;clip-path:polygon(0 1%,17% 0,29% 1%,65% 0,79% 1%,100% 0,100% 99%,82% 100%,68% 98.8%,46% 100%,25% 99%,0 100%)}
@@ -158,9 +149,9 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
   .clouds,.duo,.bank{filter:drop-shadow(1px 5px 4px #40231470)}.wind{transform-origin:70px 502px}.picnic{margin:28px 0}
   main blockquote{background:linear-gradient(154deg,#ffedbb 49.7%,#f4dca3 50%,#ffedc5 54%);transform:rotate(-1deg);border-radius:0;box-shadow:0 8px 10px #45271520}
   @media(prefers-reduced-motion:no-preference){
-  .bank{animation:openBank 1.65s cubic-bezier(.15,.7,.2,1) both}.duo{animation:rise 1.2s ease-out both}.wind{animation:sway 4s ease-in-out infinite alternate}.clouds{animation:pass 15s ease-in-out infinite alternate}.drift{animation:lake var(--speed) linear infinite}
-  @keyframes openBank{from{transform:translateX(205px) rotate(18deg);transform-origin:0 504px}to{transform:translateX(0) rotate(0);transform-origin:0 504px}}
-  @keyframes rise{from{transform:translateY(340px)}}@keyframes sway{to{transform:skewX(-4deg)}}@keyframes pass{to{transform:translateX(42px)}}@keyframes lake{to{transform:translateX(224px)}}
+  .bank{animation:openBank 1.65s cubic-bezier(.15,.7,.2,1) both}.duo{animation:rise 1.2s ease-out both}.wind{animation:sway 4s ease-in-out infinite alternate}.clouds{animation:pass 15s ease-in-out infinite alternate}.clouds.far{animation-duration:23s}.wave{animation:lake var(--period) ease-in-out infinite alternate}.bank:last-child .wind{animation-duration:5.7s}
+  @keyframes openBank{from{transform:translateX(138px) rotate(10deg);transform-origin:0 504px}to{transform:translateX(0) rotate(0);transform-origin:0 504px}}
+  @keyframes rise{from{transform:translateY(340px)}}@keyframes sway{to{transform:skewX(-2deg)}}@keyframes pass{to{transform:translateX(19px)}}@keyframes lake{from{transform:translateX(calc(-1 * var(--dx)))}to{transform:translate(var(--dx),1.2px)}}
   }@media(prefers-reduced-motion:reduce){.theatre button{display:none}}`;
   function page(path,name,desc,body,items) {
     const trail=[['Geschenkfinder','/'],['Geschenkideen',hub]];
