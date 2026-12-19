@@ -2,7 +2,7 @@
 
 Stand 19.12.2026 · [Website](https://angler-geschenke.de/) · [Geschenkideen](https://angler-geschenke.de/geschenkideen/) · [Sitemap](https://angler-geschenke.de/sitemap.xml)
 
-Entwurf auf seo/papa-fruehstueck · Papa-Einstieg geändert, Live-Stand unverändert.
+Entwurf auf seo/papa-fruehstueck · Papa-Einstieg und eigener Ratgeber ergänzt, Live-Stand unverändert.
 
 ## Ziel und Zielgruppe
 
@@ -54,3 +54,5 @@ Für neue Einträge bitte Datum, Commit oder Datenquelle, Zeitraum, Befund, offe
 ### 19.12.2026 – HTML für Googlebot verkleinert
 
 Vorher zeigte PageSpeed Insights im mobilen Labortest 38 Punkte und 31,9 s LCP. Die H1 mit Link zur Übersicht lag hinter der 2-MB-Grenze von Googlebot. Der Server liefert WebP-Dateien nun separat aus. Lokaler Test mit dem Original aus GitHub ergab 190.623 Byte HTML, mit gzip 119.149 Byte, ohne Bildanfragen. Sechs Sitemap-Seiten, 54 Ideen und 23 Bildpfade geprüft. Nach Veröffentlichung alle vier Profile im Finder durchspielen, PageSpeed wiederholen und in der Search Console den Link im Live-Test prüfen. Indexierung separat kontrollieren.
+
+19.12.2026 · Ratgeber e2005ae9d02c18a51115327a15343e9f2e2a434a · Lokaler HTML-Test mit extrahierten Daten und Originalbild. Artikel, Sprungmarke, 18 Papa-Karten und Sitemap-Eintrag geprüft. Nach Freigabe mobil Bild, Rückwege und Indexierbarkeit live prüfen.
