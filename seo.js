@@ -115,6 +115,14 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
     return `<article style="--i:${i};--pos:${pos};--tint:${tint};--ink:${ink};--turn:${turn}"><a href="${g.path}"><span class="face" aria-hidden="true"></span><div class="paper"><h2>${label}</h2><p>${copy}</p><strong>${g.gifts.flat().length} Ideen ansehen →</strong></div></a></article>`;
   }).join('')}</div></main>
 <footer><a href="/">Geschenkfinder</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>`;
+  const papaIntro=`<aside aria-label="Unser Geschenktipp" style="background:#dcece3;border-radius:18px;padding:clamp(18px,4vw,32px);margin:24px 0">
+<h2 style="margin-top:0">Papa hat schon alles? Schenk ihm einen Morgen zu zweit.</h2>
+<p>Er erzählt dir immer wieder von seinem Lieblingsplatz? Lass ihn dir zeigen, was ihn morgens so früh ans Wasser zieht. Du brauchst dafür weder eine eigene Rute noch Angelwissen.</p>
+<p><strong>Für deine Karte</strong></p>
+<blockquote style="margin:0 0 20px;border-left:3px solid #34786c;padding-left:16px;font:1.3rem/1.45 Georgia,serif">„Papa, am Samstag, den ___, hole ich dich um ___ Uhr ab. Du zeigst mir deinen Lieblingsplatz. Ich bringe Kaffee und deine Lieblingsbrötchen mit. Und dann erzählst du mir, wie du deinen allerersten Fisch gefangen hast.“</blockquote>
+<p><strong>Er genießt die Ruhe allein?</strong> Dann halte ihm den Vormittag frei und pack ihm das Frühstück ein. <a href="#idee-4">Ideen für seine Auszeit</a></p>
+<nav aria-label="Geschenk auswählen"><a href="#ideen">Alle ${groups.find(g=>g.path===hub+'papa/').gifts.flat().length} Ideen ansehen ↓</a><a href="/">Noch unsicher? Zum Geschenkfinder →</a></nav>
+</aside>`;
   function page(path,name,desc,body,items) {
     const trail=[['Geschenkfinder','/'],['Geschenkideen',hub]];
     if(path!==hub) trail.push([name,path]);
@@ -131,7 +139,7 @@ article{background:#fffcf5;padding:24px;border:1px solid #e1d4b8;border-radius:1
 .shop{display:block;background:#174844;color:#fff9e9;padding:12px;border-radius:10px;font:600 15px/1.45 system-ui;margin:10px 0;text-decoration:none}.shop:hover{background:#215d55;color:white}small{display:block;font-size:13px}
 footer{margin:48px 0 24px;border-top:1px solid #cbbfa9;padding-top:20px}
 `}</style></head><body>${path===hub?body:`<nav aria-label="Brotkrumen">${trail.map(([t,u])=>u===path?esc(t):'<a href="'+u+'">'+esc(t)+'</a>').join(' / ')}</nav>
-<main><h1>${esc(name)}</h1><p>${esc(desc)}</p>${body}</main>
+<main><h1>${esc(name)}</h1>${path===hub+'papa/'?papaIntro+'<div id="ideen">'+body+'</div>':'<p>'+esc(desc)+'</p>'+body}</main>
 <footer><a href="/">Zum Geschenkfinder</a><a href="${hub}">Alle Ideen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>`}</body></html>`);
   }
   page(hub,total+' Geschenkideen für Angler','Für wen suchst du ein Geschenk? Wähle die Person und vergleiche Ideen für gemeinsame Zeit, praktische Ausrüstung und Erinnerungen ans Wasser.',
@@ -150,7 +158,7 @@ footer{margin:48px 0 24px;border-top:1px solid #cbbfa9;padding-top:20px}
         return `<article id="${id}"><h3>${esc(name)}</h3><p>${esc(copy)}</p>${shop}</article>`;
       }).join('')+'</div></section>';
     }).join('');
-    page(g.path,g.title,g.description,html,items);
+    page(g.path,g.path===hub+'papa/'?'Geschenke für Papa, der gerne angelt':g.title,g.description,html,items);
   }
   const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...pages.keys()].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>';
   return {pages,head,entry,sitemap,artwork};
