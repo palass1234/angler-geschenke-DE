@@ -1,4 +1,4 @@
-const contact = `<p>Marius Palass<br>Red Perch Handgemachte Köder<br>Obotritenring 223<br>19053 Schwerin · Deutschland</p>`;
+const contact = `<p>Marius Palass<br>Red Perch Handgemachte Köder<br>Obotritenring 223<br>19053 Schwerin · Deutschland<br>E-Mail <a href="mailto:kontakt@angler-geschenke.de">kontakt@angler-geschenke.de</a></p>`;
 
 const imprint = `<h2>Anbieter gemäß § 5 DDG</h2>${contact}
 <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG<br>DE339621175</p>
