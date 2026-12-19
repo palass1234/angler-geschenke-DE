@@ -214,7 +214,11 @@ ${path===trip?paperStyle:""}`}</style></head><body>${path===hub?body:`<nav aria-
     <p><strong>Am Wasser</strong> lass dir zeigen, wo du sitzen kannst, ohne beim Auswerfen im Weg zu sein. Du kannst einfach zuschauen. Möchtest du selbst angeln, kläre vorher beim örtlichen Angelverein oder Gewässerbetreiber, welche Erlaubnisse du dafür brauchst.</p>
     <p><strong>Vor dem Heimweg</strong> macht ein Foto von euch beiden am Ufer. Schreib später Ort und Datum darunter und schick es Papa mit deiner liebsten Erinnerung an den Morgen.</p>
     <h2>Was kostet der gemeinsame Angeltag?</h2>
-    <p>Ein Beispiel für zwei am vertrauten See, wenn Papa dort schon angeln darf und du ihn begleitest. Rechne etwa 8 Euro für belegte Brötchen, 2 Euro für Kaffee aus der eigenen Küche und 5 Euro für die Fahrt. Das sind zusammen <strong>15 Euro</strong>. Parken, Gastkarten oder Leihausrüstung kommen je nach Gewässer und Vorhaben dazu.</p>
+    <p>Ein Beispiel für zwei am vertrauten See, wenn Papa dort schon angeln darf und du ihn begleitest. Rechne etwa 8 Euro für belegte Brötchen, 2 Euro für Kaffee aus der eigenen Küche und 5 Euro für die Fahrt. Das sind zusammen <strong>15 Euro</strong>. Parken oder Leihausrüstung können noch dazukommen.</p>
+    <h2>Schenk Papa die Tageskarte für einen neuen See</h2>
+    <p>Für seinen Lieblingssee hat Papa vielleicht schon eine Jahreskarte. Aber gibt es da diesen einen See, an dem er schon immer mal angeln wollte? Dann besorg ihm die Tageskarte und leg sie zu deiner Einladung. „Papa, diesmal geht’s an den See, von dem du mir immer erzählst.“</p>
+    <p>An manchen Gewässern kostet eine Tageskarte für Papa <strong>10 bis 15 Euro</strong>. Mit Frühstück und Fahrt aus unserem Beispiel kommt ihr dann auf <strong>25 bis 30 Euro</strong> für euch beide, wenn du ihn begleitest und nur Papa angelt.</p>
+    <p>Frag vor dem Kauf beim Angelverein oder der Ausgabestelle nach, was die Karte für euren Termin kostet und ob du sie für Papa besorgen kannst. Muss er sie selbst abholen, schreib einfach auf den Gutschein „Deine Angelkarte geht auf mich.“</p>
     <p><a href="${papa}">Alle Geschenkideen für Papa ansehen →</a></p>`,[]);
   const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...pages.keys()].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>';
   return {pages,head,entry,sitemap,artwork};
