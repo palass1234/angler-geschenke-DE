@@ -58,3 +58,5 @@ Vorher zeigte PageSpeed Insights im mobilen Labortest 38 Punkte und 31,9 s LCP. 
 19.12.2026 · Ratgeber e2005ae9d02c18a51115327a15343e9f2e2a434a · Lokaler HTML-Test mit extrahierten Daten und Originalbild. Artikel, Sprungmarke, 18 Papa-Karten und Sitemap-Eintrag geprüft. Nach Freigabe mobil Bild, Rückwege und Indexierbarkeit live prüfen.
 
 19.12.2026 · Papiersee d3af95d · Standbild und fünf periodische Abrisskanten geprüft. Browserstart lokal fehlgeschlagen. Bewegung und mobile Ansicht vor Veröffentlichung prüfen.
+
+20.12.2026 · Startseiten-Einstieg für Leserinnen ohne Angelwissen präzisiert ([Commit](https://github.com/palass1234/angler-geschenke-DE/commit/685995879ceb1199c097c2b4d36e328744162359)). SEO-Beschreibung und direkter Ideen-Link angepasst; Finder-Logik, Tracking und Produktlinks unverändert. Nächster Test: Startseite live, Mobilansicht und alle vier Finder-Pfade prüfen.
