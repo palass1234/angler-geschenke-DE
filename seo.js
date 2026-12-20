@@ -41,7 +41,7 @@ module.exports=function build(source,partners) {
   });
   const total=groups.reduce((n,g)=>n+g.gifts.flat().length,0);
   const title='Geschenke für Angler';
-  const description='Du kennst dich mit Angeln nicht aus? Finde persönliche Geschenke für deinen Sohn, Partner, Papa oder Opa – mit dem Geschenkfinder oder direkt in allen '+total+' Ideen.';
+  const description='Finde ein persönliches Angelgeschenk für deinen Sohn, Partner, Papa oder Opa. Öffne den Geschenkfinder oder stöbere direkt in allen '+total+' Ideen.';
   const head='<meta name="description" content="'+description+'">'+json({'@type':'WebSite',name:title,url:base+'/',description,inLanguage:'de'});
   const entry=`<style>
 #ideas-entry{position:fixed;z-index:4;bottom:calc(44px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;font:600 clamp(12px,3.6vw,15px)/36px system-ui}
@@ -53,7 +53,7 @@ body main,body>button,body #lake,body #route{display:none!important}
 body{background:#112f36;color:#fff4dc;overflow:auto}
 body #ideas-entry{position:static;transform:none;text-align:center;margin:20px auto}
 #plain-intro{margin:12vh auto 0;padding:20px;max-width:500px;font:22px/1.5 Georgia,serif}
-</style><p id="plain-intro">${description}</p></noscript><h1 id="ideas-entry"><a href="${hub}">${title} · ${total} Ideen ohne Angelwissen entdecken →</a></h1>`;
+</style><p id="plain-intro">${description}</p></noscript><h1 id="ideas-entry"><a href="${hub}">${title} · Alle ${total} Ideen →</a></h1>`;
   // Reuse the finder's original paper illustrations, even without client JavaScript.
   const artwork=new Map();
   function illustration(key) {
