@@ -1,6 +1,6 @@
 # SEO für angler-geschenke.de
 
-Stand 21.12.2026 · Filter #5 live · Vorschaubilder #7 in Prüfung · [Website](https://angler-geschenke.de/) · [Geschenkideen](https://angler-geschenke.de/geschenkideen/) · [Sitemap](https://angler-geschenke.de/sitemap.xml)
+Stand 21.12.2026 · Filter #5 live · Vorschaubilder #7 live · [Website](https://angler-geschenke.de/) · [Geschenkideen](https://angler-geschenke.de/geschenkideen/) · [Sitemap](https://angler-geschenke.de/sitemap.xml)
 
 Entwurf auf seo/papa-fruehstueck · Papa-Einstieg und eigener Ratgeber ergänzt, Live-Stand unverändert.
 
@@ -70,3 +70,5 @@ Vorher zeigte PageSpeed Insights im mobilen Labortest 38 Punkte und 31,9 s LCP. 
 21.12.2026 · #5 via 8782f68 live geprüft. Papa bis 20 € mit Persönlich oder Lustig ergibt 7 Treffer, Reset 54.
 
 21.12.2026 · #7, assets/ideen-1.json bis ideen-6.json. 54 eigens generierte Papierillustrationen, keine Herstellerfotos. Lokaler Test mit Originalkatalog und Platzhaltern für bestehende Hintergrundbilder. 54 unterschiedliche WebPs, 54 Bilder in der Übersicht, 9/12/18/15 auf den Profilseiten und 54 Zuordnungen im Finder. Filtertest bestanden. Nach Freigabe Mobilansicht, Rückwege, Sitemap und Ladezeiten live prüfen.
+
+21.12.2026 · PR #8, 0d66fffe07b7ba4d03ed5c59327b71925ec8b0d3. Live im Browser auf der Übersicht 54 unterschiedliche Bilder beim Scrollen geladen. Profilseiten mit 9/12/18/15 Bildplätzen und Rücklinks zur Übersicht. Sitemap erreichbar. Redaktionelle Einzelabnahme der Motive und Mobilansicht offen.
