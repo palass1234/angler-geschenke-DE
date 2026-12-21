@@ -37,3 +37,11 @@ Jeder Beitrag muss mindestens eine der folgenden Geschenkfragen konkret beantwor
 ### Prüfung vor der Veröffentlichung
 
 Welche Frage beantwortet der Beitrag oder welches Bedürfnis greift er auf? An welcher Stelle hilft er der Schenkenden konkret bei der Auswahl oder Umsetzung ihres Geschenks? Fehlt diese Hilfe, den Beitrag vor der Veröffentlichung überarbeiten.
+
+## Bilder für Geschenkideen
+
+Jede Geschenkidee erhält in jeder Kartenansicht ein eigenes, inhaltlich passendes Vorschaubild. Das gilt auch für neue Ideen, redaktionelle Karten, Filtertreffer, den animierten Finder und werbefreie Empfehlungen. Bei Erlebnissen den konkreten Moment zeigen, bei Produkten den Gegenstand. Ein allgemeines Titelbild genügt nicht.
+
+Eigene Fotos, selbst erstellte Illustrationen und freigegebene Produktbilder sind möglich. Fremdbilder nur mit geklärten Nutzungsrechten verwenden, Quelle und Lizenz dokumentieren und Vorgaben zur Einbindung beachten. Illustrationen dürfen keine exakte Produktabbildung vortäuschen.
+
+Vor Freigabe Bildzuordnung, mobile Ansicht, Zuschnitt und Ladezeit prüfen. Optimierte Formate mit festen Abmessungen verwenden. Aussagekräftiger Alternativtext für zusätzliche Bildinformationen, leeres alt bei rein illustrativen Motiven neben gleichwertigem Text. Neue Katalogtitel in assets/ideen-*.json ergänzen und bei Umbenennungen die Zuordnung mitziehen.
