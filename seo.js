@@ -56,6 +56,23 @@ body #ideas-entry{position:static;transform:none;text-align:center;margin:20px a
 </style><p id="plain-intro">${description}</p></noscript><h1 id="ideas-entry"><a href="${hub}">${title} · Alle ${total} Ideen →</a></h1>`;
   // Reuse the finder's original paper illustrations, even without client JavaScript.
   const artwork=new Map();
+  const previews=new Map();
+  for(const set of [1,2,3,4,5,6]){
+    const images=require('./assets/ideen-'+set+'.json');
+    for(const [name,data] of Object.entries(images)){
+      const bytes=Buffer.from(data,'base64');
+      const key=require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0,20);
+      const url=hub+'bilder/idee-'+key+'.webp';
+      artwork.set(url,bytes);
+      previews.set(name,url);
+    }
+  }
+  // The adjacent title and description already convey the idea to screen readers.
+  function preview(name){
+    const url=previews.get(name);
+    if(!url) return '';
+    return '<img class="gift-preview" src="'+url+'" alt="" width="318" height="232" loading="lazy" decoding="async">';
+  }
   function illustration(key) {
     const marker=key+".src='data:image/webp;base64,";
     const i=source.indexOf(marker);
@@ -169,7 +186,7 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
     const [cost,tags] = estimates.get(name) || ['', ''];
     return {name,copy,cost,tags,person:g.path,who:g.title,url:g.path};
   }));
-  const resultCards=finderResults.map(g=>'<article class="finder-result" data-cost="'+g.cost+'" data-tags="'+g.tags+'" data-person="'+esc(g.person)+'"><a href="'+esc(g.url)+'"><strong>'+esc(g.name)+'</strong><span>'+esc(g.who)+'</span><small>'+esc(g.copy)+'</small>'+(g.cost?'<span>ca. '+g.cost+' €</span>':'')+'</a></article>').join('');
+  const resultCards=finderResults.map(g=>'<article class="finder-result" data-cost="'+g.cost+'" data-tags="'+g.tags+'" data-person="'+esc(g.person)+'"><a href="'+esc(g.url)+'">'+preview(g.name)+'<strong>'+esc(g.name)+'</strong><span>'+esc(g.who)+'</span><small>'+esc(g.copy)+'</small>'+(g.cost?'<span>ca. '+g.cost+' €</span>':'')+'</a></article>').join('');
   const hubFilter=`<section class="hub-filter" aria-label="Geschenkideen filtern"><h2>Geschenkideen finden</h2><form id="hub-filter-form" role="search"><label>Für wen?<select name="person"><option value="">Alle</option>${groups.map(g=>'<option value="'+esc(g.path)+'">'+esc(g.title)+'</option>').join('')}</select></label><label>Wonach suchst du?<input type="search" name="query" placeholder="z. B. gemeinsamer Tag"></label><div class="preferences" hidden>
     <label>Dein Budget <output for="limit">Offen</output>
       <input id="limit" type="range" min="10" max="210" step="10" value="210" name="budget" aria-describedby="estimate">
@@ -296,7 +313,9 @@ article{background:#fffcf5;padding:24px;border:1px solid #e1d4b8;border-radius:1
 .shop{display:block;background:#174844;color:#fff9e9;padding:12px;border-radius:10px;font:600 15px/1.45 system-ui;margin:10px 0;text-decoration:none}.shop:hover{background:#215d55;color:white}small{display:block;font-size:13px}
 ${path===trip?'main{max-width:780px;margin:auto}main p{max-width:none}main h2{clear:both}blockquote{margin:20px 0;background:#dcece3;padding:24px;border-radius:16px;font:1.35rem/1.5 Georgia,serif}@media(max-width:680px){main img{float:none!important;display:block;margin:0 auto 20px!important}}':''}
 footer{margin:48px 0 24px;border-top:1px solid #cbbfa9;padding-top:20px}
-${path===trip?paperStyle:""}`}</style></head><body>${path===hub?body:`<nav aria-label="Brotkrumen">${trail.map(([t,u])=>u===path?esc(t):'<a href="'+u+'">'+esc(t)+'</a>').join(' / ')}</nav>
+${path===trip?paperStyle:""}`}
+.gift-preview{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 14px}.finder-result .gift-preview{margin:0 0 6px}
+</style></head><body>${path===hub?body:`<nav aria-label="Brotkrumen">${trail.map(([t,u])=>u===path?esc(t):'<a href="'+u+'">'+esc(t)+'</a>').join(' / ')}</nav>
 <main><h1>${esc(name)}</h1>${path===trip?stage:'<p>'+esc(desc)+'</p>'}${body}</main>
 <footer><a href="/">Zum Geschenkfinder</a><a href="${hub}">Alle Ideen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>`}</body></html>`);
   }
@@ -317,7 +336,7 @@ ${path===trip?paperStyle:""}`}</style></head><body>${path===hub?body:`<nav aria-
       return '<section><h2>'+esc(g.labels[i])+'</h2><div class="grid">'+cards.map(({name,copy,shop})=>{
         const id='idee-'+(items.length+1);
         items.push({name,url:base+g.path+'#'+id});
-        return `<article id="${id}"><h3>${esc(name)}</h3><p>${esc(copy)}</p>${shop}</article>`;
+        return `<article id="${id}">${preview(name)}<h3>${esc(name)}</h3><p>${esc(copy)}</p>${shop}</article>`;
       }).join('')+'</div></section>';
     }).join('');
     const tip=g.path===papa?`<aside style="background:#dcece3;padding:22px;border-radius:18px"><h2 style="margin-top:0">Ein Tag nur für uns beide</h2><p>Papa hat schon alles? Bring das Frühstück mit und lass dir seinen Lieblingsplatz zeigen.</p><a href="${trip}">Einen Angeltag mit Papa verschenken →</a></aside>`:'';
@@ -350,5 +369,5 @@ ${path===trip?paperStyle:""}`}</style></head><body>${path===hub?body:`<nav aria-
     <p>Frag vor dem Kauf beim Angelverein oder der Ausgabestelle nach, was die Karte für euren Termin kostet und ob du sie für Papa besorgen kannst. Muss er sie selbst abholen, schreib einfach auf den Gutschein „Deine Angelkarte geht auf mich.“</p>
     <p><a href="${papa}">Alle Geschenkideen für Papa ansehen →</a></p>`,[]);
   const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...pages.keys()].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>';
-  return {pages,head,entry,sitemap,artwork};
+  return {pages,head,entry,sitemap,artwork,previews};
 };
