@@ -7,3 +7,33 @@ Bei jeder Auswertung und bei Änderungen am Geschenkfinder das vorhandene Tracki
 Änderungen an GitHub ausschließlich über das GitHub-Plugin veröffentlichen. Keine andere Version der Startseite über den Produktionsstand kopieren. Vor Änderungen den aktuellen GitHub-Stand prüfen. Google-Verifizierung, Datenschutz, Impressum und die werbefreie erste Idee jeder Dreiergruppe erhalten.
 
 Nach Änderungen die betroffenen Live-URLs, Karten, Rückwege und Sitemap prüfen. Keine echten Bestellungen oder künstlichen Affiliate-Klicks für Tests auslösen.
+
+## Verbindliche Redaktionsregel für jeden Beitrag
+
+Wir schreiben ausschließlich für Frauen, die einem Angler eine Freude machen möchten und selbst wenig oder nichts vom Angeln verstehen.
+
+Jeder Beitrag muss mindestens eine der folgenden Geschenkfragen konkret beantworten oder mindestens eines der sechs emotionalen Grundbedürfnisse aufgreifen. Beides zusammen ist ausdrücklich möglich. Die Formulierung darf zur Beziehung der Schenkenden zum Beschenkten passen.
+
+### Geschenkfragen
+
+- Mein Mann angelt und ich habe keine Ahnung – was kann ich ihm schenken?
+- Wie finde ich heraus, was mein Mann zum Angeln gebrauchen kann?
+- Was kann ich einem Angler schenken, ohne seine Ausrüstung zu kennen?
+- Wie überrasche ich meinen Mann, ohne ihn vorher fragen zu müssen?
+- Wie erkenne ich, ob der Inhalt zu ihm passt?
+- Was mache ich, wenn ich nicht weiß, welche Fische er angelt?
+
+### Emotionale Grundbedürfnisse
+
+| Was die Besucherin denkt | Was sie eigentlich braucht |
+| --- | --- |
+| „Ich habe keine Ahnung vom Angeln.“ | Orientierung |
+| „Er hat doch schon alles.“ | Neue Perspektiven |
+| „Ich möchte nichts Falsches kaufen.“ | Sicherheit |
+| „Ein Gutschein ist so unpersönlich.“ | Eine persönliche Umsetzung |
+| „Ich möchte ihn wirklich überraschen.“ | Inspiration |
+| „Er soll merken, dass ich ihm zuhöre.“ | Emotionale Bedeutung |
+
+### Prüfung vor der Veröffentlichung
+
+Welche Frage beantwortet der Beitrag oder welches Bedürfnis greift er auf? An welcher Stelle hilft er der Schenkenden konkret bei der Auswahl oder Umsetzung ihres Geschenks? Fehlt diese Hilfe, den Beitrag vor der Veröffentlichung überarbeiten.
