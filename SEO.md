@@ -1,6 +1,6 @@
 # SEO für angler-geschenke.de
 
-Stand 19.12.2026 · [Website](https://angler-geschenke.de/) · [Geschenkideen](https://angler-geschenke.de/geschenkideen/) · [Sitemap](https://angler-geschenke.de/sitemap.xml)
+Stand 21.12.2026 · Filterentwurf zu #5 auf finder/budget-stichworte-5, Live-Stand unverändert · [Website](https://angler-geschenke.de/) · [Geschenkideen](https://angler-geschenke.de/geschenkideen/) · [Sitemap](https://angler-geschenke.de/sitemap.xml)
 
 Entwurf auf seo/papa-fruehstueck · Papa-Einstieg und eigener Ratgeber ergänzt, Live-Stand unverändert.
 
@@ -64,3 +64,5 @@ Vorher zeigte PageSpeed Insights im mobilen Labortest 38 Punkte und 31,9 s LCP. 
 20.12.2026 · Startseiten-Textänderung auf Wunsch zurückgenommen ([Commit](https://github.com/palass1234/angler-geschenke-DE/commit/06465436d86071b708dc858afe7810c19bb546d8)). Erste Filterversion für die vier Geschenkprofilseiten implementiert ([Commit](https://github.com/palass1234/angler-geschenke-DE/commit/46d5a8183a6acee9cf81f144e1bea3d34999ae7c)): Stichwortsuche, Themenauswahl, Trefferzahl, Zurücksetzen; ohne JavaScript bleiben alle Ideen sichtbar. Finder-Animationen, Tracking, Affiliate-Links unverändert. Noch ausstehend: Build, Browser-/Mobiltest, Liveprüfung, Filterwirkung mit echten Nutzern.
 
 20.12.2026 · Geschenkideen-Übersicht /geschenkideen/ um Filter über alle 54 Geschenkideen erweitert ([Commit](https://github.com/palass1234/angler-geschenke-DE/commit/c93218cdb5493e0798fb9bd91afced7744c5167a8d)): Person, Suchbegriff, Trefferzahl und Reset; Startseite/Geschenkbox unverändert. Treffer führen zur passenden Profilseite. Noch nicht bestätigt: Live-Deployment und Browsertest; Live-URL https://angler-geschenke.de/geschenkideen/ prüfen.
+
+21.12.2026 · #5, seo.js (Blob 617cb65165f2464e97f0c1ef1678a5baac8ec173). Budget und Stichworte auf /geschenkideen/. Lokaler Node-Test mit Katalog aus main, Bildplatzhaltern und simulierten Formularelementen. 54 Ideen, Papa 18, Papa bis 20 € persönlich oder lustig 7, leere Suche ohne Treffer und Reset geprüft. Budgetwerte und Zuordnung redaktionell prüfen. Chromium fehlte. Mobil- und Desktoptest, Rückwege und Live-Sitemap nach Freigabe offen.

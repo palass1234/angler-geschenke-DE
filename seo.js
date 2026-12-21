@@ -107,11 +107,121 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
 @media(max-width:339px){.cards{grid-template-columns:1fr;max-width:245px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;
-  const finderResults=groups.flatMap(g=>g.gifts.flat().map(([name,copy],i)=>({name,copy,person:g.path,who:g.title,url:g.path})));
-  const resultCards=finderResults.map(g=>'<article class="finder-result" data-person="'+esc(g.person)+'"><a href="'+esc(g.url)+'"><strong>'+esc(g.name)+'</strong><span>'+esc(g.who)+'</span><small>'+esc(g.copy)+'</small></a></article>').join('');
-  const hubFilter=`<section class="hub-filter" aria-label="Geschenkideen filtern"><h2>Geschenkideen finden</h2><form id="hub-filter-form" role="search"><label>Für wen?<select name="person"><option value="">Alle</option>${groups.map(g=>'<option value="'+esc(g.path)+'">'+esc(g.title)+'</option>').join('')}</select></label><label>Wonach suchst du?<input type="search" name="query" placeholder="z. B. gemeinsamer Tag"></label><button type="reset">Zurücksetzen</button></form><p id="hub-count" role="status" aria-live="polite">${total} Ideen</p><div id="hub-results" class="hub-results">${resultCards}</div><p id="hub-empty" hidden>Keine passenden Ideen. Versuche einen anderen Suchbegriff.</p></section>`;
-  const hubFilterScript=`<script>(()=>{const form=document.getElementById('hub-filter-form');if(!form)return;const cards=[...document.querySelectorAll('#hub-results .finder-result')],count=document.getElementById('hub-count'),empty=document.getElementById('hub-empty');const norm=s=>s.toLocaleLowerCase('de').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');function update(){const q=norm(form.elements.query.value.trim()),p=form.elements.person.value;let n=0;for(const card of cards){const show=(!p||card.dataset.person===p)&&(!q||norm(card.textContent).includes(q));card.hidden=!show;if(show)n++}count.textContent=n+' von '+cards.length+' Ideen';empty.hidden=n!==0}form.addEventListener('input',update);form.addEventListener('change',update);form.addEventListener('reset',()=>setTimeout(update,0));update()})();</script>`;
-  const hubFilterStyle=`<style>.hub-filter{max-width:1100px;width:92%;margin:25px auto 55px;padding:24px;background:#fff7e9;border-radius:20px;color:#163d3c;box-shadow:0 8px 24px #08233530}.hub-filter h2{font-size:clamp(25px,4vw,36px);margin:0 0 16px}.hub-filter form{display:flex;flex-wrap:wrap;align-items:end;gap:12px}.hub-filter label{display:grid;gap:5px;font-size:15px;font-weight:650;flex:1 1 200px}.hub-filter input,.hub-filter select,.hub-filter button{font:inherit;min-height:44px;padding:8px 12px;border:1px solid #658780;border-radius:9px;background:white;color:#163d3c}.hub-filter button{cursor:pointer}.hub-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.hub-results article{animation:none;background:white;border:1px solid #d9d5c6;border-radius:12px}.hub-results article[hidden]{display:none}.hub-results a{display:flex;flex-direction:column;gap:7px;padding:16px;text-decoration:none;filter:none}.hub-results a:hover,.hub-results a:focus-visible{outline:2px solid #27695d;outline-offset:2px}.hub-results strong{margin:0;border:0;font-size:17px;color:#174844}.hub-results span{font-size:13px;font-weight:700}.hub-results small{font-size:14px;line-height:1.5}.hub-filter #hub-count{text-align:left;font-size:14px;font-weight:700;margin:16px 0}@media(max-width:480px){.hub-filter{padding:16px;width:94%}}</style>`;
+  // Redaktionelle Entwurfswerte je Idee, keine Shoppreise. Vor Freigabe prüfen.
+  const traits = {p:'Persönlich', e:'Emotional', l:'Lustig', a:'Außergewöhnlich', n:'Praktisch', h:'Für jemanden, der schon alles hat'};
+  const estimates = new Map([
+    ['Seine erste Köderbox', [20, 'pn']],
+    ['Mein erster Fang', [10, 'pe']],
+    ['Ein Tag zu zweit', [10, 'peh']],
+    ['Alles fürs Rad', [40, 'n']],
+    ['Seine Trinkflasche', [20, 'pn']],
+    ['Ein Platz am Ufer', [30, 'n']],
+    ['Ordnung für seine Ruten', [40, 'n']],
+    ['Sein Lieblingssee', [20, 'pa']],
+    ['Seine besten Fänge', [20, 'pe']],
+    ['Ein Zuschuss zur Traumrolle', [10, 'ph']],
+    ['Ein Etui für sein Lieblingsstück', [30, 'n']],
+    ['Ein Platz für seine besten Köder', [30, 'n']],
+    ['Der erste Schritt zum Fjord', [10, 'pa']],
+    ['Ein Wochenende am See', [180, 'eah']],
+    ['Sein Reisebegleiter', [30, 'n']],
+    ['Ein Tag mit einem Angelguide', [200, 'ah']],
+    ['Seine persönliche Fangchronik', [20, 'pe']],
+    ['Vom Video ans Wasser', [50, 'a']],
+    ['Ein Sonntag nur für ihn', [10, 'h']],
+    ['Feierabend am See', [20, 'ph']],
+    ['Sonnenaufgang zu zweit', [10, 'peh']],
+    ['Du, ich und der erste Kaffee', [10, 'peh']],
+    ['Heute bist du mein Lehrer', [10, 'pe']],
+    ['Unser Wochenende am See', [180, 'eah']],
+    ['Ein freier Sonntag mit Ersatztermin', [10, 'ph']],
+    ['Die fertig gepackte Auszeit', [20, 'nh']],
+    ['Eine Nacht am Wasser', [80, 'a']],
+    ['Der Termin steht schon', [10, 'ph']],
+    ['Ein Boot für zwei', [70, 'ah']],
+    ['Proviant für die alte Truppe', [30, 'n']],
+    ['Forellen zwischen Lavafeldern', [300, 'a']],
+    ['Eine Nacht auf dem Wasser', [250, 'a']],
+    ['Hechte unter der Mitternachtssonne', [300, 'a']],
+    ['Wärme von unten', [40, 'n']],
+    ['Freie Finger fürs Feine', [30, 'n']],
+    ['Nach dem Regen wieder startklar', [70, 'n']],
+    ['Dasselbe Foto, Jahre später', [20, 'pelh']],
+    ['Eine Karte unserer Plätze', [20, 'pea']],
+    ['Papas Angelgeschichten', [10, 'pe']],
+    ['Ein Angeltag wie früher', [20, 'eh']],
+    ['Frühstück am alten Steg', [20, 'pe']],
+    ['Ein Foto mit Verabredung', [10, 'pe']],
+    ['Der erste Kaffee gehört uns', [10, 'ph']],
+    ['Zwei Plätze im Boot', [70, 'ah']],
+    ['Vier Jahreszeiten am See', [40, 'aeh']],
+    ['Opa, erzähl mal vom Angeln', [10, 'pe']],
+    ['Damals und heute', [20, 'pelh']],
+    ['Sein See voller Geschichten', [20, 'pea']],
+    ['Ein warmer Platz', [40, 'n']],
+    ['Wärme bis in die Zehen', [30, 'n']],
+    ['Mittagessen direkt am Ufer', [20, 'nh']],
+    ['Die Kanne mit unseren Namen', [30, 'pn']],
+    ['Was wir von dir gelernt haben', [10, 'peh']],
+    ['Post von der ganzen Familie', [10, 'peh']],
+  ]);
+  const finderResults = groups.flatMap(g => g.gifts.flat().map(([name,copy]) => {
+    const [cost,tags] = estimates.get(name) || ['', ''];
+    return {name,copy,cost,tags,person:g.path,who:g.title,url:g.path};
+  }));
+  const resultCards=finderResults.map(g=>'<article class="finder-result" data-cost="'+g.cost+'" data-tags="'+g.tags+'" data-person="'+esc(g.person)+'"><a href="'+esc(g.url)+'"><strong>'+esc(g.name)+'</strong><span>'+esc(g.who)+'</span><small>'+esc(g.copy)+'</small>'+(g.cost?'<span>ca. '+g.cost+' €</span>':'')+'</a></article>').join('');
+  const hubFilter=`<section class="hub-filter" aria-label="Geschenkideen filtern"><h2>Geschenkideen finden</h2><form id="hub-filter-form" role="search"><label>Für wen?<select name="person"><option value="">Alle</option>${groups.map(g=>'<option value="'+esc(g.path)+'">'+esc(g.title)+'</option>').join('')}</select></label><label>Wonach suchst du?<input type="search" name="query" placeholder="z. B. gemeinsamer Tag"></label><div class="preferences" hidden>
+    <label>Dein Budget <output for="limit">Offen</output>
+      <input id="limit" type="range" min="10" max="210" step="10" value="210" name="budget" aria-describedby="estimate">
+    </label>
+    <small id="estimate">Die Beträge sind grobe Schätzungen. Ganz rechts bleibt dein Budget offen.</small>
+    <fieldset><legend>Was passt zu ihm?</legend>
+      ${Object.entries(traits).map(([id,label])=>'<label><input type="checkbox" name="trait" value="'+id+'">'+label+'</label>').join('')}
+    </fieldset>
+    <small>Du kannst mehrere auswählen. Ein passendes Stichwort genügt.</small>
+  </div><button type="reset">Zurücksetzen</button></form><p id="hub-count" role="status" aria-live="polite">${total} Ideen</p><div id="hub-results" class="hub-results">${resultCards}</div><p id="hub-empty" hidden>Keine passenden Ideen. Ändere deine Auswahl oder setze die Filter zurück.</p></section>`;
+  const hubFilterScript=`<script>(()=>{
+    const form=document.getElementById('hub-filter-form');
+    const cards=[...document.querySelectorAll('#hub-results .finder-result')];
+    const budget=form.elements.budget;
+    const norm=s=>s.toLocaleLowerCase('de').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+    function update(){
+      const q=norm(form.elements.query.value.trim()), person=form.elements.person.value;
+      const tags=new FormData(form).getAll('trait');
+      const open=budget.value===budget.max;
+      const value=open?'Offen':'bis '+budget.value+' €';
+      form.querySelector('output').textContent=value;
+      budget.setAttribute('aria-valuetext',value);
+      let n=0;
+      for(const card of cards){
+        const data=card.dataset;
+        const show=(!person||data.person===person)
+          && (!q||norm(card.textContent).includes(q))
+          && (open||(data.cost!==''&&Number(data.cost)<=Number(budget.value)))
+          && (!tags.length||tags.some(tag=>data.tags.includes(tag)));
+        card.hidden=!show;
+        if(show)n++;
+      }
+      document.getElementById('hub-count').textContent=n+' von '+cards.length+' Ideen';
+      document.getElementById('hub-empty').hidden=n!==0;
+    }
+    form.addEventListener('input',update);
+    form.addEventListener('submit',e=>{e.preventDefault();update()});
+    form.addEventListener('reset',()=>setTimeout(update,0));
+    update();
+    form.querySelector('.preferences').hidden=false;
+  })();</script>`;
+  const hubFilterStyle=`<style>.hub-filter label,.hub-filter select,.hub-filter input{min-width:0;max-width:100%}
+  .preferences{flex:1 0 100%;min-width:0;text-align:left}
+  .preferences output{color:#246759}
+  .preferences input[type=range]{width:100%;padding:0;accent-color:#174844}
+  .preferences fieldset{border:0;padding:0;margin:16px 0 6px;min-width:0}
+  .preferences legend{font-weight:bold;margin-bottom:6px}
+  .preferences fieldset label{display:inline-flex;align-items:center;margin:3px 2px;padding:8px 12px;border:1px solid #658780;border-radius:22px;min-height:44px;cursor:pointer}
+  .preferences fieldset label:has(:checked){background:#174844;color:#fff7e9}
+  .preferences fieldset input{min-height:0;accent-color:#246759}
+  .preferences label:focus-within{outline:2px solid #986019;outline-offset:2px}
+  .hub-filter{max-width:1100px;width:92%;margin:25px auto 55px;padding:24px;background:#fff7e9;border-radius:20px;color:#163d3c;box-shadow:0 8px 24px #08233530}.hub-filter h2{font-size:clamp(25px,4vw,36px);margin:0 0 16px}.hub-filter form{display:flex;flex-wrap:wrap;align-items:end;gap:12px}.hub-filter label{display:grid;gap:5px;font-size:15px;font-weight:650;flex:1 1 200px}.hub-filter input,.hub-filter select,.hub-filter button{font:inherit;min-height:44px;padding:8px 12px;border:1px solid #658780;border-radius:9px;background:white;color:#163d3c}.hub-filter button{cursor:pointer}.hub-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.hub-results article{animation:none;background:white;border:1px solid #d9d5c6;border-radius:12px}.hub-results article[hidden]{display:none}.hub-results a{display:flex;flex-direction:column;gap:7px;padding:16px;text-decoration:none;filter:none}.hub-results a:hover,.hub-results a:focus-visible{outline:2px solid #27695d;outline-offset:2px}.hub-results strong{margin:0;border:0;font-size:17px;color:#174844}.hub-results span{font-size:13px;font-weight:700}.hub-results small{font-size:14px;line-height:1.5}.hub-filter #hub-count{text-align:left;font-size:14px;font-weight:700;margin:16px 0}@media(max-width:480px){.hub-filter{padding:16px;width:94%}}</style>`;
   const welcome=`<div class="scene" aria-hidden="true"></div>
 <nav><a href="/">← Zum Geschenkfinder</a></nav>
 <main><header><p>${total} Geschenkideen für Angler</p><h1>Wem möchtest du eine Freude machen?</h1></header>
