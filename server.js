@@ -46,12 +46,26 @@ const app = Buffer.from(motion.html
   .replace('</title>', '</title><script defer src="/analytics.js"></script>')
   .replace('<style>', () => '<style>'+partnerCSS+'</style><script>'+partnerJS+'</script>\n<style>')
   .replace('function catalogue(){', `function addProducts(){
+ const pictures=new Map(${JSON.stringify([...seo.previews]).replaceAll('<','\\\\u003c')})
  const cards=[...find('.list').querySelectorAll('article')]
  for(let i=0;i<cards.length;i+=3){
   const group=cards.slice(i,i+3)
   const numbers=group.map(card=>card.querySelector('span').textContent)
   for(const card of group){
    const title=card.querySelector('b')
+   const src=pictures.get(title.textContent)
+   if(src && !card.querySelector('.gift-preview')){
+    const image=document.createElement('img')
+    image.alt=''
+    image.className='gift-preview'
+    image.width=318
+    image.height=232
+    image.loading='lazy'
+    image.decoding='async'
+    image.style.cssText='display:block;width:100%;max-width:318px;height:auto;border-radius:6px;margin-bottom:12px'
+    image.src=src
+    title.before(image)
+   }
    window.addGiftLinks?.(title.parentElement,title.textContent)
   }
   // Platz 1 bleibt auch bei drei verlinkbaren Ideen werbefrei.
