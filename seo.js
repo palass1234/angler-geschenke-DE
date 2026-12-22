@@ -128,14 +128,14 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
   const traits = {p:'Persönlich', e:'Emotional', l:'Lustig', a:'Außergewöhnlich', n:'Praktisch', h:'Für jemanden, der schon alles hat'};
   const estimates = new Map([
     ['Seine erste Köderbox', [20, 'pn']],
-    ['Mein erster Fang', [10, 'pe']],
-    ['Ein Tag zu zweit', [10, 'peh']],
+    ['Mein erster Fang', [10, 'pe', 'diy']],
+    ['Ein Tag zu zweit', [0, 'peh']],
     ['Alles fürs Rad', [40, 'n']],
     ['Seine Trinkflasche', [20, 'pn']],
     ['Ein Platz am Ufer', [30, 'n']],
     ['Ordnung für seine Ruten', [40, 'n']],
-    ['Sein Lieblingssee', [20, 'pa']],
-    ['Seine besten Fänge', [20, 'pe']],
+    ['Sein Lieblingssee', [20, 'pa', 'diy']],
+    ['Seine besten Fänge', [20, 'pe', 'diy']],
     ['Ein Zuschuss zur Traumrolle', [10, 'ph']],
     ['Ein Etui für sein Lieblingsstück', [30, 'n']],
     ['Ein Platz für seine besten Köder', [30, 'n']],
@@ -144,17 +144,17 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
     ['Sein Reisebegleiter', [30, 'n']],
     ['Ein Tag mit einem Angelguide', [200, 'ah']],
     ['Seine persönliche Fangchronik', [20, 'pe']],
-    ['Sein Lieblingssee am Schlüsselbund', [10, 'pn']],
-    ['Ein Sonntag nur für ihn', [10, 'h']],
+    ['Sein Lieblingssee am Schlüsselbund', [10, 'pn', 'diy']],
+    ['Ein Sonntag nur für ihn', [0, 'h']],
     ['Feierabend am See', [20, 'ph']],
-    ['Sonnenaufgang zu zweit', [10, 'peh']],
-    ['Du, ich und der erste Kaffee', [10, 'peh']],
-    ['Heute bist du mein Lehrer', [10, 'pe']],
+    ['Sonnenaufgang zu zweit', [30, 'peh']],
+    ['Du, ich und der erste Kaffee', [0, 'peh']],
+    ['Heute bist du mein Lehrer', [0, 'pe']],
     ['Unser Wochenende am See', [180, 'eah']],
-    ['Ein freier Sonntag mit Ersatztermin', [10, 'ph']],
+    ['Ein freier Sonntag mit Ersatztermin', [0, 'ph']],
     ['Die fertig gepackte Auszeit', [20, 'nh']],
     ['Eine Nacht am Wasser', [80, 'a']],
-    ['Der Termin steht schon', [10, 'ph']],
+    ['Der Termin steht schon', [0, 'ph']],
     ['Ein Boot für zwei', [70, 'ah']],
     ['Proviant für die alte Truppe', [30, 'n']],
     ['Forellen zwischen Lavafeldern', [300, 'a']],
@@ -163,35 +163,48 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
     ['Wärme von unten', [40, 'n']],
     ['Freie Finger fürs Feine', [30, 'n']],
     ['Nach dem Regen wieder startklar', [70, 'n']],
-    ['Dasselbe Foto, Jahre später', [20, 'pelh']],
-    ['Eine Karte unserer Plätze', [20, 'pea']],
-    ['Papas Angelgeschichten', [10, 'pe']],
+    ['Dasselbe Foto, Jahre später', [20, 'pelh', 'diy']],
+    ['Eine Karte unserer Plätze', [20, 'pea', 'diy']],
+    ['Papas Angelgeschichten', [0, 'pe']],
     ['Ein Angeltag wie früher', [20, 'eh']],
     ['Frühstück am alten Steg', [20, 'pe']],
-    ['Ein Foto mit Verabredung', [10, 'pe']],
-    ['Der erste Kaffee gehört uns', [10, 'ph']],
+    ['Ein Foto mit Verabredung', [10, 'pe', 'diy']],
+    ['Der erste Kaffee gehört uns', [0, 'ph']],
     ['Zwei Plätze im Boot', [70, 'ah']],
     ['Vier Jahreszeiten am See', [40, 'aeh']],
-    ['Opa, erzähl mal vom Angeln', [10, 'pe']],
-    ['Damals und heute', [20, 'pelh']],
-    ['Sein See voller Geschichten', [20, 'pea']],
+    ['Opa, erzähl mal vom Angeln', [10, 'pe', 'diy']],
+    ['Damals und heute', [20, 'pelh', 'diy']],
+    ['Sein See voller Geschichten', [20, 'pea', 'diy']],
     ['Ein warmer Platz', [40, 'n']],
     ['Wärme bis in die Zehen', [30, 'n']],
     ['Mittagessen direkt am Ufer', [20, 'nh']],
     ['Die Kanne mit unseren Namen', [30, 'pn']],
-    ['Was wir von dir gelernt haben', [10, 'peh']],
-    ['Post von der ganzen Familie', [10, 'peh']],
+    ['Was wir von dir gelernt haben', [10, 'peh', 'diy']],
+    ['Post von der ganzen Familie', [10, 'peh', 'diy']],
   ]);
+  // DIY costs are material estimates used by the slider. Zero means no purchase required.
+  function budgetLabel(name){
+    const [cost,,kind]=estimates.get(name)||[];
+    if(cost===0) return 'Kostenlos';
+    if(kind==='diy') return 'Selber basteln';
+    return '';
+  }
   const finderResults = groups.flatMap(g => g.gifts.flat().map(([name,copy]) => {
     const [cost,tags] = estimates.get(name) || ['', ''];
     return {name,copy,cost,tags,person:g.path,who:g.title,url:g.path};
   }));
-  const resultCards=finderResults.map(g=>'<article class="finder-result" data-cost="'+g.cost+'" data-tags="'+g.tags+'" data-person="'+esc(g.person)+'"><a href="'+esc(g.url)+'">'+preview(g.name)+'<strong>'+esc(g.name)+'</strong><span>'+esc(g.who)+'</span><small>'+esc(g.copy)+'</small>'+(g.cost?'<span>ca. '+g.cost+' €</span>':'')+'</a></article>').join('');
+  const resultCards=finderResults.map(g=>'<article class="finder-result" data-kind="'+budgetLabel(g.name)+'" data-cost="'+g.cost+'" data-tags="'+g.tags+'" data-person="'+esc(g.person)+'"><a href="'+esc(g.url)+'">'+preview(g.name)+'<strong>'+esc(g.name)+'</strong><span>'+esc(g.who)+'</span><small>'+esc(g.copy)+'</small>'+'<span>'+(budgetLabel(g.name)||(g.cost?'ca. '+g.cost+' €':''))+'</span>'+'</a></article>').join('');
   const hubFilter=`<section class="hub-filter" aria-label="Geschenkideen filtern"><h2>Geschenkideen finden</h2><form id="hub-filter-form" role="search"><label>Für wen?<select name="person"><option value="">Alle</option>${groups.map(g=>'<option value="'+esc(g.path)+'">'+esc(g.title)+'</option>').join('')}</select></label><label>Wonach suchst du?<input type="search" name="query" placeholder="z. B. gemeinsamer Tag"></label><div class="preferences" hidden>
     <label>Dein Budget <output for="limit">Offen</output>
       <input id="limit" type="range" min="10" max="210" step="10" value="210" name="budget" aria-describedby="estimate">
     </label>
     <small id="estimate">Die Beträge sind grobe Schätzungen. Ganz rechts bleibt dein Budget offen.</small>
+    <fieldset>
+      <legend>Welche Ideen möchtest du sehen?</legend>
+      <label><input type="checkbox" name="kind" value="Kostenlos">Kostenlos</label>
+      <label><input type="checkbox" name="kind" value="Selber basteln">Selber basteln</label>
+    </fieldset>
+    <small>Beide Häkchen zeigen beide Gruppen. Beim Basteln zählt das Material zum Budget.</small>
     <fieldset><legend>Was passt zu ihm?</legend>
       ${Object.entries(traits).map(([id,label])=>'<label><input type="checkbox" name="trait" value="'+id+'">'+label+'</label>').join('')}
     </fieldset>
@@ -204,7 +217,8 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
     const norm=s=>s.toLocaleLowerCase('de').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
     function update(){
       const q=norm(form.elements.query.value.trim()), person=form.elements.person.value;
-      const tags=new FormData(form).getAll('trait');
+      const selected=new FormData(form);
+      const tags=selected.getAll('trait'), kinds=selected.getAll('kind');
       const open=budget.value===budget.max;
       const value=open?'Offen':'bis '+budget.value+' €';
       form.querySelector('output').textContent=value;
@@ -215,6 +229,7 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
         const show=(!person||data.person===person)
           && (!q||norm(card.textContent).includes(q))
           && (open||(data.cost!==''&&Number(data.cost)<=Number(budget.value)))
+          && (!kinds.length||kinds.includes(data.kind))
           && (!tags.length||tags.some(tag=>data.tags.includes(tag)));
         card.hidden=!show;
         if(show)n++;
@@ -336,7 +351,7 @@ ${path===trip?paperStyle:""}`}
       return '<section><h2>'+esc(g.labels[i])+'</h2><div class="grid">'+cards.map(({name,copy,shop})=>{
         const id='idee-'+(items.length+1);
         items.push({name,url:base+g.path+'#'+id});
-        return `<article id="${id}">${preview(name)}<h3>${esc(name)}</h3><p>${esc(copy)}</p>${shop}</article>`;
+        return `<article id="${id}">${preview(name)}<h3>${esc(name)}</h3>${budgetLabel(name)?`<small style="font-weight:700;color:#174844">${budgetLabel(name)}</small>`:""}<p>${esc(copy)}</p>${shop}</article>`;
       }).join('')+'</div></section>';
     }).join('');
     const tip=g.path===papa?`<aside style="background:#dcece3;padding:22px;border-radius:18px"><h2 style="margin-top:0">Ein Tag nur für uns beide</h2><p>Papa hat schon alles? Bring das Frühstück mit und lass dir seinen Lieblingsplatz zeigen.</p><a href="${trip}">Einen Angeltag mit Papa verschenken →</a></aside>`:'';

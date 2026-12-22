@@ -74,3 +74,5 @@ Vorher zeigte PageSpeed Insights im mobilen Labortest 38 Punkte und 31,9 s LCP. 
 21.12.2026 · PR #8, 0d66fffe07b7ba4d03ed5c59327b71925ec8b0d3. Live im Browser auf der Übersicht 54 unterschiedliche Bilder beim Scrollen geladen. Profilseiten mit 9/12/18/15 Bildplätzen und Rücklinks zur Übersicht. Sitemap erreichbar. Redaktionelle Einzelabnahme der Motive und Mobilansicht offen.
 
 22.12.2026 · Entwurf redaktion/angelguide-schluessel. Zwei neue Illustrationen, DIY-Anhänger statt Videokurs. Lokaler Rendertest mit Platzhaltern für die großen Hintergrundbilder und Filtertest bestanden. 54 Karten. Nach Freigabe Partnerseite und Übersicht prüfen.
+
+22.12.2026 · Entwurf finder/kostenlos-basteln. 8 kostenlose und 12 Bastelideen. Lokaler Node-Rendertest und simulierte Filtereingaben mit 54 Karten, 20 Treffern bei beiden Kategorien und 14 bis 10 €. Nach Freigabe mobil, Rückwege und Sitemap live prüfen.
