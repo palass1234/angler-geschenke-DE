@@ -8,6 +8,12 @@ Bei jeder Auswertung und bei Änderungen am Geschenkfinder das vorhandene Tracki
 
 Nach Änderungen die betroffenen Live-URLs, Karten, Rückwege und Sitemap prüfen. Keine echten Bestellungen oder künstlichen Affiliate-Klicks für Tests auslösen.
 
+## Positionierung und Storytelling
+
+Vor Änderungen an Zielgruppe, Botschaft, Geschenkideen, Ratgebern, Finder, SEO-Texten oder Kampagnen `POSITIONIERUNG-UND-STORYTELLING.md` lesen und die Änderung daran prüfen.
+
+Dieser Leitfaden wird wortgleich in Obsidian unter `Marketing/Projekte/Angler-Geschenke - Positionierung und Storytelling.md` gespiegelt. Neue relevante Erkenntnisse oder Projektentscheidungen in demselben Arbeitsgang in beiden Dateien einpflegen und vor einer Veröffentlichung die Gleichheit per SHA-256 prüfen. Die vollständigen Buchnotizen bleiben in Obsidian die Quellenbasis. Ungeprüfte Hypothesen nicht als belegte Position oder festes StoryBrand-Prinzip behandeln.
+
 ## Verbindliche Redaktionsregel für jeden Beitrag
 
 Wir schreiben ausschließlich für Frauen, die einem Angler eine Freude machen möchten und selbst wenig oder nichts vom Angeln verstehen.
