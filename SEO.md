@@ -85,3 +85,5 @@ Vorher zeigte PageSpeed Insights im mobilen Labortest 38 Punkte und 31,9 s LCP. 
 22.12.2026 · Entwurf für Opa und Geschenkefinder. Glücksfisch und Korkpose ersetzen Familienpost und Enkelbuch mit zwei eigenen WebP-Illustrationen. Lokal 15 Opa-Karten und 54 Filterkarten geprüft. Beide neuen Ideen verschwinden beim Abwählen von „Selber basteln“. Nach Freigabe mobil Bildzuschnitt und Filter auf beiden Seiten prüfen.
 
 22.12.2026 · Entwurf finder/personenfilter. Gemeinsames Filterformular auf vier Personenseiten mit Themenwahl, Suche, Budget und Mehrfachauswahl. Lokal gerendert und Eingaben in Node simuliert (Partner 12, Papa 18, Sohn 9, Opa 15, Übersicht 54). Tracking unverändert. Vor Freigabe mobil und am Desktop Layout prüfen, danach Karten, Rückwege und Sitemap live prüfen.
+
+22.12.2026 · Entwurf für einklappbare Filter. Auf der Übersicht und allen vier Personenseiten liegen Trefferzahl und Ergebnisse außerhalb des geöffneten details-Elements. Lokale Strukturtests und simulierte Filtereingaben für 54 Ideen bestanden. Visuell noch mobil und am Desktop prüfen, einschließlich Direktlink und Tastaturbedienung.
