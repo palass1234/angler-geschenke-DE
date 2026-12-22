@@ -1,6 +1,6 @@
 # SEO für angler-geschenke.de
 
-Stand 21.12.2026 · Filter #5 live · Vorschaubilder #7 live · [Website](https://angler-geschenke.de/) · [Geschenkideen](https://angler-geschenke.de/geschenkideen/) · [Sitemap](https://angler-geschenke.de/sitemap.xml)
+Stand 22.12.2026 · Filter #5 live · Vorschaubilder #7 live · Fangbuch-Ratgeber lokal geprüft · [Website](https://angler-geschenke.de/) · [Geschenkideen](https://angler-geschenke.de/geschenkideen/) · [Sitemap](https://angler-geschenke.de/sitemap.xml)
 
 Entwurf auf seo/papa-fruehstueck · Papa-Einstieg und eigener Ratgeber ergänzt, Live-Stand unverändert.
 
@@ -47,6 +47,7 @@ Nach jeder Änderung oder Auswertung eine Zeile ergänzen und den aktuellen Stan
 | 19.12.2026 | Search Console, Startseite | Am 29.11.2026 erfolgreich mobil gecrawlt, derzeit nicht indexiert. Zwei Anträge und der Live-Test endeten mit allgemeinem Fehler. Ursache offen. | Nach einigen Stunden erneut testen |
 | 19.12.2026 | Search Console, Übersicht und Profile | Übersicht, Sohn, Papa und Opa zunächst unbekannt, Partner gefunden. Alle fünf Anträge bestätigt. Live-Test der Übersicht erfolgreich, alle vier Profil-Links im Google-HTML erkannt. | Indexaufnahme prüfen |
 | 19.12.2026 | [Papa-Einstieg](https://github.com/palass1234/angler-geschenke-DE/commit/60e7925e8d86611b4d0c528b1f315081aee637db) | Lokaler Rendertest mit extrahierten Geschenkdaten und Partnerlinks. 18 Karten, andere Profile, Übersicht und Sitemap unverändert. | Nach Freigabe mobil Sprunglinks, Rückwege und Finder live prüfen, dann Indexierung beobachten. |
+| 22.12.2026 | Ratgeber „Mein erster Fang“ mit internem Mehr-dazu-Link, Article-Daten und Sitemap-Eintrag | Build und Smoke-Test bestanden. Link, Rückweg, Bild und Darstellung bei 1280 × 900 sowie 390 × 844 im Browser geprüft; kein horizontaler Überlauf. | Nach Veröffentlichung Karte, Detailseite, Rückweg und Sitemap live prüfen. |
 
 Für neue Einträge bitte Datum, Commit oder Datenquelle, Zeitraum, Befund, offene Frage und nächsten Test angeben.
 
