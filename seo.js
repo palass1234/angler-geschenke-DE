@@ -195,7 +195,9 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
   }));
   const resultCards=finderResults.map(g=>'<article class="finder-result" data-kind="'+budgetLabel(g.name)+'" data-cost="'+g.cost+'" data-tags="'+g.tags+'" data-person="'+esc(g.person)+'"><a href="'+esc(g.url)+'">'+preview(g.name)+'<strong>'+esc(g.name)+'</strong><span>'+esc(g.who)+'</span><small>'+esc(g.copy)+'</small>'+'<span>'+(budgetLabel(g.name)||(g.cost?'ca. '+g.cost+' €':''))+'</span>'+'</a></article>').join('');
   function filterPanel(selector,count,results=""){
-    return `<section class="hub-filter" aria-label="Geschenkideen filtern"><h2>Geschenkideen finden</h2><form id="hub-filter-form" role="search">${selector}<label>Wonach suchst du?<input type="search" name="query" placeholder="z. B. gemeinsamer Tag"></label><div class="preferences" hidden>
+    return `<section class="hub-filter" aria-label="Geschenkideen filtern"><details class="filter-options" open>
+    <summary><span>Filter <span class="close-filter">einklappen</span><span class="open-filter">ausklappen</span></span></summary>
+    <form id="hub-filter-form" role="search">${selector}<label>Wonach suchst du?<input type="search" name="query" placeholder="z. B. gemeinsamer Tag"></label><div class="preferences" hidden>
     <label>Dein Budget <output for="limit">Offen</output>
       <input id="limit" type="range" min="10" max="210" step="10" value="210" name="budget" aria-describedby="estimate">
     </label>
@@ -210,7 +212,7 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
       ${Object.entries(traits).map(([id,label])=>'<label><input type="checkbox" name="trait" value="'+id+'">'+label+'</label>').join('')}
     </fieldset>
     <small>Du kannst mehrere auswählen. Ein passendes Stichwort genügt.</small>
-  </div><button type="reset">Zurücksetzen</button></form><p id="hub-count" role="status" aria-live="polite">${count} Ideen</p>${results}<p id="hub-empty" hidden>Keine passenden Ideen. Ändere deine Auswahl oder setze die Filter zurück.</p></section>`;
+  </div><button type="reset">Zurücksetzen</button></form></details><p id="hub-count" role="status" aria-live="polite">${count} Ideen</p>${results}<p id="hub-empty" hidden>Keine passenden Ideen. Ändere deine Auswahl oder setze die Filter zurück.</p></section>`;
   }
   const hubFilter=filterPanel(`<label>Für wen?<select name="person"><option value="">Alle</option>${groups.map(g=>'<option value="'+esc(g.path)+'">'+esc(g.title)+'</option>').join('')}</select></label>`,total,'<div id="hub-results" class="hub-results">'+resultCards+'</div>');
   const hubFilterScript=`<script>(()=>{
@@ -249,7 +251,16 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
     update();
     form.querySelector('.preferences').hidden=false;
   })();</script>`;
-  const hubFilterStyle=`<style>.gift-collection [hidden]{display:none!important}.gift-collection article small{display:block;margin-bottom:8px}main .hub-filter{width:100%;margin:22px 0;background:#e4eee6;box-shadow:none}.hub-filter label,.hub-filter select,.hub-filter input{min-width:0;max-width:100%}
+  const hubFilterStyle=`<style>
+  .filter-options summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none;font-size:clamp(18px,3vw,22px);font-weight:700}
+  .filter-options summary::-webkit-details-marker{display:none}
+  .filter-options summary::after{content:"";width:10px;height:10px;margin:0 8px 5px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .filter-options[open] summary::after{transform:rotate(225deg);margin:5px 8px 0}
+  .filter-options summary:focus-visible{outline:2px solid #986019;outline-offset:3px}
+  .filter-options[open] .open-filter,.filter-options:not([open]) .close-filter{display:none}
+  .filter-options form{margin-top:12px;scroll-margin-top:72px}
+  .hub-filter .filter-options:not([open])+#hub-count{margin:0 0 8px}
+  .gift-collection [hidden]{display:none!important}.gift-collection article small{display:block;margin-bottom:8px}main .hub-filter{width:100%;margin:22px 0;background:#e4eee6;box-shadow:none}.hub-filter label,.hub-filter select,.hub-filter input{min-width:0;max-width:100%}
   .preferences{flex:1 0 100%;min-width:0;text-align:left}
   .preferences output{color:#246759}
   .preferences input[type=range]{width:100%;padding:0;accent-color:#174844}
