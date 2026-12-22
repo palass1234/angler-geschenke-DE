@@ -78,3 +78,5 @@ Vorher zeigte PageSpeed Insights im mobilen Labortest 38 Punkte und 31,9 s LCP. 
 22.12.2026 · Entwurf finder/kostenlos-basteln. 8 kostenlose und 12 Bastelideen. Lokaler Node-Rendertest und simulierte Filtereingaben mit 54 Karten, 20 Treffern bei beiden Kategorien und 14 bis 10 €. Nach Freigabe mobil, Rückwege und Sitemap live prüfen.
 
 22.12.2026 · PR #48 live geprüft, 8 kostenlose und 12 Bastelideen. Folgeentwurf finder/vorauswahl-budget mit beiden Häkchen aktiv. Lokaler Test mit simulierten Eingaben ergibt 54, 46, 42 und 34 Treffer. Nach Freigabe Rücksetzen und Budgetgrenze live prüfen.
+
+22.12.2026 · PR #49 (a9be3d9) in main. Erste Liveprüfung auf /geschenkideen/ zeigt noch die frühere Fassung. Sitemap und Rückweg von Papa erreichbar. Nach Auslieferung Vorauswahl und Reset prüfen.
