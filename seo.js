@@ -194,7 +194,8 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
     return {name,copy,cost,tags,person:g.path,who:g.title,url:g.path};
   }));
   const resultCards=finderResults.map(g=>'<article class="finder-result" data-kind="'+budgetLabel(g.name)+'" data-cost="'+g.cost+'" data-tags="'+g.tags+'" data-person="'+esc(g.person)+'"><a href="'+esc(g.url)+'">'+preview(g.name)+'<strong>'+esc(g.name)+'</strong><span>'+esc(g.who)+'</span><small>'+esc(g.copy)+'</small>'+'<span>'+(budgetLabel(g.name)||(g.cost?'ca. '+g.cost+' €':''))+'</span>'+'</a></article>').join('');
-  const hubFilter=`<section class="hub-filter" aria-label="Geschenkideen filtern"><h2>Geschenkideen finden</h2><form id="hub-filter-form" role="search"><label>Für wen?<select name="person"><option value="">Alle</option>${groups.map(g=>'<option value="'+esc(g.path)+'">'+esc(g.title)+'</option>').join('')}</select></label><label>Wonach suchst du?<input type="search" name="query" placeholder="z. B. gemeinsamer Tag"></label><div class="preferences" hidden>
+  function filterPanel(selector,count,results=""){
+    return `<section class="hub-filter" aria-label="Geschenkideen filtern"><h2>Geschenkideen finden</h2><form id="hub-filter-form" role="search">${selector}<label>Wonach suchst du?<input type="search" name="query" placeholder="z. B. gemeinsamer Tag"></label><div class="preferences" hidden>
     <label>Dein Budget <output for="limit">Offen</output>
       <input id="limit" type="range" min="10" max="210" step="10" value="210" name="budget" aria-describedby="estimate">
     </label>
@@ -209,14 +210,17 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
       ${Object.entries(traits).map(([id,label])=>'<label><input type="checkbox" name="trait" value="'+id+'">'+label+'</label>').join('')}
     </fieldset>
     <small>Du kannst mehrere auswählen. Ein passendes Stichwort genügt.</small>
-  </div><button type="reset">Zurücksetzen</button></form><p id="hub-count" role="status" aria-live="polite">${total} Ideen</p><div id="hub-results" class="hub-results">${resultCards}</div><p id="hub-empty" hidden>Keine passenden Ideen. Ändere deine Auswahl oder setze die Filter zurück.</p></section>`;
+  </div><button type="reset">Zurücksetzen</button></form><p id="hub-count" role="status" aria-live="polite">${count} Ideen</p>${results}<p id="hub-empty" hidden>Keine passenden Ideen. Ändere deine Auswahl oder setze die Filter zurück.</p></section>`;
+  }
+  const hubFilter=filterPanel(`<label>Für wen?<select name="person"><option value="">Alle</option>${groups.map(g=>'<option value="'+esc(g.path)+'">'+esc(g.title)+'</option>').join('')}</select></label>`,total,'<div id="hub-results" class="hub-results">'+resultCards+'</div>');
   const hubFilterScript=`<script>(()=>{
     const form=document.getElementById('hub-filter-form');
-    const cards=[...document.querySelectorAll('#hub-results .finder-result')];
+    const cards=[...document.querySelectorAll('#hub-results .finder-result, .gift-collection article')];
+    const sections=document.querySelectorAll(".gift-collection > section");
     const budget=form.elements.budget;
     const norm=s=>s.toLocaleLowerCase('de').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
     function update(){
-      const q=norm(form.elements.query.value.trim()), person=form.elements.person.value;
+      const q=norm(form.elements.query.value.trim()), person=form.elements.person?.value, topic=form.elements.topic?.value;
       const selected=new FormData(form);
       const tags=selected.getAll('trait'), kinds=selected.getAll('kind');
       const open=budget.value===budget.max;
@@ -227,6 +231,7 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
       for(const card of cards){
         const data=card.dataset;
         const show=(!person||data.person===person)
+          && (!topic||data.topic===topic)
           && (!q||norm(card.textContent).includes(q))
           && (open||(data.cost!==''&&Number(data.cost)<=Number(budget.value)))
           && (!data.kind||kinds.includes(data.kind))
@@ -234,6 +239,7 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
         card.hidden=!show;
         if(show)n++;
       }
+      for(const section of sections) section.hidden=!section.querySelector('article:not([hidden])');
       document.getElementById('hub-count').textContent=n+' von '+cards.length+' Ideen';
       document.getElementById('hub-empty').hidden=n!==0;
     }
@@ -243,7 +249,7 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
     update();
     form.querySelector('.preferences').hidden=false;
   })();</script>`;
-  const hubFilterStyle=`<style>.hub-filter label,.hub-filter select,.hub-filter input{min-width:0;max-width:100%}
+  const hubFilterStyle=`<style>.gift-collection [hidden]{display:none!important}.gift-collection article small{display:block;margin-bottom:8px}main .hub-filter{width:100%;margin:22px 0;background:#e4eee6;box-shadow:none}.hub-filter label,.hub-filter select,.hub-filter input{min-width:0;max-width:100%}
   .preferences{flex:1 0 100%;min-width:0;text-align:left}
   .preferences output{color:#246759}
   .preferences input[type=range]{width:100%;padding:0;accent-color:#174844}
@@ -344,9 +350,6 @@ ${article?paperStyle:""}`}
 <footer><a href="/">Zum Geschenkfinder</a><a href="${hub}">Alle Ideen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>`}</body></html>`);
   }
   // Progressive filter for the four gift collections: all ideas remain visible without JavaScript.
-  const filterStyle='<style>.gift-filter{display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:18px;margin:22px 0;background:#e4eee6;border-radius:16px}.gift-filter label{display:grid;gap:5px;font-weight:650;font-size:14px}.gift-filter input,.gift-filter select{font:inherit;max-width:100%;min-height:44px;border:1px solid #6a8a7d;border-radius:9px;padding:8px;background:white;color:#123b40}.gift-filter input{width:min(320px,78vw)}.gift-filter button{min-height:44px;padding:8px 14px;border:1px solid #6a8a7d;border-radius:9px;background:white;color:#123b40;cursor:pointer}.gift-filter output{font-size:14px;align-self:center}.gift-collection section[hidden],.gift-collection article[hidden]{display:none!important}</style>';
-  const filterMarkup='<form class="gift-filter" role="search" aria-label="Geschenkideen filtern"><label>Idee suchen<input type="search" name="suche" placeholder="z. B. Angeltag oder Foto"></label><label>Thema<select name="thema"><option value="">Alle Themen</option></select></label><button type="reset">Zurücksetzen</button><output aria-live="polite"></output></form>';
-  const filterScript=`<script>(()=>{const form=document.querySelector('.gift-filter'),root=document.querySelector('.gift-collection');if(!form||!root)return;const sections=[...root.querySelectorAll(':scope > section')];const select=form.elements.thema;sections.forEach((section,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=section.querySelector('h2')?.textContent||'Thema '+(i+1);select.append(o)});const cards=[...root.querySelectorAll('article')];const normalize=s=>s.toLocaleLowerCase('de').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');function update(){const q=normalize(form.elements.suche.value.trim());const topic=select.value;let visible=0;sections.forEach((section,i)=>{let count=0;section.querySelectorAll('article').forEach(card=>{const match=(!q||normalize(card.textContent).includes(q))&&(!topic||topic===String(i));card.hidden=!match;if(match)count++});section.hidden=count===0;visible+=count});form.querySelector('output').textContent=visible+' von '+cards.length+' Ideen';}form.addEventListener('input',update);form.addEventListener('change',update);form.addEventListener('reset',()=>setTimeout(update,0));update();})();</script>`;
   page(hub,total+' Geschenkideen für Angler','Für wen suchst du ein Geschenk? Wähle die Person und vergleiche Ideen für gemeinsame Zeit, praktische Ausrüstung und Erinnerungen ans Wasser.',
     welcome,
     groups.map(g=>({name:g.title,url:base+g.path})));
@@ -362,11 +365,14 @@ ${article?paperStyle:""}`}
         const detail=name==='Mein erster Fang'?firstCatch:'';
         items.push({name,url:base+(detail||g.path+'#'+id)});
         const more=detail?`<a class="learn-more" href="${detail}">Mehr dazu →</a>`:'';
-        return `<article id="${id}">${preview(name)}<h3>${esc(name)}</h3>${budgetLabel(name)?`<small style="font-weight:700;color:#174844">${budgetLabel(name)}</small>`:""}<p>${esc(copy)}</p>${more}${shop}</article>`;
+        const [cost,tags]=estimates.get(name)||["",""];
+        const price=budgetLabel(name)||(cost?`ca. ${cost} €`:"");
+        return `<article id="${id}" data-topic="${i}" data-tags="${tags}" data-cost="${cost}" data-kind="${budgetLabel(name)}">${preview(name)}<h3>${esc(name)}</h3>${price?`<small style="font-weight:700;color:#174844">${price}</small>`:""}<p>${esc(copy)}</p>${more}${shop}</article>`;
       }).join('')+'</div></section>';
     }).join('');
     const tip=g.path===papa?`<aside style="background:#dcece3;padding:22px;border-radius:18px"><h2 style="margin-top:0">Ein Tag nur für uns beide</h2><p>Papa hat schon alles? Bring das Frühstück mit und lass dir seinen Lieblingsplatz zeigen.</p><a href="${trip}">Einen Angeltag mit Papa verschenken →</a></aside>`:'';
-    page(g.path,tip?items.length+' besondere Geschenke für Papa, der gerne angelt':g.title,g.description,filterStyle+filterMarkup+'<div class="gift-collection">'+tip+html+'</div>'+filterScript,items);
+    const topics='<label>Thema<select name="topic"><option value="">Alle Themen</option>'+g.labels.map((label,i)=>'<option value="'+i+'">'+esc(label)+'</option>').join('')+'</select></label>';
+    page(g.path,tip?items.length+' besondere Geschenke für Papa, der gerne angelt':g.title,g.description,hubFilterStyle+filterPanel(topics,items.length)+'<div class="gift-collection">'+tip+html+'</div>'+hubFilterScript,items);
   }
   page(trip,'Einen Angeltag mit Papa verschenken',
     'Passt ein Angeltag zu Papa? Hier findest du einen Gutscheintext und einen Plan fürs Frühstück am See. Wir zeigen dir, was der Ausflug kostet und wo du eine Gastkarte bekommst.',
