@@ -13,7 +13,7 @@ mirrors:
 
 # Angler-Geschenke.de – Positionierung und Storytelling
 
-Diese Datei ist die verbindliche projektbezogene Verdichtung unseres aktuellen Wissens. Die vollständigen, fortlaufenden Buchnotizen bleiben in Obsidian. Nur belegte und für Angler-Geschenke relevante Anwendungen kommen hier hinein.
+Diese Datei ist die verbindliche projektbezogene Verdichtung unseres aktuellen Wissens. Die projektunabhängige Rohfassung des bisher erfassten Buchwissens steht in `ROHWISSEN-POSITIONIERUNG-UND-STORYTELLING.md`. Jeder Agent leitet daraus den Bezug zur konkreten Aufgabe selbst ab; bestehende Projektentscheidungen in dieser Datei bleiben dabei verbindlich und ungeprüfte neue Ableitungen werden als Hypothesen gekennzeichnet. Die vollständigen, fortlaufenden Buchnotizen bleiben in Obsidian.
 
 ## 1. Strategische Reihenfolge
 
@@ -191,8 +191,8 @@ Aktueller Wissensstand:
 ### Verbindliche Synchronisationsregel
 
 1. Neue Buchstellen werden zuerst vollständig in der jeweiligen Obsidian-Buchnotiz erfasst.
-2. Nur wenn daraus eine belastbare Angler-Geschenke-Anwendung entsteht, wird dieser Leitfaden ergänzt.
-3. Die GitHub- und Obsidian-Fassung dieses Leitfadens werden im selben Arbeitsgang wortgleich aktualisiert.
-4. Vor Veröffentlichung wird die Gleichheit beider Dateien per SHA-256 geprüft.
-5. Bei einer Abweichung gilt keine Fassung stillschweigend als neuer Standard; zuerst werden Inhalt und Quelle abgeglichen.
-
+2. Neue übertragbare Erkenntnisse werden in eigenen Worten in die gesonderte Rohfassung übernommen und dort zwischen GitHub und Obsidian synchronisiert.
+3. Nur wenn daraus eine belastbare Angler-Geschenke-Anwendung oder eine ausdrücklich beschlossene Arbeitshypothese entsteht, wird dieser Leitfaden ergänzt.
+4. Die GitHub- und Obsidian-Fassung dieses Leitfadens werden im selben Arbeitsgang wortgleich aktualisiert.
+5. Vor Veröffentlichung wird die Gleichheit der jeweils betroffenen Spiegel per SHA-256 geprüft.
+6. Bei einer Abweichung gilt keine Fassung stillschweigend als neuer Standard; zuerst werden Inhalt und Quelle abgeglichen.

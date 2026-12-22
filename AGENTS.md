@@ -10,9 +10,16 @@ Nach Änderungen die betroffenen Live-URLs, Karten, Rückwege und Sitemap prüfe
 
 ## Positionierung und Storytelling
 
-Vor Änderungen an Zielgruppe, Botschaft, Geschenkideen, Ratgebern, Finder, SEO-Texten oder Kampagnen `POSITIONIERUNG-UND-STORYTELLING.md` lesen und die Änderung daran prüfen.
+Vor Änderungen an Zielgruppe, Botschaft, Geschenkideen, Ratgebern, Finder, SEO-Texten oder Kampagnen zuerst `ROHWISSEN-POSITIONIERUNG-UND-STORYTELLING.md` und danach `POSITIONIERUNG-UND-STORYTELLING.md` lesen.
 
-Dieser Leitfaden wird wortgleich in Obsidian unter `Marketing/Projekte/Angler-Geschenke - Positionierung und Storytelling.md` gespiegelt. Neue relevante Erkenntnisse oder Projektentscheidungen in demselben Arbeitsgang in beiden Dateien einpflegen und vor einer Veröffentlichung die Gleichheit per SHA-256 prüfen. Die vollständigen Buchnotizen bleiben in Obsidian die Quellenbasis. Ungeprüfte Hypothesen nicht als belegte Position oder festes StoryBrand-Prinzip behandeln.
+`ROHWISSEN-POSITIONIERUNG-UND-STORYTELLING.md` enthält die projektunabhängige Rohfassung des bisher erfassten Buchwissens. Jeder Agent leitet den Bezug zur konkreten Aufgabe selbst aus Zielgruppe, Wettbewerb, Daten und bestehenden Projektentscheidungen ab. Die Rohfassung ist keine automatische Projektentscheidung. `POSITIONIERUNG-UND-STORYTELLING.md` enthält die bereits beschlossene beziehungsweise als Hypothese gekennzeichnete Anwendung für Angler-Geschenke.
+
+Beide Dateien haben wortgleiche Obsidian-Spiegel:
+
+- Rohwissen: `Marketing/Projekte/Angler-Geschenke - Rohwissen Positionierung und Storytelling.md`
+- Projektleitfaden: `Marketing/Projekte/Angler-Geschenke - Positionierung und Storytelling.md`
+
+Neue übertragbare Bucherkenntnisse werden im selben Arbeitsgang in beide Rohwissen-Fassungen eingepflegt. Neue Projektentscheidungen oder belastbare Anwendungen werden im selben Arbeitsgang in beide Leitfaden-Fassungen eingepflegt. Vor einer Veröffentlichung die jeweils betroffenen Spiegel per SHA-256 prüfen. Die vollständigen Buchnotizen bleiben in Obsidian die Quellenbasis. Ungeprüfte Hypothesen nicht als belegte Position oder festes StoryBrand-Prinzip behandeln.
 
 ## Verbindliche Redaktionsregel für jeden Beitrag
 
