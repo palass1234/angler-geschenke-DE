@@ -81,3 +81,5 @@ Vorher zeigte PageSpeed Insights im mobilen Labortest 38 Punkte und 31,9 s LCP. 
 22.12.2026 · PR #48 live geprüft, 8 kostenlose und 12 Bastelideen. Folgeentwurf finder/vorauswahl-budget mit beiden Häkchen aktiv. Lokaler Test mit simulierten Eingaben ergibt 54, 46, 42 und 34 Treffer. Nach Freigabe Rücksetzen und Budgetgrenze live prüfen.
 
 22.12.2026 · PR #49 (a9be3d9) in main. Erste Liveprüfung auf /geschenkideen/ zeigt noch die frühere Fassung. Sitemap und Rückweg von Papa erreichbar. Nach Auslieferung Vorauswahl und Reset prüfen.
+
+22.12.2026 · Entwurf für Opa und Geschenkefinder. Glücksfisch und Korkpose ersetzen Familienpost und Enkelbuch mit zwei eigenen WebP-Illustrationen. Lokal 15 Opa-Karten und 54 Filterkarten geprüft. Beide neuen Ideen verschwinden beim Abwählen von „Selber basteln“. Nach Freigabe mobil Bildzuschnitt und Filter auf beiden Seiten prüfen.
