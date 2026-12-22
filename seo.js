@@ -200,11 +200,11 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
     </label>
     <small id="estimate">Die Beträge sind grobe Schätzungen. Ganz rechts bleibt dein Budget offen.</small>
     <fieldset>
-      <legend>Welche Ideen möchtest du sehen?</legend>
-      <label><input type="checkbox" name="kind" value="Kostenlos">Kostenlos</label>
-      <label><input type="checkbox" name="kind" value="Selber basteln">Selber basteln</label>
+      <legend>Diese Ideen mit anzeigen</legend>
+      <label><input type="checkbox" name="kind" checked value="Kostenlos">Kostenlos</label>
+      <label><input type="checkbox" name="kind" checked value="Selber basteln">Selber basteln</label>
     </fieldset>
-    <small>Beide Häkchen zeigen beide Gruppen. Beim Basteln zählt das Material zum Budget.</small>
+    <small>Entferne ein Häkchen, um diese Ideen auszublenden. Beim Basteln zählt das Material zum Budget.</small>
     <fieldset><legend>Was passt zu ihm?</legend>
       ${Object.entries(traits).map(([id,label])=>'<label><input type="checkbox" name="trait" value="'+id+'">'+label+'</label>').join('')}
     </fieldset>
@@ -229,7 +229,7 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
         const show=(!person||data.person===person)
           && (!q||norm(card.textContent).includes(q))
           && (open||(data.cost!==''&&Number(data.cost)<=Number(budget.value)))
-          && (!kinds.length||kinds.includes(data.kind))
+          && (!data.kind||kinds.includes(data.kind))
           && (!tags.length||tags.some(tag=>data.tags.includes(tag)));
         card.hidden=!show;
         if(show)n++;
