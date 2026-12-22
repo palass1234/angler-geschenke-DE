@@ -264,6 +264,8 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
 <footer><a href="/">Geschenkfinder</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>`;
   const papa=hub+'papa/';
   const trip=papa+'angeltag-verschenken/';
+  const son=hub+'sohn/';
+  const firstCatch=son+'mein-erster-fang/';
   const photo=source.match(/const dadPictures=\['data:image\/webp;base64,([^']+)'/);
   const picture=photo?'/bilder/'+require('node:crypto').createHash('sha256').update(Buffer.from(photo[1],'base64')).digest('hex').slice(0,24)+'.webp':'';
   const paper=require('./assets/papa-paper.json');
@@ -303,19 +305,25 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
   function page(path,name,desc,body,items) {
     const trail=[['Geschenkfinder','/'],['Geschenkideen',hub]];
     if(path===trip) trail.push(['Für Papa',papa]);
+    if(path===firstCatch) trail.push(['Für deinen Sohn',son]);
     if(path!==hub) trail.push([name,path]);
+    const article=path===trip||path===firstCatch;
     const data={'@type':'CollectionPage',name,description:desc,url:base+path,inLanguage:'de',mainEntity:list(items),
       breadcrumb:{'@type':'BreadcrumbList',itemListElement:trail.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:base+url}))}};
-    if(path===trip){
+    if(article){
       data['@type']='Article';
       delete data.mainEntity;
       data.headline=name;
       const words=(desc+' '+body.replace(/<[^>]*>/g,' ')).trim().split(/\s+/).length;
       const minutes=Math.max(1,Math.round(words/200));
+      const articleNav=path===trip
+        ? '<a href="#gemeinsame-zeit">Passt das zu Papa?</a><a href="#gutschein">Gutscheintext</a><a href="#ablauf">Ablauf</a><a href="#kosten">Kosten</a><a href="#tageskarte">Tageskarte</a><a href="#gastkarte">Gastkarte kaufen</a>'
+        : '<a href="#warum">Warum es passt</a><a href="#material">Material</a><a href="#anleitung">Anleitung</a><a href="#erste-seite">Textvorlage</a><a href="#fuellen">Ideen fürs Fangbuch</a>';
       body=`<aside class="guide"><strong>Auf einen Blick</strong> · ca. ${minutes} Minuten Lesezeit
       <p>${esc(desc)}</p>
-      <nav aria-label="Im Artikel"><a href="#gemeinsame-zeit">Passt das zu Papa?</a><a href="#gutschein">Gutscheintext</a><a href="#ablauf">Ablauf</a><a href="#kosten">Kosten</a><a href="#tageskarte">Tageskarte</a><a href="#gastkarte">Gastkarte kaufen</a></nav></aside>`+body;
-      if(picture)data.image=base+picture;
+      <nav aria-label="Im Artikel">${articleNav}</nav></aside>`+body;
+      if(path===trip&&picture)data.image=base+picture;
+      if(path===firstCatch&&previews.get('Mein erster Fang'))data.image=base+previews.get('Mein erster Fang');
     }
     pages.set(path,`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(name)} · Angler-Geschenke.de</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${base+path}">${json(data)}
@@ -325,10 +333,11 @@ nav,footer{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}a{color:#8740
 h1,h2,h3{font:normal 1.55rem/1.12 Georgia,serif;text-wrap:balance}h1{font-size:clamp(36px,6vw,68px);margin:56px 0 16px}h2{font-size:clamp(26px,4vw,36px);margin:48px 0 18px}h3{margin:0 0 12px}p{max-width:62ch;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px}.hub{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:32px}
 article{background:#fffcf5;padding:24px;border:1px solid #e1d4b8;border-radius:18px}article h2{margin:0 0 16px;font-size:27px}
+.learn-more{display:inline-flex;align-items:center;min-height:44px;font-weight:700;margin:0 0 8px}
 .shop{display:block;background:#174844;color:#fff9e9;padding:12px;border-radius:10px;font:600 15px/1.45 system-ui;margin:10px 0;text-decoration:none}.shop:hover{background:#215d55;color:white}small{display:block;font-size:13px}
-${path===trip?'main{max-width:780px;margin:auto}main p{max-width:none}main h2{clear:both}blockquote{margin:20px 0;background:#dcece3;padding:24px;border-radius:16px;font:1.35rem/1.5 Georgia,serif}@media(max-width:680px){main img{float:none!important;display:block;margin:0 auto 20px!important}}':''}
+${article?'main{max-width:780px;margin:auto}main p{max-width:none}main h2{clear:both}blockquote{margin:20px 0;background:#dcece3;padding:24px;border-radius:16px;font:1.35rem/1.5 Georgia,serif}.article-hero{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:16px;margin:0 0 28px}@media(max-width:680px){main img{float:none!important;display:block;margin:0 auto 20px!important}}':''}
 footer{margin:48px 0 24px;border-top:1px solid #cbbfa9;padding-top:20px}
-${path===trip?paperStyle:""}`}
+${article?paperStyle:""}`}
 .gift-preview{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 14px}.finder-result .gift-preview{margin:0 0 6px}
 </style></head><body>${path===hub?body:`<nav aria-label="Brotkrumen">${trail.map(([t,u])=>u===path?esc(t):'<a href="'+u+'">'+esc(t)+'</a>').join(' / ')}</nav>
 <main><h1>${esc(name)}</h1>${path===trip?stage:'<p>'+esc(desc)+'</p>'}${body}</main>
@@ -350,8 +359,10 @@ ${path===trip?paperStyle:""}`}
       cards[0].shop='';
       return '<section><h2>'+esc(g.labels[i])+'</h2><div class="grid">'+cards.map(({name,copy,shop})=>{
         const id='idee-'+(items.length+1);
-        items.push({name,url:base+g.path+'#'+id});
-        return `<article id="${id}">${preview(name)}<h3>${esc(name)}</h3>${budgetLabel(name)?`<small style="font-weight:700;color:#174844">${budgetLabel(name)}</small>`:""}<p>${esc(copy)}</p>${shop}</article>`;
+        const detail=name==='Mein erster Fang'?firstCatch:'';
+        items.push({name,url:base+(detail||g.path+'#'+id)});
+        const more=detail?`<a class="learn-more" href="${detail}">Mehr dazu →</a>`:'';
+        return `<article id="${id}">${preview(name)}<h3>${esc(name)}</h3>${budgetLabel(name)?`<small style="font-weight:700;color:#174844">${budgetLabel(name)}</small>`:""}<p>${esc(copy)}</p>${more}${shop}</article>`;
       }).join('')+'</div></section>';
     }).join('');
     const tip=g.path===papa?`<aside style="background:#dcece3;padding:22px;border-radius:18px"><h2 style="margin-top:0">Ein Tag nur für uns beide</h2><p>Papa hat schon alles? Bring das Frühstück mit und lass dir seinen Lieblingsplatz zeigen.</p><a href="${trip}">Einen Angeltag mit Papa verschenken →</a></aside>`:'';
@@ -383,6 +394,49 @@ ${path===trip?paperStyle:""}`}
     <p>Wird beim Kauf eine Fischereischeinnummer abgefragt, ist die von Papa gemeint, wenn er angelt. Für den <a href="https://fiskado.de/informationen-zum-kartenkauf/">Kartenkauf bei Fiskado</a> müssen die erforderlichen Nachweise, etwa der Fischereischein, hochgeladen werden. Bei hejfish genügt je nach Bundesland eine Bestätigung, andernorts ist ein Foto nötig.</p>
     <p>Frag vor dem Kauf beim Angelverein oder der Ausgabestelle nach, was die Karte für euren Termin kostet und ob du sie für Papa besorgen kannst. Muss er sie selbst abholen, schreib einfach auf den Gutschein „Deine Angelkarte geht auf mich.“</p>
     <p><a href="${papa}">Alle Geschenkideen für Papa ansehen →</a></p>`,[]);
+  page(firstCatch,'Mein erster Fang: ein persönliches Fangbuch für deinen Sohn',
+    'Du kennst dich mit Angelzubehör nicht aus? Mit diesem selbst gemachten Fangbuch schenkst du deinem Sohn einen Platz für seinen ersten Fang und alle Geschichten, die danach kommen.',
+    `
+    ${preview('Mein erster Fang').replace('class="gift-preview"','class="article-hero"').replace('alt=""','alt="Ein Junge hält seinen ersten Fisch; das Bild liegt in einem selbst gestalteten Fangbuch"')}
+    <p>Dein Sohn fängt gerade mit dem Angeln an. Du möchtest ihm zeigen, dass du seine neue Leidenschaft ernst nimmst – aber bei Ruten, Rollen und Ködern klingt alles nach einer eigenen Sprache. Genau dafür ist diese Idee gedacht.</p>
+    <p>Du musst nicht erraten, welche Ausrüstung er braucht. Du schenkst ihm etwas, das mit jedem Angeltag wertvoller wird: den Anfang seiner eigenen Geschichte am Wasser.</p>
+
+    <h2 id="warum">Warum dieses Geschenk gerade jetzt passt</h2>
+    <p>Später erinnert man sich selten daran, welche Köderpackung man zuerst besaß. Man erinnert sich an den See, an das Warten, an den Menschen daneben – und an den Moment, in dem sich die Schnur zum ersten Mal bewegte.</p>
+    <p>Das Fangbuch hält diesen Anfang fest. Es sagt deinem Sohn nicht: „Ich weiß alles über dein Hobby.“ Es sagt: <strong>„Ich sehe, wie wichtig dir das ist.“</strong> Damit wird aus ein paar gebundenen Blättern ein sehr persönliches Geschenk, für das du kein Angelwissen brauchst.</p>
+
+    <h2 id="material">Was du dafür brauchst</h2>
+    <ul>
+      <li>8 bis 12 feste Blätter Papier oder dünnen Karton</li>
+      <li>zwei stärkere Blätter für Vorder- und Rückseite</li>
+      <li>eine Schnur, Kordel oder zwei Buchringe</li>
+      <li>einen Locher, einen Stift und optional ein Foto von euch</li>
+    </ul>
+    <p>Du kannst vorhandenes Material verwenden. Wichtig ist nicht, dass das Buch perfekt aussieht, sondern dass die erste Seite schon von euch beiden erzählt.</p>
+
+    <h2 id="anleitung">So wird daraus sein Fangbuch</h2>
+    <ol>
+      <li><strong>Blätter vorbereiten:</strong> Schneide alle Seiten auf dasselbe Format. A5 passt gut in einen Rucksack und bietet genug Platz für Foto und Text.</li>
+      <li><strong>Seiten lochen:</strong> Setze zwei Löcher an den linken Rand. Binde die Seiten locker mit einer Schnur zusammen, damit sie sich gut umblättern lassen.</li>
+      <li><strong>Titel gestalten:</strong> Schreib „Mein erster Fang“ auf das Deckblatt. Darunter kommen sein Name und das Jahr, in dem seine Angelgeschichte beginnt.</li>
+      <li><strong>Den Anfang schenken:</strong> Fülle die erste Seite selbst aus. Lass daneben Platz für sein erstes Fangfoto – oder für die Geschichte von dem Tag, an dem es noch nicht geklappt hat.</li>
+    </ol>
+
+    <h2 id="erste-seite">Eine Textvorlage für die erste Seite</h2>
+    <blockquote>Für deinen ersten Fang, den ersten frühen Morgen am See und all die Geschichten, die du später darüber erzählen wirst. Ich bin gespannt, welche Seite du als Nächstes füllst.</blockquote>
+    <p>Wenn ihr schon einmal zusammen am Wasser wart, ergänze einen Satz, den nur ihr beide versteht. Genau dieses kleine Detail macht das Geschenk unverwechselbar.</p>
+
+    <h2 id="fuellen">Was später ins Fangbuch gehört</h2>
+    <p>Mach es ihm leicht, neue Seiten zu füllen. Schreib auf die ersten freien Seiten jeweils dieselben fünf Fragen:</p>
+    <ul>
+      <li>Wann und wo war ich am Wasser?</li>
+      <li>Wer war dabei?</li>
+      <li>Was ist passiert – auch wenn nichts angebissen hat?</li>
+      <li>Was habe ich heute gelernt?</li>
+      <li>Welches Foto, welcher Satz oder welche kleine Erinnerung gehört dazu?</li>
+    </ul>
+    <p>So entsteht kein nüchternes Fangprotokoll, sondern eine Sammlung seiner ersten Abenteuer. Und vielleicht blättert ihr in ein paar Jahren gemeinsam darin und merkt, dass der wichtigste Fang nicht der größte Fisch war, sondern die Erinnerung daran.</p>
+    <p><a href="${son}">Alle Geschenkideen für deinen Sohn ansehen →</a></p>`,[]);
   const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...pages.keys()].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>';
   return {pages,head,entry,sitemap,artwork,previews};
 };
