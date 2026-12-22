@@ -144,7 +144,7 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
     ['Sein Reisebegleiter', [30, 'n']],
     ['Ein Tag mit einem Angelguide', [200, 'ah']],
     ['Seine persönliche Fangchronik', [20, 'pe']],
-    ['Vom Video ans Wasser', [50, 'a']],
+    ['Sein Lieblingssee am Schlüsselbund', [10, 'pn']],
     ['Ein Sonntag nur für ihn', [10, 'h']],
     ['Feierabend am See', [20, 'ph']],
     ['Sonnenaufgang zu zweit', [10, 'peh']],
