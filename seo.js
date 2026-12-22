@@ -340,7 +340,7 @@ footer{margin:48px 0 24px;border-top:1px solid #cbbfa9;padding-top:20px}
 ${article?paperStyle:""}`}
 .gift-preview{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 14px}.finder-result .gift-preview{margin:0 0 6px}
 </style></head><body>${path===hub?body:`<nav aria-label="Brotkrumen">${trail.map(([t,u])=>u===path?esc(t):'<a href="'+u+'">'+esc(t)+'</a>').join(' / ')}</nav>
-<main><h1>${esc(name)}</h1>${path===trip?stage:'<p>'+esc(desc)+'</p>'}${body}</main>
+<main><h1>${esc(name)}</h1>${path===trip?stage:path===firstCatch?'':'<p>'+esc(desc)+'</p>'}${body}</main>
 <footer><a href="/">Zum Geschenkfinder</a><a href="${hub}">Alle Ideen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>`}</body></html>`);
   }
   // Progressive filter for the four gift collections: all ideas remain visible without JavaScript.
@@ -410,21 +410,19 @@ ${article?paperStyle:""}`}
       <li>8 bis 12 feste Blätter Papier oder dünnen Karton</li>
       <li>zwei stärkere Blätter für Vorder- und Rückseite</li>
       <li>eine Schnur, Kordel oder zwei Buchringe</li>
-      <li>einen Locher, einen Stift und optional ein Foto von euch</li>
+      <li>Schere, Locher, Stift, Fotokleber und zwei Fotos von euch</li>
     </ul>
     <p>Du kannst vorhandenes Material verwenden. Wichtig ist nicht, dass das Buch perfekt aussieht, sondern dass die erste Seite schon von euch beiden erzählt.</p>
 
     <h2 id="anleitung">So wird daraus sein Fangbuch</h2>
-    <ol>
-      <li><strong>Blätter vorbereiten:</strong> Schneide alle Seiten auf dasselbe Format. A5 passt gut in einen Rucksack und bietet genug Platz für Foto und Text.</li>
-      <li><strong>Seiten lochen:</strong> Setze zwei Löcher an den linken Rand. Binde die Seiten locker mit einer Schnur zusammen, damit sie sich gut umblättern lassen.</li>
-      <li><strong>Titel gestalten:</strong> Schreib „Mein erster Fang“ auf das Deckblatt. Darunter kommen sein Name und das Jahr, in dem seine Angelgeschichte beginnt.</li>
-      <li><strong>Den Anfang schenken:</strong> Fülle die erste Seite selbst aus. Lass daneben Platz für sein erstes Fangfoto – oder für die Geschichte von dem Tag, an dem es noch nicht geklappt hat.</li>
-    </ol>
+    <ol style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:20px;list-style:none;padding:0"><li><svg role="img" aria-label="Ein A4-Blatt wird mittig in zwei A5-Seiten geteilt." viewBox="0 0 240 180" style="display:block;width:100%;border-radius:14px;background:#eee3ca"><g stroke="#174649" stroke-width="1.6" stroke-linejoin="round" fill="#174649"><rect x="34" y="35" width="172" height="122" fill="#fffdf5"/><path d="M120 35v122" stroke-dasharray="4 4"/><text x="64" y="103">A5</text><text x="151" y="103">A5</text><path d="M111 14l17 40m1-40-17 40"/><circle cx="109" cy="11" r="6" fill="#ed9562"/><circle cx="131" cy="11" r="6" fill="#ed9562"/></g></svg><h3>1. A5-Seiten zuschneiden</h3><p>Schneide die Blätter und beide Deckel auf 14,8 × 21 cm zu. Dafür kannst du ein A4-Blatt quer vor dich legen und in der Mitte teilen.</p></li>
+<li><svg role="img" aria-label="Zwei lockere Schlaufen halten die Seiten am linken Rand zusammen." viewBox="0 0 240 180" style="display:block;width:100%;border-radius:14px;background:#eee3ca"><g stroke="#174649" stroke-width="1.6" stroke-linejoin="round" fill="#174649"><rect x="76" y="25" width="106" height="145" rx="4" fill="#cfaa75"/><rect x="79" y="20" width="106" height="145" rx="4" fill="#fffdf5"/><g fill="#fff5df"><circle cx="92" cy="58" r="4"/><circle cx="92" cy="124" r="4"/></g><path d="M92 58c-30 14-30-14 0-8M92 124c-30 14-30-14 0-8" fill="none" stroke="#ad522a" stroke-width="4"/></g></svg><h3>2. Lochen und binden</h3><p>Loche alle Blätter und Deckel links auf gleicher Höhe. Zieh durch jedes Loch eine kurze Kordel und verknote sie locker. Teste, ob sich die Seiten gut umblättern lassen.</p></li>
+<li><svg role="img" aria-label="Grüner Umschlag mit Titel, Fisch, Name und Jahr." viewBox="0 0 240 180" style="display:block;width:100%;border-radius:14px;background:#eee3ca"><g stroke="#174649" stroke-width="1.6" stroke-linejoin="round" fill="#174649"><rect x="76" y="25" width="106" height="145" rx="4" fill="#cfaa75"/><rect x="79" y="20" width="106" height="145" rx="4" fill="#246459"/><g fill="#fff5df"><circle cx="92" cy="58" r="4"/><circle cx="92" cy="124" r="4"/></g><path d="M92 58c-30 14-30-14 0-8M92 124c-30 14-30-14 0-8" fill="none" stroke="#ad522a" stroke-width="4"/><g stroke="none" fill="#fff8da" text-anchor="middle" font-size="13"><text x="137" y="56">Mein erster</text><text x="137" y="72">Fang</text><path fill="#ffb571" d="M110 94q20-22 40 0l12-10v20l-12-10q-20 22-40 0"/><circle cx="121" cy="93" r="2" fill="#163c40"/><text x="137" y="131">Max · 2026</text></g></g></svg><h3>3. Das Deckblatt beschriften</h3><p>Schreib „Mein erster Fang“ auf den Umschlag. Ergänze seinen Namen und das Jahr. Für einen kleinen Fisch reichen ein Oval und ein Dreieck.</p></li>
+<li><svg role="img" aria-label="Aufgeschlagenes Fangbuch mit zwei eingeklebten Fotos und handschriftlichen Zeilen." viewBox="0 0 240 180" style="display:block;width:100%;border-radius:14px;background:#eee3ca"><g stroke="#174649" stroke-width="1.6" stroke-linejoin="round" fill="#174649"><rect x="9" y="17" width="222" height="146" rx="4" fill="#fffdf5"/><path d="M120 17v146"/><g transform="translate(22 39) rotate(-4 41 31)"><rect width="83" height="62" fill="white"/><path fill="#f3c675" d="M6 6h71v44H6z"/><circle cx="56" cy="19" r="8" fill="#fff5df" stroke="none"/><path fill="#497865" d="M6 33l20-15 17 13 12-4 22 8v15H6Z"/><path fill="#82baba" d="M6 35h71v15H6Z"/><path d="M16 41h24m7 4h18" stroke="white"/><path d="M3 78h74M3 88h50M3 98h63"/></g><g transform="translate(136 39) rotate(4 41 31)"><rect width="83" height="62" fill="white"/><path fill="#bcdce7" d="M6 6h71v44H6z"/><circle cx="56" cy="19" r="8" fill="#fff5df" stroke="none"/><path fill="#497865" d="M6 33l20-15 17 13 12-4 22 8v15H6Z"/><path fill="#82baba" d="M6 35h71v15H6Z"/><path d="M16 41h24m7 4h18" stroke="white"/><path d="M3 78h74M3 88h50M3 98h63"/></g></g></svg><h3>4. Die ersten beiden Einträge gestalten</h3><p>Klebe auf jede Seite ein Foto, etwa vom ersten Ausflug ans Wasser und von eurem Lieblingsplatz. Schreib Datum, Ort und einen Satz dazu, den nur ihr beide versteht.</p></li></ol>
+    <p>Vielleicht schreibst du unter das erste Foto „Um fünf warst du schon in Gummistiefeln. Ich hatte noch nicht mal den Kaffee auf.“ Gerade solche kleinen Erinnerungen machen das Buch persönlich. Wenn du die ersten Seiten schon gefüllt hast, sieht dein Sohn, wie wenig es für den nächsten Eintrag braucht. Lass die dritte Seite für ihn frei.</p>
 
     <h2 id="erste-seite">Eine Textvorlage für die erste Seite</h2>
     <blockquote>Für deinen ersten Fang, den ersten frühen Morgen am See und all die Geschichten, die du später darüber erzählen wirst. Ich bin gespannt, welche Seite du als Nächstes füllst.</blockquote>
-    <p>Wenn ihr schon einmal zusammen am Wasser wart, ergänze einen Satz, den nur ihr beide versteht. Genau dieses kleine Detail macht das Geschenk unverwechselbar.</p>
 
     <h2 id="fuellen">Was später ins Fangbuch gehört</h2>
     <p>Mach es ihm leicht, neue Seiten zu füllen. Schreib auf die ersten freien Seiten jeweils dieselben fünf Fragen:</p>
@@ -436,6 +434,9 @@ ${article?paperStyle:""}`}
       <li>Welches Foto, welcher Satz oder welche kleine Erinnerung gehört dazu?</li>
     </ul>
     <p>So entsteht kein nüchternes Fangprotokoll, sondern eine Sammlung seiner ersten Abenteuer. Und vielleicht blättert ihr in ein paar Jahren gemeinsam darin und merkt, dass der wichtigste Fang nicht der größte Fisch war, sondern die Erinnerung daran.</p>
+    <h2>Wenn du keine Zeit findest zu basteln</h2>
+    <p>Im „Fangbuch für Kinder“ von Tobias Junge kann dein Sohn seine Angeltage festhalten und Fangfotos einkleben. Leg ein Foto von euch beiden mit einer handgeschriebenen Erinnerung auf der Rückseite als Lesezeichen hinein.</p>
+    <p><a rel="sponsored nofollow noopener" href="https://www.amazon.de/dp/1701583712?tag=anglergeschen-21">Fangbuch für Kinder bei Amazon ansehen</a><br><small>Werbung · Als Amazon-Partner verdienen wir an qualifizierten Verkäufen.</small></p>
     <p><a href="${son}">Alle Geschenkideen für deinen Sohn ansehen →</a></p>`,[]);
   const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...pages.keys()].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>';
   return {pages,head,entry,sitemap,artwork,previews};
