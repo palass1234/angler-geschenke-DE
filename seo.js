@@ -179,8 +179,8 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
     ['Wärme bis in die Zehen', [30, 'n']],
     ['Mittagessen direkt am Ufer', [20, 'nh']],
     ['Die Kanne mit unseren Namen', [30, 'pn']],
-    ['Was wir von dir gelernt haben', [10, 'peh', 'diy']],
-    ['Post von der ganzen Familie', [10, 'peh', 'diy']],
+    ['Eine Angelpose aus Kork', [10, 'peh', 'diy']],
+    ['Ein Glücksfisch für Opas Angeltasche', [10, 'peh', 'diy']],
   ]);
   // DIY costs are material estimates used by the slider. Zero means no purchase required.
   function budgetLabel(name){
