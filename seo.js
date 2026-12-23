@@ -283,6 +283,8 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
   const trip=papa+'angeltag-verschenken/';
   const son=hub+'sohn/';
   const firstCatch=son+'mein-erster-fang/';
+  const partner=hub+'partner/';
+  const dreamReel=partner+'zuschuss-zur-traumrolle/';
   const photo=source.match(/const dadPictures=\['data:image\/webp;base64,([^']+)'/);
   const picture=photo?'/bilder/'+require('node:crypto').createHash('sha256').update(Buffer.from(photo[1],'base64')).digest('hex').slice(0,24)+'.webp':'';
   const paper=require('./assets/papa-paper.json');
@@ -323,8 +325,9 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
     const trail=[['Geschenkfinder','/'],['Geschenkideen',hub]];
     if(path===trip) trail.push(['Für Papa',papa]);
     if(path===firstCatch) trail.push(['Für deinen Sohn',son]);
+    if(path===dreamReel) trail.push(['Für deinen Partner',partner]);
     if(path!==hub) trail.push([name,path]);
-    const article=path===trip||path===firstCatch;
+    const article=path===trip||path===firstCatch||path===dreamReel;
     const data={'@type':'CollectionPage',name,description:desc,url:base+path,inLanguage:'de',mainEntity:list(items),
       breadcrumb:{'@type':'BreadcrumbList',itemListElement:trail.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:base+url}))}};
     if(article){
@@ -335,14 +338,20 @@ header{margin-top:24px}h1{font-size:clamp(35px,8.5vw,54px);max-width:13em}
       const minutes=Math.max(1,Math.round(words/200));
       const articleNav=path===trip
         ? '<a href="#gemeinsame-zeit">Passt das zu Papa?</a><a href="#gutschein">Gutscheintext</a><a href="#ablauf">Ablauf</a><a href="#kosten">Kosten</a><a href="#tageskarte">Tageskarte</a><a href="#gastkarte">Gastkarte kaufen</a>'
-        : '<a href="#warum">Warum es passt</a><a href="#material">Material</a><a href="#anleitung">Anleitung</a><a href="#erste-seite">Textvorlage</a><a href="#fuellen">Ideen fürs Fangbuch</a>';
+        : path===dreamReel
+          ? '<a href="#nicht-blind-kaufen">Warum ein Zuschuss?</a><a href="#marken">Daiwa oder Shimano?</a><a href="#modell">Das richtige Modell</a><a href="#verpacken">Persönlich verpacken</a><a href="#textvorlage">Textvorlage</a>'
+          : '<a href="#warum">Warum es passt</a><a href="#material">Material</a><a href="#anleitung">Anleitung</a><a href="#erste-seite">Textvorlage</a><a href="#fuellen">Ideen fürs Fangbuch</a>';
       body=`<aside class="guide"><strong>Auf einen Blick</strong> · ca. ${minutes} Minuten Lesezeit
       <p>${esc(desc)}</p>
       <nav aria-label="Im Artikel">${articleNav}</nav></aside>`+body;
       if(path===trip&&picture)data.image=base+picture;
       if(path===firstCatch&&previews.get('Mein erster Fang'))data.image=base+previews.get('Mein erster Fang');
+      if(path===dreamReel&&previews.get('Ein Zuschuss zur Traumrolle')){
+        data.image=base+previews.get('Ein Zuschuss zur Traumrolle');
+        data.author={'@type':'Person',name:'Marius'};
+      }
     }
-    pages.set(path,`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    pages.set(path,`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
 <title>${esc(name)} · Angler-Geschenke.de</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${base+path}">${json(data)}
 <style>${path===hub?lakeStyle:`
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:24px clamp(18px,5vw,64px);background:#faf4e7;color:#123b40;font:17px/1.6 system-ui;overflow-wrap:anywhere}
@@ -357,7 +366,7 @@ footer{margin:48px 0 24px;border-top:1px solid #cbbfa9;padding-top:20px}
 ${article?paperStyle:""}`}
 .gift-preview{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 14px}.finder-result .gift-preview{margin:0 0 6px}
 </style></head><body>${path===hub?body:`<nav aria-label="Brotkrumen">${trail.map(([t,u])=>u===path?esc(t):'<a href="'+u+'">'+esc(t)+'</a>').join(' / ')}</nav>
-<main><h1>${esc(name)}</h1>${path===trip?stage:path===firstCatch?'':'<p>'+esc(desc)+'</p>'}${body}</main>
+<main><h1>${esc(name)}</h1>${path===trip?stage:article?'':'<p>'+esc(desc)+'</p>'}${body}</main>
 <footer><a href="/">Zum Geschenkfinder</a><a href="${hub}">Alle Ideen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>`}</body></html>`);
   }
   // Progressive filter for the four gift collections: all ideas remain visible without JavaScript.
@@ -373,7 +382,7 @@ ${article?paperStyle:""}`}
       cards[0].shop='';
       return '<section><h2>'+esc(g.labels[i])+'</h2><div class="grid">'+cards.map(({name,copy,shop})=>{
         const id='idee-'+(items.length+1);
-        const detail=name==='Mein erster Fang'?firstCatch:'';
+        const detail=name==='Mein erster Fang'?firstCatch:name==='Ein Zuschuss zur Traumrolle'?dreamReel:'';
         items.push({name,url:base+(detail||g.path+'#'+id)});
         const more=detail?`<a class="learn-more" href="${detail}">Mehr dazu →</a>`:'';
         const [cost,tags]=estimates.get(name)||["",""];
@@ -455,6 +464,42 @@ ${article?paperStyle:""}`}
     <p>Im „Fangbuch für Kinder“ von Tobias Junge kann dein Sohn seine Angeltage festhalten und Fangfotos einkleben. Leg ein Foto von euch beiden mit einer handgeschriebenen Erinnerung auf der Rückseite als Lesezeichen hinein.</p>
     <p><a rel="sponsored nofollow noopener" href="https://www.amazon.de/dp/1701583712?tag=anglergeschen-21">Fangbuch für Kinder bei Amazon ansehen</a><br><small>Werbung · Als Amazon-Partner verdienen wir an qualifizierten Verkäufen.</small></p>
     <p><a href="${son}">Alle Geschenkideen für deinen Sohn ansehen →</a></p>`,[]);
+  page(dreamReel,'Eine Angelrolle schenken? Mein Rat zum Zuschuss für seine Traumrolle',
+    'Marius erklärt, warum eine Angelrolle sehr persönlich ist, wann Daiwa und Shimano eine gute Orientierung bieten und wie dein Zuschuss trotzdem wie ein echtes Geschenk wirkt.',
+    `
+    ${preview('Ein Zuschuss zur Traumrolle').replace('class="gift-preview"','class="article-hero"').replace('alt=""','alt="Eine Angelrolle liegt neben einem als Geschenk verschnürten Umschlag"')}
+    <p><strong>Von Marius</strong></p>
+    <p>Wenn ein Angler von seiner Traumrolle spricht, meint er selten einfach nur „eine neue Rolle“. Meist hat er schon ein bestimmtes Modell, eine Größe oder wenigstens eine Angelart im Kopf. Ich angle selbst – und mein ehrlicher Rat lautet deshalb: Kauf nicht auf Verdacht irgendeine teure Rolle, nur damit am Geburtstag ein Karton auf dem Tisch liegt.</p>
+    <p>Mit einem Zuschuss machst du es nicht unpersönlich. Im Gegenteil: Du zeigst, dass du seinen Wunsch verstanden hast, ohne so zu tun, als müsstest du dich plötzlich mit jedem technischen Detail auskennen. Entscheidend ist, dass der Zuschuss sichtbar zu <em>seiner</em> Traumrolle gehört.</p>
+
+    <h2 id="nicht-blind-kaufen">Warum ich eine Angelrolle nicht blind kaufen würde</h2>
+    <p>Eine Rolle muss zur Rute, zur Schnur, zur Angelart und zu den Fischen passen, auf die er angelt. Dazu kommen Dinge wie Größe, Gewicht, Übersetzung und Bremse. Zwei Rollen können fast gleich aussehen und sich am Wasser trotzdem völlig unterschiedlich anfühlen.</p>
+    <p>Wenn du das genaue Modell einschließlich der Größenangabe kennst, kannst du natürlich gezielt danach suchen. Kennst du nur den Satz „Ich brauche mal eine neue Rolle“, ist ein Zuschuss die bessere Entscheidung. So vermeidest du einen Fehlkauf und er bekommt wirklich das Modell, mit dem er später gern loszieht.</p>
+
+    <h2 id="marken">Daiwa oder Shimano? Zwei gute Marken – aber noch keine fertige Auswahl</h2>
+    <p>Wenn du einen ersten Anhaltspunkt suchst: <strong>Daiwa und Shimano sind aus meiner Sicht zwei gute Adressen.</strong> Beide Marken bieten viele Rollen für unterschiedliche Angelarten und Preisklassen. Viele Angler kennen sie und ein guter Angelladen kann mit diesen Namen sofort etwas anfangen.</p>
+    <p>Trotzdem würde ich nicht einfach irgendeine Daiwa- oder Shimano-Rolle bestellen. Der Markenname sagt noch nicht, ob die Rolle zu seiner Rute und seiner Art zu angeln passt. Bei einer Rolle ist das genaue Modell wichtiger als das Logo auf dem Karton.</p>
+
+    <h2 id="modell">So findest du heraus, welche Rolle er wirklich meint</h2>
+    <ol>
+      <li><strong>Hör auf den vollständigen Namen.</strong> Wenn er von einer Rolle erzählt, merk dir neben Daiwa oder Shimano auch Modell und Zahl. Gerade die Zahl kann für die Größe entscheidend sein.</li>
+      <li><strong>Nutze ein vorhandenes Foto.</strong> Hat er dir die Rolle schon einmal auf dem Handy gezeigt, frag nach dem Bild oder dem Link. Dann landet genau dieser Wunsch auf deiner Geschenkkarte.</li>
+      <li><strong>Frag seinen Angelkumpel.</strong> Ein guter Freund weiß oft, worüber er seit Wochen redet. Bitte ihn ausdrücklich, nichts zu verraten.</li>
+      <li><strong>Geh in seinen Lieblingsangelladen.</strong> Wenn er dort bekannt ist, kann das Team vielleicht einordnen, welche Rolle zu seiner vorhandenen Ausrüstung und seinem Budget passt. Ohne sichere Information lässt du ihn später selbst auswählen.</li>
+    </ol>
+    <p>Nur die alte Rolle zu fotografieren reicht nicht immer. Vielleicht sucht er bewusst etwas für eine andere Rute oder eine andere Angelart. Im Zweifel bleibt der Zuschuss offen – aber die Karte zeigt, welchem Wunsch er dienen soll.</p>
+
+    <h2 id="verpacken">So wird aus Geld ein persönliches Geschenk</h2>
+    <p>Druck ein Bild seiner Wunschrolle aus und kleb es auf einen festen Umschlag. Schreib den Modellnamen darunter, wenn du ihn sicher kennst. In den Umschlag kommt entweder ein Gutschein seines Lieblingsangelladens oder deine selbst geschriebene Zusage über den Betrag.</p>
+    <p>Du musst nicht so tun, als würdest du damit die ganze Rolle bezahlen. Ein ehrlicher Zuschuss ist besser als ein großer technischer Fehlkauf. Persönlich wird er durch den Bezug: Du hast zugehört, du kennst seinen Wunsch und du hilfst ihm, ihn sich zu erfüllen.</p>
+
+    <h2 id="textvorlage">Ein Text für deinen Gutschein</h2>
+    <blockquote>Ich weiß, dass du bei deiner Angelrolle ganz genau weißt, was zu dir passt. Deshalb habe ich dir nicht irgendeine ausgesucht. Dieser Zuschuss gehört zu deiner Traumrolle. Du suchst das richtige Modell aus – und ich möchte später das erste Foto sehen, auf dem sie mit am Wasser ist.</blockquote>
+    <p>Wenn du das genaue Modell kennst, ersetze „deiner Traumrolle“ durch den vollständigen Namen. Das ist nur eine kleine Änderung, zeigt ihm aber sofort: Du hast nicht irgendeinen Gutschein besorgt, sondern seinen Wunsch wirklich mitbekommen.</p>
+
+    <h2>Was am Ende in Erinnerung bleibt</h2>
+    <p>Eine gute Rolle begleitet einen Angler oft viele Jahre. Vielleicht weiß er später nicht mehr, welcher Geldschein in welchem Umschlag lag. Aber er wird wissen, wer zugehört hat, als er zum dritten Mal von genau diesem Modell erzählt hat. Genau darin steckt das eigentliche Geschenk.</p>
+    <p><a href="${partner}">Alle Geschenkideen für deinen Partner ansehen →</a></p>`,[]);
   const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...pages.keys()].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>';
   return {pages,head,entry,sitemap,artwork,previews};
 };
