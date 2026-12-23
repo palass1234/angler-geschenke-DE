@@ -465,19 +465,21 @@ ${article?paperStyle:""}`}
     <p><a rel="sponsored nofollow noopener" href="https://www.amazon.de/dp/1701583712?tag=anglergeschen-21">Fangbuch für Kinder bei Amazon ansehen</a><br><small>Werbung · Als Amazon-Partner verdienen wir an qualifizierten Verkäufen.</small></p>
     <p><a href="${son}">Alle Geschenkideen für deinen Sohn ansehen →</a></p>`,[]);
   page(dreamReel,'Eine Angelrolle schenken? Mein Rat zum Zuschuss für seine Traumrolle',
-    'Marius erklärt, warum eine Angelrolle sehr persönlich ist, wann Daiwa und Shimano eine gute Orientierung bieten und wie dein Zuschuss trotzdem wie ein echtes Geschenk wirkt.',
+    'Du möchtest deinem Partner eine Angelrolle schenken, kennst aber das richtige Modell nicht? Marius zeigt dir, wie ein Zuschuss zu seiner Traumrolle persönlich wird.',
     `
     ${preview('Ein Zuschuss zur Traumrolle').replace('class="gift-preview"','class="article-hero"').replace('alt=""','alt="Eine Angelrolle liegt neben einem als Geschenk verschnürten Umschlag"')}
+    <p>Als seine Partnerin möchtest du ihm seine Traumrolle schenken, kennst dich selbst aber kaum mit Angelrollen aus. Du willst seinen Wunsch ernst nehmen, ohne bei Modell oder Größe danebenzuliegen. Genau dafür ist diese Idee gedacht.</p>
     <p><strong>Von Marius</strong></p>
-    <p>Wenn ein Angler von seiner Traumrolle spricht, meint er selten einfach nur „eine neue Rolle“. Meist hat er schon ein bestimmtes Modell, eine Größe oder wenigstens eine Angelart im Kopf. Ich angle selbst – und mein ehrlicher Rat lautet deshalb: Kauf nicht auf Verdacht irgendeine teure Rolle, nur damit am Geburtstag ein Karton auf dem Tisch liegt.</p>
+    <p>Ich angle selbst und weiß: Wenn ein Angler von seiner Traumrolle spricht, meint er selten einfach nur „eine neue Rolle“. Meist hat er schon ein bestimmtes Modell, eine Größe oder wenigstens eine Angelart im Kopf. Mein ehrlicher Rat lautet deshalb: Kauf nicht auf Verdacht irgendeine teure Rolle, nur damit am Geburtstag ein Karton auf dem Tisch liegt.</p>
     <p>Mit einem Zuschuss machst du es nicht unpersönlich. Im Gegenteil: Du zeigst, dass du seinen Wunsch verstanden hast, ohne so zu tun, als müsstest du dich plötzlich mit jedem technischen Detail auskennen. Entscheidend ist, dass der Zuschuss sichtbar zu <em>seiner</em> Traumrolle gehört.</p>
+    <p>Der Ratgeber ist für dich gedacht, wenn du seinen Wunsch persönlich unterstützen willst, ohne das technische Modell selbst beurteilen zu können. Suchst du dagegen als Anglerin eine Rolle für dich selbst, ist eine Fachberatung im Angelladen der passendere Weg.</p>
 
     <h2 id="nicht-blind-kaufen">Warum ich eine Angelrolle nicht blind kaufen würde</h2>
     <p>Eine Rolle muss zur Rute, zur Schnur, zur Angelart und zu den Fischen passen, auf die er angelt. Dazu kommen Dinge wie Größe, Gewicht, Übersetzung und Bremse. Zwei Rollen können fast gleich aussehen und sich am Wasser trotzdem völlig unterschiedlich anfühlen.</p>
     <p>Wenn du das genaue Modell einschließlich der Größenangabe kennst, kannst du natürlich gezielt danach suchen. Kennst du nur den Satz „Ich brauche mal eine neue Rolle“, ist ein Zuschuss die bessere Entscheidung. So vermeidest du einen Fehlkauf und er bekommt wirklich das Modell, mit dem er später gern loszieht.</p>
 
     <h2 id="marken">Daiwa oder Shimano? Zwei gute Marken – aber noch keine fertige Auswahl</h2>
-    <p>Wenn du einen ersten Anhaltspunkt suchst: <strong>Daiwa und Shimano sind aus meiner Sicht zwei gute Adressen.</strong> Beide Marken bieten viele Rollen für unterschiedliche Angelarten und Preisklassen. Viele Angler kennen sie und ein guter Angelladen kann mit diesen Namen sofort etwas anfangen.</p>
+    <p>Wenn du einen ersten Anhaltspunkt suchst: <strong>Daiwa und Shimano sind aus meiner Sicht zwei gute Adressen.</strong> In meinem Angelalltag begegnen mir beide Marken regelmäßig. Ein guter Angelladen kann dir erklären, welche ihrer Modelle zu seiner Angelart und seinem Budget passen könnten.</p>
     <p>Trotzdem würde ich nicht einfach irgendeine Daiwa- oder Shimano-Rolle bestellen. Der Markenname sagt noch nicht, ob die Rolle zu seiner Rute und seiner Art zu angeln passt. Bei einer Rolle ist das genaue Modell wichtiger als das Logo auf dem Karton.</p>
 
     <h2 id="modell">So findest du heraus, welche Rolle er wirklich meint</h2>
@@ -499,7 +501,8 @@ ${article?paperStyle:""}`}
 
     <h2>Was am Ende in Erinnerung bleibt</h2>
     <p>Eine gute Rolle begleitet einen Angler oft viele Jahre. Vielleicht weiß er später nicht mehr, welcher Geldschein in welchem Umschlag lag. Aber er wird wissen, wer zugehört hat, als er zum dritten Mal von genau diesem Modell erzählt hat. Genau darin steckt das eigentliche Geschenk.</p>
-    <p><a href="${partner}">Alle Geschenkideen für deinen Partner ansehen →</a></p>`,[]);
+    <p><strong>Dein nächster Schritt:</strong> Sichere jetzt – wenn möglich – Modellname und Größe. Druck dann das Bild aus und gestalte mit der Vorlage den Umschlag für seine Traumrolle.</p>
+    <p><a href="${partner}">← Zurück zu den Geschenkideen für deinen Partner</a></p>`,[]);
   const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...pages.keys()].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>';
   return {pages,head,entry,sitemap,artwork,previews};
 };
