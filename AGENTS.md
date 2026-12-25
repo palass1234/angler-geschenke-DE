@@ -58,3 +58,6 @@ Jede Geschenkidee erhält in jeder Kartenansicht ein eigenes, inhaltlich passend
 Eigene Fotos, selbst erstellte Illustrationen und freigegebene Produktbilder sind möglich. Fremdbilder nur mit geklärten Nutzungsrechten verwenden, Quelle und Lizenz dokumentieren und Vorgaben zur Einbindung beachten. Illustrationen dürfen keine exakte Produktabbildung vortäuschen.
 
 Vor Freigabe Bildzuordnung, mobile Ansicht, Zuschnitt und Ladezeit prüfen. Optimierte Formate mit festen Abmessungen verwenden. Aussagekräftiger Alternativtext für zusätzliche Bildinformationen, leeres alt bei rein illustrativen Motiven neben gleichwertigem Text. Neue Katalogtitel in assets/ideen-*.json ergänzen und bei Umbenennungen die Zuordnung mitziehen.
+
+
+Für Artikelarbeit und unabhängiges Lektorat das [Redaktionshandbuch](REDAKTIONSHANDBUCH.md) mit den dort verlinkten Originalregeln und dem jeweiligen Artikel-Issue lesen.
